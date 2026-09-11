@@ -1,7 +1,11 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { PredefinedTest, TestDuration } from "../types";
 import { DURATION_OPTIONS } from "../utils/calculations";
-import { loadTestsForDuration, TARGET_WPMS } from "../data/typingDataset";
+import {
+  loadTypingDataset,
+  loadTestsForDuration,
+  TARGET_WPMS,
+} from "../data/typingDataset";
 import {
   Clock,
   Play,
@@ -40,12 +44,22 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   // Pagination state
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(15);
+  const [durationFilter, setDurationFilter] = useState<TestDuration | null>(
+    selectedDuration,
+  );
 
   const [allTests, setAllTests] = useState<PredefinedTest[]>([]);
 
   useEffect(() => {
+    setDurationFilter(selectedDuration);
+  }, [selectedDuration]);
+
+  useEffect(() => {
     let isCurrent = true;
-    loadTestsForDuration(selectedDuration)
+    (durationFilter === null
+      ? loadTypingDataset()
+      : loadTestsForDuration(durationFilter)
+    )
       .then((tests) => {
         if (isCurrent) setAllTests(tests);
       })
@@ -56,7 +70,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
     return () => {
       isCurrent = false;
     };
-  }, [selectedDuration]);
+  }, [durationFilter]);
 
   // Extract unique categories
   const categories = useMemo(() => {
@@ -71,7 +85,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   useEffect(() => {
     setCurrentPage(1);
   }, [
-    selectedDuration,
+    durationFilter,
     searchQuery,
     selectedSpeedTier,
     selectedExactWpm,
@@ -354,12 +368,14 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
               Duration:
             </span>
             {DURATION_OPTIONS.map((opt) => {
-              const isSelected = selectedDuration === opt.value;
+              const isSelected = durationFilter === opt.value;
               return (
                 <button
                   key={opt.value}
                   onClick={() => {
-                    onSelectDuration(opt.value);
+                    const nextDuration = isSelected ? null : opt.value;
+                    setDurationFilter(nextDuration);
+                    if (nextDuration !== null) onSelectDuration(nextDuration);
                   }}
                   className={`px-3 py-1.5 rounded-xl font-semibold text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 border ${
                     isSelected

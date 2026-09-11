@@ -57,10 +57,8 @@ export const Logo: React.FC<LogoProps> = ({
       {showText && (
         <div className="flex items-center tracking-tight leading-none font-bold">
           <span className={`text-zinc-100 font-extrabold ${textSize}`}>Typing</span>
-          <span className={`text-[#ffa116] font-extrabold ${textSize}`}>Code</span>
-          <span className="ml-1 text-[9px] font-semibold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded uppercase tracking-wider hidden sm:inline-block">
-            Speed
-          </span>
+          <span className={`text-[#ffa116] font-extrabold ${textSize}`}>bySahil</span>
+         
         </div>
       )}
     </div>

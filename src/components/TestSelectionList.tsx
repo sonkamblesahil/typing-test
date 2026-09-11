@@ -1,0 +1,638 @@
+import React, { useState, useMemo, useEffect } from "react";
+import { PredefinedTest, TestDuration } from "../types";
+import { DURATION_OPTIONS } from "../utils/calculations";
+import { loadTestsForDuration, TARGET_WPMS } from "../data/typingDataset";
+import {
+  Clock,
+  Play,
+  FileText,
+  Zap,
+  Search,
+  Filter,
+  Layers,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from "lucide-react";
+import { PublisherEditorialSection } from "./PublisherEditorialSection";
+
+interface TestSelectionListProps {
+  selectedDuration: TestDuration;
+  onSelectDuration: (duration: TestDuration) => void;
+  onStartPredefinedTest: (test: PredefinedTest) => void;
+}
+
+type SpeedTier = "all" | "beginner" | "intermediate" | "advanced" | "expert";
+
+export const TestSelectionList: React.FC<TestSelectionListProps> = ({
+  selectedDuration,
+  onSelectDuration,
+  onStartPredefinedTest,
+}) => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedSpeedTier, setSelectedSpeedTier] = useState<SpeedTier>("all");
+  const [selectedExactWpm, setSelectedExactWpm] = useState<number | "all">(
+    "all",
+  );
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(15);
+
+  const [allTests, setAllTests] = useState<PredefinedTest[]>([]);
+
+  useEffect(() => {
+    let isCurrent = true;
+    loadTestsForDuration(selectedDuration)
+      .then((tests) => {
+        if (isCurrent) setAllTests(tests);
+      })
+      .catch(() => {
+        if (isCurrent) setAllTests([]);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [selectedDuration]);
+
+  // Extract unique categories
+  const categories = useMemo(() => {
+    const set = new Set<string>();
+    allTests.forEach((t) => {
+      if (t.category) set.add(t.category);
+    });
+    return Array.from(set);
+  }, [allTests]);
+
+  // Reset to page 1 whenever any filter or duration changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [
+    selectedDuration,
+    searchQuery,
+    selectedSpeedTier,
+    selectedExactWpm,
+    selectedCategory,
+    pageSize,
+  ]);
+
+  // Filtered tests
+  const filteredTests = useMemo(() => {
+    return allTests.filter((test) => {
+      // Search query match
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const matchesTitle = test.title.toLowerCase().includes(q);
+        const matchesCat = (test.category || "").toLowerCase().includes(q);
+        const matchesDiff = test.difficulty.toLowerCase().includes(q);
+        const matchesWpm = test.targetWpm.toString().includes(q);
+        if (!matchesTitle && !matchesCat && !matchesDiff && !matchesWpm) {
+          return false;
+        }
+      }
+
+      // Exact WPM filter
+      if (selectedExactWpm !== "all" && test.targetWpm !== selectedExactWpm) {
+        return false;
+      }
+
+      // Speed tier filter
+      if (selectedSpeedTier !== "all") {
+        if (selectedSpeedTier === "beginner" && test.targetWpm > 35)
+          return false;
+        if (
+          selectedSpeedTier === "intermediate" &&
+          (test.targetWpm < 40 || test.targetWpm > 55)
+        )
+          return false;
+        if (
+          selectedSpeedTier === "advanced" &&
+          (test.targetWpm < 60 || test.targetWpm > 80)
+        )
+          return false;
+        if (selectedSpeedTier === "expert" && test.targetWpm < 85) return false;
+      }
+
+      // Category filter
+      if (selectedCategory !== "all" && test.category !== selectedCategory) {
+        return false;
+      }
+
+      return true;
+    });
+  }, [
+    allTests,
+    searchQuery,
+    selectedExactWpm,
+    selectedSpeedTier,
+    selectedCategory,
+  ]);
+
+  // Total pages and safe current page
+  const effectivePageSize =
+    pageSize === 0 ? Math.max(1, filteredTests.length) : pageSize;
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredTests.length / effectivePageSize),
+  );
+  const safePage = Math.min(Math.max(1, currentPage), totalPages);
+
+  // Paginated tests slice
+  const paginatedTests = useMemo(() => {
+    if (pageSize === 0) return filteredTests; // Show all
+    const startIdx = (safePage - 1) * pageSize;
+    return filteredTests.slice(startIdx, startIdx + pageSize);
+  }, [filteredTests, safePage, pageSize]);
+
+  const startIndex =
+    filteredTests.length === 0 ? 0 : (safePage - 1) * effectivePageSize + 1;
+  const endIndex = Math.min(safePage * effectivePageSize, filteredTests.length);
+
+  // Generate page numbers array for pagination buttons
+  const paginationRange = useMemo(() => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+
+    const pages: (number | string)[] = [];
+    const leftSiblingIndex = Math.max(safePage - 1, 1);
+    const rightSiblingIndex = Math.min(safePage + 1, totalPages);
+
+    const shouldShowLeftDots = leftSiblingIndex > 2;
+    const shouldShowRightDots = rightSiblingIndex < totalPages - 2;
+
+    if (!shouldShowLeftDots && shouldShowRightDots) {
+      const leftItemCount = 4;
+      for (let i = 1; i <= leftItemCount; i++) {
+        pages.push(i);
+      }
+      pages.push("...");
+      pages.push(totalPages);
+    } else if (shouldShowLeftDots && !shouldShowRightDots) {
+      pages.push(1);
+      pages.push("...");
+      for (let i = totalPages - 3; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      pages.push(1);
+      pages.push("...");
+      for (let i = leftSiblingIndex; i <= rightSiblingIndex; i++) {
+        pages.push(i);
+      }
+      pages.push("...");
+      pages.push(totalPages);
+    }
+
+    return pages;
+  }, [safePage, totalPages]);
+
+  const getDifficultyBadge = (diff: string) => {
+    switch (diff) {
+      case "Easy":
+        return "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
+      case "Medium":
+        return "bg-amber-500/15 text-amber-400 border-amber-500/30";
+      case "Hard":
+        return "bg-rose-500/15 text-rose-400 border-rose-500/30";
+      case "Expert":
+        return "bg-purple-500/15 text-purple-400 border-purple-500/30";
+      default:
+        return "bg-zinc-800 text-zinc-400 border-zinc-700";
+    }
+  };
+
+  const renderPaginationControls = () => {
+    if (filteredTests.length === 0) return null;
+
+    return (
+      <div className="w-full shrink-0 flex flex-col sm:flex-row items-center justify-between gap-2 bg-[#181b21] px-3 py-1.5 rounded-md border border-zinc-800 text-xs text-zinc-300">
+        {/* Left Side: Summary & Page Size selector */}
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-zinc-400">
+            Showing{" "}
+            <strong className="text-zinc-100 font-semibold">
+              {startIndex}
+            </strong>{" "}
+            -{" "}
+            <strong className="text-zinc-100 font-semibold">{endIndex}</strong>{" "}
+            of{" "}
+            <strong className="text-zinc-100 font-semibold">
+              {filteredTests.length}
+            </strong>
+          </span>
+
+          <div className="flex items-center gap-1.5 border-l border-zinc-700/80 pl-3">
+            <span className="text-[11px] text-zinc-400">Per page:</span>
+            <select
+              aria-label="Items per page"
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+              }}
+              className="py-1 px-2 bg-[#181818] text-xs text-zinc-200 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer"
+            >
+              <option value={10}>10</option>
+              <option value={15}>15</option>
+              <option value={25}>25</option>
+              <option value={50}>50</option>
+              <option value={105}>All (105)</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Right Side: Page buttons */}
+        {totalPages > 1 && (
+          <div className="flex items-center gap-1">
+            {/* First Page */}
+            <button
+              onClick={() => setCurrentPage(1)}
+              disabled={safePage === 1}
+              title="First Page"
+              className="p-1.5 rounded-lg border border-zinc-700 bg-[#181818] hover:bg-zinc-700 disabled:opacity-30 disabled:hover:bg-[#181818] text-zinc-300 transition-colors cursor-pointer disabled:cursor-not-allowed"
+            >
+              <ChevronsLeft className="w-3.5 h-3.5" />
+            </button>
+
+            {/* Prev Page */}
+            <button
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={safePage === 1}
+              title="Previous Page"
+              className="p-1.5 rounded-lg border border-zinc-700 bg-[#181818] hover:bg-zinc-700 disabled:opacity-30 disabled:hover:bg-[#181818] text-zinc-300 transition-colors cursor-pointer disabled:cursor-not-allowed"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+
+            {/* Page Number Buttons */}
+            <div className="flex items-center gap-1 mx-1">
+              {paginationRange.map((pageNumber, idx) => {
+                if (typeof pageNumber === "string") {
+                  return (
+                    <span
+                      key={`dots-${idx}`}
+                      className="px-1.5 text-zinc-500 text-xs"
+                    >
+                      …
+                    </span>
+                  );
+                }
+
+                const isActive = pageNumber === safePage;
+                return (
+                  <button
+                    key={pageNumber}
+                    onClick={() => setCurrentPage(pageNumber)}
+                    className={`min-w-[28px] h-7 px-2 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-emerald-600 text-white border-emerald-400 shadow-sm"
+                        : "bg-[#181818] hover:bg-zinc-700 text-zinc-300 border-zinc-700"
+                    }`}
+                  >
+                    {pageNumber}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Next Page */}
+            <button
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={safePage === totalPages}
+              title="Next Page"
+              className="p-1.5 rounded-lg border border-zinc-700 bg-[#181818] hover:bg-zinc-700 disabled:opacity-30 disabled:hover:bg-[#181818] text-zinc-300 transition-colors cursor-pointer disabled:cursor-not-allowed"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+
+            {/* Last Page */}
+            <button
+              onClick={() => setCurrentPage(totalPages)}
+              disabled={safePage === totalPages}
+              title="Last Page"
+              className="p-1.5 rounded-lg border border-zinc-700 bg-[#181818] hover:bg-zinc-700 disabled:opacity-30 disabled:hover:bg-[#181818] text-zinc-300 transition-colors cursor-pointer disabled:cursor-not-allowed"
+            >
+              <ChevronsRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="h-[calc(100vh-56px)] w-full overflow-hidden bg-[#0f1115]">
+      {/* Full-Width Main Content Area */}
+      <div className="flex h-full w-full min-w-0 flex-col gap-2 px-2 py-2 sm:px-3 lg:px-4">
+        {/* Compact Title & Duration Selector Header */}
+        <div className="shrink-0 rounded-md border border-[#30343b] bg-[#181b21] p-3 shadow-sm">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h1 className="text-base sm:text-lg font-bold text-zinc-100 tracking-tight leading-tight">
+                Online Typing Speed Test & Accuracy Benchmark
+              </h1>
+              <p className="text-[10px] text-zinc-400 mt-0.5">
+                Practice 105+ curated tests per duration — 5 unique stories for
+                every speed tier from 20 to 120 WPM.
+              </p>
+            </div>
+            <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-medium text-zinc-400 shrink-0">
+              <span className="bg-[#1e1e1e] text-emerald-400 px-2.5 py-1 rounded-md border border-emerald-500/20 font-mono font-semibold flex items-center gap-1">
+                <Layers className="w-3.5 h-3.5 text-emerald-400" />
+                {allTests.length} Tests Available (5 stories/speed)
+              </span>
+            </div>
+          </div>
+
+          {/* Duration Section Pills */}
+          <div className="mt-2 flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-none">
+            <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
+              <Clock className="w-3.5 h-3.5 text-emerald-400" />
+              Duration:
+            </span>
+            {DURATION_OPTIONS.map((opt) => {
+              const isSelected = selectedDuration === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  onClick={() => {
+                    onSelectDuration(opt.value);
+                  }}
+                  className={`px-3 py-1.5 rounded-xl font-semibold text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 border ${
+                    isSelected
+                      ? "bg-emerald-600 text-white border-emerald-400 shadow-sm"
+                      : "bg-zinc-800/80 hover:bg-zinc-700/80 text-zinc-300 border-zinc-700"
+                  }`}
+                >
+                  <Zap
+                    className={`w-3 h-3 ${isSelected ? "text-white fill-current" : "text-zinc-400"}`}
+                  />
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search, Speed Tier & Category Controls */}
+          <div className="mt-2 border-t border-zinc-800/80 pt-2 flex flex-col gap-1.5">
+            {/* Search Input & Dropdowns Row */}
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-12">
+              {/* Search Input */}
+              <div className="sm:col-span-6 lg:col-span-5 relative">
+                <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Search test title, keyword, or topic..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-8 pr-3 py-1.5 bg-[#1c1c1c] text-xs text-zinc-200 placeholder-zinc-500 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500"
+                />
+              </div>
+
+              {/* Exact WPM / Category Filter Dropdowns */}
+              <div className="sm:col-span-6 lg:col-span-7 grid grid-cols-2 gap-2">
+                <select
+                  aria-label="Filter by exact speed"
+                  value={selectedExactWpm}
+                  onChange={(e) => {
+                    const val =
+                      e.target.value === "all" ? "all" : Number(e.target.value);
+                    setSelectedExactWpm(val);
+                    if (val !== "all") setSelectedSpeedTier("all");
+                  }}
+                  className="w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-300 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer"
+                >
+                  <option value="all">Any Speed (20-120)</option>
+                  {TARGET_WPMS.map((w) => (
+                    <option key={w} value={w}>
+                      {w} WPM Target
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  aria-label="Filter by category"
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-300 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer"
+                >
+                  <option value="all">All Categories</option>
+                  {categories.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Speed Tier Quick Filter Pills (Smooth scroll on mobile) */}
+            <div className="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-none">
+              <span className="text-[10px] uppercase font-bold text-zinc-400 shrink-0 mr-1 flex items-center gap-1">
+                <Filter className="w-3 h-3 text-emerald-400" /> Tier:
+              </span>
+              {[
+                { id: "all", label: "All Speeds" },
+                { id: "beginner", label: "20-35 Beginner" },
+                { id: "intermediate", label: "40-55 Inter." },
+                { id: "advanced", label: "60-80 Adv." },
+                { id: "expert", label: "85-120 Pro" },
+              ].map((tier) => (
+                <button
+                  key={tier.id}
+                  onClick={() => {
+                    setSelectedSpeedTier(tier.id as SpeedTier);
+                    setSelectedExactWpm("all");
+                  }}
+                  className={`px-2.5 py-1 text-[11px] font-medium rounded-lg whitespace-nowrap border transition-all cursor-pointer shrink-0 ${
+                    selectedSpeedTier === tier.id && selectedExactWpm === "all"
+                      ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/50 font-semibold shadow-sm"
+                      : "bg-[#1e1e1e] text-zinc-400 border-zinc-800 hover:text-zinc-200 hover:border-zinc-700"
+                  }`}
+                >
+                  {tier.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Main Test List */}
+        <div className="flex min-h-0 w-full flex-1 flex-col gap-1.5 overflow-hidden">
+          {/* Desktop Column Header Alignment Row */}
+          <div className="hidden sm:flex lg:hidden px-3.5 py-2 bg-[#202020] border border-zinc-800 rounded-xl items-center text-[11px] font-semibold uppercase tracking-wider text-zinc-400 shrink-0">
+            <div className="w-24 shrink-0 flex items-center gap-2">
+              <span className="w-5 text-right">#</span>
+              <span>Speed</span>
+            </div>
+            <div className="flex-1 min-w-[150px] px-2">Test Title</div>
+            <div className="w-28 sm:w-36 shrink-0 hidden md:block px-2">
+              Category
+            </div>
+            <div className="w-20 shrink-0 text-center flex items-center justify-center">
+              Difficulty
+            </div>
+            <div className="w-20 shrink-0 text-right pr-2">Action</div>
+          </div>
+
+          {/* Test Items List */}
+          <div className="min-h-0 flex-1 overflow-y-auto pr-1 lg:grid lg:grid-cols-2 lg:content-start lg:items-start lg:gap-1.5">
+            {filteredTests.length === 0 ? (
+              <div className="p-8 text-center bg-[#262626] rounded-xl border border-zinc-800 text-zinc-400">
+                <p className="text-sm font-medium text-zinc-300">
+                  No tests match your filter criteria.
+                </p>
+                <button
+                  onClick={() => {
+                    setSearchQuery("");
+                    setSelectedSpeedTier("all");
+                    setSelectedExactWpm("all");
+                    setSelectedCategory("all");
+                  }}
+                  className="mt-2 text-xs text-emerald-400 font-semibold hover:underline cursor-pointer"
+                >
+                  Clear all filters
+                </button>
+              </div>
+            ) : (
+              paginatedTests.map((test, idx) => {
+                const wordCount = test.text.split(/\s+/).filter(Boolean).length;
+                const itemIndex =
+                  test.testNumber ||
+                  (safePage - 1) * effectivePageSize + idx + 1;
+
+                return (
+                  <div key={test.id}>
+                    {/* 1. Mobile Optimized Card Layout (< sm) */}
+                    <div className="sm:hidden rounded-md border border-[#30343b] bg-[#181b21] p-2.5 shadow-sm hover:border-zinc-700 transition-all flex flex-col gap-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-mono font-bold text-zinc-500">
+                            #{itemIndex}
+                          </span>
+                          <div className="px-2 py-0.5 bg-[#1e1e1e] rounded-md border border-zinc-800 text-center">
+                            <span className="text-xs font-bold text-amber-400 font-mono">
+                              {test.targetWpm} WPM
+                            </span>
+                          </div>
+                          <span
+                            className={`text-[9px] font-semibold px-1.5 py-0.5 rounded border ${getDifficultyBadge(
+                              test.difficulty,
+                            )}`}
+                          >
+                            {test.difficulty}
+                          </span>
+                        </div>
+
+                        {test.category && (
+                          <span className="text-[10px] text-zinc-400 bg-[#1e1e1e] border border-zinc-800 px-2 py-0.5 rounded-md truncate max-w-[120px]">
+                            {test.category}
+                          </span>
+                        )}
+                      </div>
+
+                      <div>
+                        <h3 className="font-semibold text-zinc-100 text-sm leading-snug">
+                          {test.title}
+                        </h3>
+                        <p className="text-[11px] text-zinc-400 mt-1 flex items-center gap-1.5">
+                          <FileText className="w-3 h-3 text-zinc-500" />
+                          <span>{wordCount} words</span>
+                          <span className="text-zinc-600">•</span>
+                          <span>Target: {test.targetWpm} WPM</span>
+                        </p>
+                      </div>
+
+                      <button
+                        onClick={() => onStartPredefinedTest(test)}
+                        className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-3 rounded-lg shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 min-h-[38px]"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                        <span>Start Typing Test</span>
+                      </button>
+                    </div>
+
+                    {/* 2. Desktop / Tablet Row (>= sm) */}
+                    <div className="hidden sm:flex rounded-md border border-[#30343b] bg-[#181b21] px-2.5 py-2 shadow-sm hover:border-zinc-700 hover:bg-[#1d2229] transition-all items-center group">
+                      {/* Column 1: Index + Speed Badge */}
+                      <div className="w-24 shrink-0 flex items-center gap-2">
+                        <span className="text-xs font-mono font-semibold text-zinc-400 w-5 shrink-0 text-right">
+                          {itemIndex}.
+                        </span>
+                        <div className="px-2 py-1 bg-[#1e1e1e] group-hover:bg-[#181818] rounded-lg border border-zinc-800 group-hover:border-zinc-700 text-center min-w-[54px] transition-colors">
+                          <span className="text-sm font-bold text-amber-400 font-mono block leading-none">
+                            {test.targetWpm}
+                          </span>
+                          <span className="text-[9px] font-medium text-zinc-400 uppercase leading-none block mt-0.5">
+                            WPM
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Column 2: Test Title & Word Count */}
+                      <div className="flex-1 min-w-[150px] px-2 space-y-0.5">
+                        <h3 className="font-semibold text-zinc-100 text-sm truncate group-hover:text-emerald-300 transition-colors">
+                          {test.title}
+                        </h3>
+                        <div className="flex items-center gap-2 text-[11px] text-zinc-400 font-medium">
+                          <span className="flex items-center gap-1">
+                            <FileText className="w-3 h-3 text-zinc-400" />
+                            <strong className="text-zinc-300 font-semibold">
+                              {wordCount}
+                            </strong>{" "}
+                            words ({test.targetWpm} WPM target)
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Column 3: Category */}
+                      <div className="w-28 sm:w-36 shrink-0 hidden md:flex items-center px-2">
+                        {test.category ? (
+                          <span className="text-xs text-zinc-300 font-medium bg-[#1e1e1e] border border-zinc-800 px-2 py-0.5 rounded-md truncate max-w-full">
+                            {test.category}
+                          </span>
+                        ) : (
+                          <span className="text-xs text-zinc-400">—</span>
+                        )}
+                      </div>
+
+                      {/* Column 4: Difficulty Level */}
+                      <div className="w-20 shrink-0 flex items-center justify-center">
+                        <span
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border shrink-0 ${getDifficultyBadge(
+                            test.difficulty,
+                          )}`}
+                        >
+                          {test.difficulty}
+                        </span>
+                      </div>
+
+                      {/* Column 5: Action Button */}
+                      <div className="w-20 shrink-0 flex items-center justify-end">
+                        <button
+                          onClick={() => onStartPredefinedTest(test)}
+                          className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] py-1.5 px-3 rounded-md shadow-xs transition-all flex items-center gap-1 cursor-pointer active:scale-95"
+                        >
+                          <Play className="w-3 h-3 fill-current" />
+                          <span>Start</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+
+        {/* Bottom Pagination Controls */}
+        {renderPaginationControls()}
+
+        {/* Editorial content is intentionally omitted from the viewport dashboard. */}
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,76 @@
+import { TestDuration } from '../types';
+
+export const DURATION_OPTIONS: { value: TestDuration; label: string }[] = [
+  { value: 60, label: '1 min' },
+  { value: 300, label: '5 min' },
+  { value: 600, label: '10 min' },
+  { value: 900, label: '15 min' },
+  { value: 1200, label: '20 min' },
+  { value: 1500, label: '25 min' },
+  { value: 1800, label: '30 min' },
+];
+
+export function getDurationLabel(seconds: number): string {
+  const mins = Math.floor(seconds / 60);
+  return `${mins} min`;
+}
+
+export function formatTimeRemaining(secondsRemaining: number): string {
+  const clamped = Math.max(0, Math.floor(secondsRemaining));
+  const mins = Math.floor(clamped / 60);
+  const secs = clamped % 60;
+  return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+/**
+ * Standard WPM Calculation: 5 characters = 1 word
+ * WPM = (correct characters / 5) / (elapsed minutes)
+ */
+export function calculateWPM(correctChars: number, elapsedSeconds: number): number {
+  if (elapsedSeconds <= 0 || correctChars <= 0) return 0;
+  const elapsedMinutes = elapsedSeconds / 60;
+  const words = correctChars / 5;
+  return Math.max(0, Math.round(words / elapsedMinutes));
+}
+
+/**
+ * Raw WPM Calculation: total typed characters / 5 / elapsed minutes
+ */
+export function calculateRawWPM(totalTypedChars: number, elapsedSeconds: number): number {
+  if (elapsedSeconds <= 0 || totalTypedChars <= 0) return 0;
+  const elapsedMinutes = elapsedSeconds / 60;
+  const words = totalTypedChars / 5;
+  return Math.max(0, Math.round(words / elapsedMinutes));
+}
+
+/**
+ * Accuracy percentage: (correct characters / total characters typed) * 100
+ */
+export function calculateAccuracy(correctChars: number, totalTypedChars: number): number {
+  if (totalTypedChars <= 0) return 100;
+  const accuracy = (correctChars / totalTypedChars) * 100;
+  return Math.max(0, Math.min(100, Math.round(accuracy * 10) / 10)); // 1 decimal place or rounded
+}
+
+/**
+ * Clean Date formatting for history and records
+ */
+export function formatDate(timestamp: number): string {
+  const date = new Date(timestamp);
+  const now = new Date();
+  const isToday = date.toDateString() === now.toDateString();
+  
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const isYesterday = date.toDateString() === yesterday.toDateString();
+
+  const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  if (isToday) {
+    return `Today, ${timeStr}`;
+  }
+  if (isYesterday) {
+    return `Yesterday, ${timeStr}`;
+  }
+  return `${date.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })} · ${timeStr}`;
+}

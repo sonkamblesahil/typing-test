@@ -1,0 +1,886 @@
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { TestResult, DifficultyLevel } from "../types";
+import {
+  calculateWPM,
+  calculateRawWPM,
+  calculateAccuracy,
+  formatTimeRemaining,
+} from "../utils/calculations";
+import { soundFx } from "../utils/sound";
+import {
+  ArrowLeft,
+  Clock,
+  Zap,
+  Target,
+  ZoomIn,
+  ZoomOut,
+  Type,
+  GripVertical,
+  CheckCircle2,
+  XCircle,
+  RotateCcw,
+  BarChart2,
+  ChevronDown,
+  ChevronUp,
+  Pause,
+  Play,
+  Square,
+  AlertTriangle,
+  Award,
+} from "lucide-react";
+import { isResultEligibleForCertificate } from "../utils/certificates";
+
+interface TypingTestSplitViewProps {
+  testId: string;
+  testTitle: string;
+  category?: string;
+  difficulty?: DifficultyLevel;
+  testText: string;
+  durationSeconds: number;
+  targetWpm?: number;
+  isCustom?: boolean;
+  soundEnabled?: boolean;
+  onToggleSound?: () => void;
+  onFinishTest: (result: TestResult) => void;
+  onBackToSelection: () => void;
+  onNavigateToProgress?: () => void;
+  onClaimCertificate?: (result: TestResult) => void;
+}
+
+const FONT_SIZES = [
+  { label: "S", sizeClass: "text-base leading-relaxed", px: "16px" },
+  { label: "M", sizeClass: "text-lg leading-loose", px: "18px" },
+  { label: "L", sizeClass: "text-xl leading-loose", px: "20px" },
+  { label: "XL", sizeClass: "text-2xl leading-loose", px: "24px" },
+];
+
+export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
+  testId,
+  testTitle,
+  category,
+  difficulty,
+  testText,
+  durationSeconds,
+  targetWpm,
+  isCustom,
+  soundEnabled = true,
+  onFinishTest,
+  onBackToSelection,
+  onNavigateToProgress,
+  onClaimCertificate,
+}) => {
+  const [inputBuffer, setInputBuffer] = useState<string>("");
+  const [isStarted, setIsStarted] = useState<boolean>(false);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [isFinished, setIsFinished] = useState<boolean>(false);
+  const [timeLeft, setTimeLeft] = useState<number>(durationSeconds);
+  const [fontSizeIndex, setFontSizeIndex] = useState<number>(1); // Default to Medium (18px)
+  const [inlineResult, setInlineResult] = useState<TestResult | null>(null);
+  const [isConsoleCollapsed, setIsConsoleCollapsed] = useState<boolean>(false);
+
+  // Custom user-adjustable split width percentage (25% - 75%, default 50%)
+  const [splitPercentage, setSplitPercentage] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem("typing_split_ratio");
+      if (saved) {
+        const parsed = Number(saved);
+        if (!isNaN(parsed) && parsed >= 25 && parsed <= 75) return parsed;
+      }
+    } catch {
+      // fallback
+    }
+    return 50;
+  });
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+
+  const splitWorkspaceRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const passageContainerRef = useRef<HTMLDivElement>(null);
+  const currentCharRef = useRef<HTMLSpanElement>(null);
+
+  const timerStartTimeRef = useRef<number | null>(null);
+  const totalPausedDurationMsRef = useRef<number>(0);
+  const pauseStartTimestampRef = useRef<number | null>(null);
+  const timerIdRef = useRef<number | null>(null);
+  const finishedRef = useRef<boolean>(false);
+
+  // Dragging listener for adjustable split width
+  useEffect(() => {
+    const handlePointerMove = (e: MouseEvent | TouchEvent) => {
+      if (!isDragging || !splitWorkspaceRef.current) return;
+      const clientX =
+        "touches" in e ? e.touches[0].clientX : (e as MouseEvent).clientX;
+      const rect = splitWorkspaceRef.current.getBoundingClientRect();
+      const rawPercent = ((clientX - rect.left) / rect.width) * 100;
+      const clamped = Math.min(75, Math.max(25, Math.round(rawPercent)));
+      setSplitPercentage(clamped);
+    };
+
+    const handlePointerUp = () => {
+      if (isDragging) {
+        setIsDragging(false);
+        try {
+          localStorage.setItem("typing_split_ratio", String(splitPercentage));
+        } catch {
+          // ignore
+        }
+      }
+    };
+
+    if (isDragging) {
+      window.addEventListener("mousemove", handlePointerMove);
+      window.addEventListener("mouseup", handlePointerUp);
+      window.addEventListener("touchmove", handlePointerMove);
+      window.addEventListener("touchend", handlePointerUp);
+    }
+
+    return () => {
+      window.removeEventListener("mousemove", handlePointerMove);
+      window.removeEventListener("mouseup", handlePointerUp);
+      window.removeEventListener("touchmove", handlePointerMove);
+      window.removeEventListener("touchend", handlePointerUp);
+    };
+  }, [isDragging, splitPercentage]);
+
+  // Auto-scroll reference container strictly vertically to keep active char in view
+  useEffect(() => {
+    if (currentCharRef.current && passageContainerRef.current) {
+      const container = passageContainerRef.current;
+      const charEl = currentCharRef.current;
+      const containerRect = container.getBoundingClientRect();
+      const charRect = charEl.getBoundingClientRect();
+
+      // Check if current active char is outside comfortable vertical viewport window
+      const offsetTop = charRect.top - containerRect.top;
+      const targetMidPoint = container.clientHeight * 0.4;
+
+      if (offsetTop > targetMidPoint + 40 || offsetTop < 30) {
+        const scrollDelta = offsetTop - targetMidPoint;
+        container.scrollBy({
+          top: scrollDelta,
+          behavior: "smooth",
+        });
+      }
+    }
+  }, [inputBuffer]);
+
+  // Calculate net elapsed active typing time (excluding pauses)
+  const getNetElapsedTimeSeconds = useCallback(() => {
+    if (!timerStartTimeRef.current) return durationSeconds;
+    const now = Date.now();
+    let currentPauseExtra = 0;
+    if (pauseStartTimestampRef.current) {
+      currentPauseExtra = now - pauseStartTimestampRef.current;
+    }
+    const netMs =
+      now -
+      timerStartTimeRef.current -
+      totalPausedDurationMsRef.current -
+      currentPauseExtra;
+    return Math.min(durationSeconds, Math.max(1, Math.round(netMs / 1000)));
+  }, [durationSeconds]);
+
+  // Finish test callback with mandatory 80% Match Validation
+  const handleFinish = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    setIsFinished(true);
+    setIsPaused(false);
+
+    if (timerIdRef.current) clearInterval(timerIdRef.current);
+
+    const elapsed = getNetElapsedTimeSeconds();
+
+    let finalCorrect = 0;
+    let finalErrors = 0;
+
+    for (let i = 0; i < inputBuffer.length; i++) {
+      if (inputBuffer[i] === testText[i]) finalCorrect++;
+      else finalErrors++;
+    }
+
+    const calculatedAcc = calculateAccuracy(finalCorrect, inputBuffer.length);
+    const calculatedWpm = calculateWPM(finalCorrect, elapsed);
+    const calculatedRawWpm = calculateRawWPM(inputBuffer.length, elapsed);
+
+    // Rule: Must type at least something and have >= 80% match with the paragraph
+    const isMatchFailed =
+      inputBuffer.length < 5 || calculatedAcc < 80 || finalCorrect === 0;
+    const failureReason = isMatchFailed
+      ? `Typing accuracy was ${calculatedAcc}%, which is below the mandatory 80% match threshold. WPM speed is only accredited when at least 80% of typed text accurately matches the reference passage.`
+      : undefined;
+
+    const targetAchieved =
+      !isMatchFailed && (targetWpm ? calculatedWpm >= targetWpm : true);
+
+    const result: TestResult = {
+      id: `result_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
+      timestamp: Date.now(),
+      testTitle,
+      category,
+      difficulty,
+      durationSeconds,
+      timeSpentSeconds: elapsed,
+      wpm: isMatchFailed ? 0 : calculatedWpm,
+      rawWpm: calculatedRawWpm,
+      accuracy: calculatedAcc,
+      totalChars: inputBuffer.length,
+      correctChars: finalCorrect,
+      errorChars: finalErrors,
+      targetWpm,
+      targetAchieved,
+      isMatchFailed,
+      failureReason,
+      isCustom,
+      customTestId: isCustom ? testId : undefined,
+    };
+
+    setInlineResult(result);
+    onFinishTest(result);
+  }, [
+    category,
+    difficulty,
+    durationSeconds,
+    getNetElapsedTimeSeconds,
+    inputBuffer,
+    isCustom,
+    onFinishTest,
+    targetWpm,
+    testId,
+    testText,
+    testTitle,
+  ]);
+
+  // Restart current test session in place
+  const handleRestartTest = () => {
+    if (timerIdRef.current) clearInterval(timerIdRef.current);
+    setInputBuffer("");
+    setIsStarted(false);
+    setIsPaused(false);
+    setIsFinished(false);
+    setInlineResult(null);
+    setTimeLeft(durationSeconds);
+    timerStartTimeRef.current = null;
+    totalPausedDurationMsRef.current = 0;
+    pauseStartTimestampRef.current = null;
+    finishedRef.current = false;
+    setTimeout(() => {
+      textareaRef.current?.focus();
+    }, 50);
+  };
+
+  // Pause / Resume Toggle
+  const handleTogglePause = () => {
+    if (!isStarted || isFinished) return;
+
+    if (!isPaused) {
+      // Pause test
+      setIsPaused(true);
+      pauseStartTimestampRef.current = Date.now();
+    } else {
+      // Resume test
+      if (pauseStartTimestampRef.current) {
+        totalPausedDurationMsRef.current +=
+          Date.now() - pauseStartTimestampRef.current;
+        pauseStartTimestampRef.current = null;
+      }
+      setIsPaused(false);
+      setTimeout(() => {
+        textareaRef.current?.focus();
+      }, 50);
+    }
+  };
+
+  // Stop Test Early
+  const handleStopTest = () => {
+    if (!isStarted || isFinished) return;
+    if (
+      window.confirm(
+        "Do you want to stop the test and evaluate your results now?",
+      )
+    ) {
+      handleFinish();
+    }
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    if (isFinished || isPaused) return;
+    const value = e.target.value;
+
+    if (!isStarted && value.length > 0) {
+      setIsStarted(true);
+      timerStartTimeRef.current = Date.now();
+    }
+
+    const lastCharTyped = value[value.length - 1];
+    const expectedChar = testText[value.length - 1];
+    if (soundEnabled && value.length > inputBuffer.length) {
+      soundFx.playKeypress(lastCharTyped !== expectedChar);
+    }
+
+    setInputBuffer(value);
+    if (value.length >= testText.length) handleFinish();
+  };
+
+  // Active Timer Loop
+  useEffect(() => {
+    if (isStarted && !isFinished && !isPaused) {
+      timerIdRef.current = window.setInterval(() => {
+        if (!timerStartTimeRef.current) return;
+        const now = Date.now();
+        const netElapsedSeconds =
+          (now - timerStartTimeRef.current - totalPausedDurationMsRef.current) /
+          1000;
+        const remaining = Math.max(0, durationSeconds - netElapsedSeconds);
+        setTimeLeft(Math.ceil(remaining));
+        if (remaining <= 0) handleFinish();
+      }, 100);
+    } else {
+      if (timerIdRef.current) clearInterval(timerIdRef.current);
+    }
+    return () => {
+      if (timerIdRef.current) clearInterval(timerIdRef.current);
+    };
+  }, [isStarted, isFinished, isPaused, durationSeconds, handleFinish]);
+
+  // Live WPM calculation
+  const liveWpm = isStarted
+    ? calculateWPM(
+        inputBuffer.split("").filter((c, i) => c === testText[i]).length,
+        getNetElapsedTimeSeconds(),
+      )
+    : 0;
+
+  const currentFontSize = FONT_SIZES[fontSizeIndex];
+
+  return (
+    <div className="w-full h-[100dvh] overflow-hidden flex flex-col bg-[#0f1115] text-zinc-100">
+      {/* 1. Integrated Top Navbar (LeetCode Dark Style) */}
+      <header className="w-full bg-[#181b21] border-b border-[#30343b] shadow-sm shrink-0 z-30">
+        <div className="w-full px-2 sm:px-4 h-12 flex items-center justify-between gap-2">
+          {/* Left: Back button + Test Title + Target */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <button
+              onClick={onBackToSelection}
+              className="flex items-center gap-1 sm:gap-1.5 text-xs font-bold text-zinc-300 hover:text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 px-2 sm:px-3 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Back</span>
+            </button>
+            <div className="flex items-baseline gap-1.5 min-w-0">
+              <h2 className="text-xs sm:text-base font-bold text-zinc-100 tracking-tight truncate max-w-[110px] sm:max-w-xs">
+                {testTitle}
+              </h2>
+              {targetWpm && (
+                <span className="text-[10px] sm:text-[11px] font-bold text-[#ffa116] font-mono hidden md:inline shrink-0">
+                  Goal: {targetWpm} WPM
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Center Controls: Pause/Resume + Stop Buttons (Visible when test is in progress) */}
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            {isStarted && !isFinished && (
+              <div className="flex items-center gap-1 bg-[#1b1b1b] p-0.5 sm:p-1 rounded-lg border border-zinc-750 shadow-inner">
+                {/* Pause / Resume Button */}
+                <button
+                  onClick={handleTogglePause}
+                  className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1 sm:gap-1.5 ${
+                    isPaused
+                      ? "bg-emerald-600 hover:bg-emerald-500 text-white animate-pulse shadow-xs"
+                      : "bg-zinc-800 hover:bg-zinc-700 text-amber-400 hover:text-amber-300 border border-zinc-700"
+                  }`}
+                  title={isPaused ? "Resume Test" : "Pause Test"}
+                >
+                  {isPaused ? (
+                    <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" />
+                  ) : (
+                    <Pause className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  )}
+                  <span className="hidden xs:inline">
+                    {isPaused ? "Resume" : "Pause"}
+                  </span>
+                </button>
+
+                {/* Stop Test Button */}
+                <button
+                  onClick={handleStopTest}
+                  className="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold bg-zinc-800 hover:bg-rose-950/50 text-rose-400 hover:text-rose-300 border border-zinc-700 hover:border-rose-800/60 transition-colors cursor-pointer flex items-center gap-1"
+                  title="Stop test and evaluate current input"
+                >
+                  <Square className="w-3 h-3 fill-current" />
+                  <span className="hidden sm:inline">Stop</span>
+                </button>
+              </div>
+            )}
+
+            {/* Split Width Reset Helper */}
+            <button
+              onClick={() => {
+                setSplitPercentage(50);
+                try {
+                  localStorage.setItem("typing_split_ratio", "50");
+                } catch {}
+              }}
+              title="Reset Passage & Input width to 50% / 50%"
+              className="hidden xl:flex items-center gap-1 bg-[#1e1e1e] hover:bg-zinc-800 px-2.5 py-1.5 rounded-lg border border-zinc-800 text-[11px] font-mono text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
+            >
+              <span>
+                Split: {splitPercentage}% : {100 - splitPercentage}%
+              </span>
+            </button>
+          </div>
+
+          {/* Right: Realtime Session Stats in Navbar */}
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            {/* Time Left */}
+            <div
+              className={`flex items-center gap-1 sm:gap-1.5 bg-[#1e1e1e] px-2 sm:px-2.5 py-1 rounded-lg border ${isPaused ? "border-amber-500/40" : "border-zinc-800"}`}
+            >
+              <Clock
+                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${isPaused ? "text-amber-400" : "text-zinc-400"}`}
+              />
+              <span className="text-[9px] sm:text-[10px] font-semibold text-zinc-400 uppercase hidden xs:inline">
+                {isPaused ? "Paused" : "Time"}
+              </span>
+              <span
+                className={`text-xs sm:text-sm font-bold font-mono ${isPaused ? "text-amber-400" : "text-zinc-200"}`}
+              >
+                {formatTimeRemaining(timeLeft)}
+              </span>
+            </div>
+
+            {/* Live Speed */}
+            <div className="flex items-center gap-1 sm:gap-1.5 bg-[#ffa116]/10 px-2 sm:px-2.5 py-1 rounded-lg border border-[#ffa116]/30">
+              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ffa116]" />
+              <span className="text-[9px] sm:text-[10px] font-semibold text-[#ffa116]/80 uppercase hidden xs:inline">
+                Speed
+              </span>
+              <span className="text-xs sm:text-sm font-bold font-mono text-[#ffa116]">
+                {liveWpm}{" "}
+                <span className="text-[9px] sm:text-[10px] font-semibold">
+                  WPM
+                </span>
+              </span>
+            </div>
+
+            {/* Goal Target */}
+            {targetWpm && (
+              <div className="hidden sm:flex items-center gap-1.5 bg-[#1e1e1e] px-2.5 py-1 rounded-lg border border-zinc-800">
+                <Target className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-[10px] font-semibold text-zinc-400 uppercase">
+                  Goal
+                </span>
+                <span className="text-sm font-bold font-mono text-zinc-300">
+                  {targetWpm}{" "}
+                  <span className="text-[10px] font-semibold">WPM</span>
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* 2. Main Workspace (User Adjustable Split Panel Layout) */}
+      <div className="w-full flex-1 min-h-0 px-2 sm:px-3 md:px-4 py-2 flex flex-col">
+        <div
+          ref={splitWorkspaceRef}
+          className={`w-full h-full min-h-0 flex flex-col md:flex-row items-stretch gap-2 md:gap-0 ${
+            isDragging ? "cursor-col-resize select-none" : ""
+          }`}
+        >
+          {/* LEFT SIDE / TOP (Mobile): Reference Passage */}
+          <div
+            className="w-full md:min-w-[240px] h-[44%] md:h-full bg-[#181b21] rounded-lg shadow-sm border border-[#30343b] flex flex-col overflow-hidden transition-[width] duration-75"
+            style={{
+              width:
+                typeof window !== "undefined" && window.innerWidth >= 768
+                  ? `calc(${splitPercentage}% - 8px)`
+                  : "100%",
+            }}
+          >
+            <div className="px-3 py-2 border-b border-[#30343b] bg-[#12151a] flex items-center justify-between shrink-0">
+              <span className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
+                Reference Passage{" "}
+                <span className="hidden md:inline">({splitPercentage}%)</span>
+              </span>
+              {category && (
+                <span className="text-[10px] font-semibold text-zinc-400 bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700">
+                  {category}
+                </span>
+              )}
+            </div>
+            <div
+              ref={passageContainerRef}
+              className={`flex-1 min-h-0 p-3 sm:p-4 md:p-5 overflow-y-auto overflow-x-hidden font-mono select-none leading-relaxed bg-[#181b21] ${currentFontSize.sizeClass}`}
+            >
+              {(() => {
+                // Group characters by words so words never break midway across lines
+                const words: { startIndex: number; chars: string[] }[] = [];
+                let currentWordChars: string[] = [];
+                let currentWordStartIndex = 0;
+
+                for (let i = 0; i < testText.length; i++) {
+                  const ch = testText[i];
+                  if (currentWordChars.length === 0) {
+                    currentWordStartIndex = i;
+                  }
+                  currentWordChars.push(ch);
+                  if (ch === " " || ch === "\n" || i === testText.length - 1) {
+                    words.push({
+                      startIndex: currentWordStartIndex,
+                      chars: [...currentWordChars],
+                    });
+                    currentWordChars = [];
+                  }
+                }
+
+                return words.map((w, wIdx) => (
+                  <span key={wIdx} className="inline-block whitespace-nowrap">
+                    {w.chars.map((char, cOffset) => {
+                      const charIndex = w.startIndex + cOffset;
+
+                      return (
+                        <span
+                          key={charIndex}
+                          ref={
+                            charIndex === inputBuffer.length
+                              ? currentCharRef
+                              : null
+                          }
+                          className="text-zinc-500"
+                        >
+                          {char === " " ? "\u00A0" : char}
+                        </span>
+                      );
+                    })}
+                  </span>
+                ));
+              })()}
+            </div>
+          </div>
+
+          {/* DRAGGABLE DIVIDER (User can resize passage & input width freely) */}
+          <div
+            onMouseDown={() => setIsDragging(true)}
+            onTouchStart={() => setIsDragging(true)}
+            onDoubleClick={() => {
+              setSplitPercentage(50);
+              try {
+                localStorage.setItem("typing_split_ratio", "50");
+              } catch {}
+            }}
+            title="Drag horizontally to adjust passage / input width (Double-click to reset 50/50)"
+            className={`hidden md:flex w-4 mx-1 items-center justify-center cursor-col-resize group select-none touch-none shrink-0 relative transition-colors ${
+              isDragging ? "opacity-100" : "opacity-70 hover:opacity-100"
+            }`}
+          >
+            <div
+              className={`w-1.5 h-12 rounded-full flex flex-col items-center justify-center transition-all ${
+                isDragging
+                  ? "bg-emerald-500 ring-4 ring-emerald-500/25 scale-y-110"
+                  : "bg-zinc-700 group-hover:bg-emerald-400 group-hover:ring-2 group-hover:ring-emerald-400/20"
+              }`}
+            >
+              <GripVertical className="w-2.5 h-2.5 text-zinc-900 stroke-[3]" />
+            </div>
+          </div>
+
+          {/* RIGHT SIDE: Typing Area + Font Size Control in Header + LeetCode Bottom Results Console */}
+          <div
+            className="w-full md:min-w-[240px] h-[56%] md:h-full bg-[#181b21] rounded-lg shadow-sm border border-[#30343b] flex flex-col overflow-hidden focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500/30 transition-[width] duration-75 relative"
+            style={{
+              width:
+                typeof window !== "undefined" && window.innerWidth >= 768
+                  ? `calc(${100 - splitPercentage}% - 8px)`
+                  : "100%",
+            }}
+          >
+            {/* Typing Area Header with Font Size Adjusting Controls */}
+            <div className="px-3 py-2 border-b border-[#30343b] bg-[#12151a] flex items-center justify-between shrink-0 gap-2">
+              <div className="flex items-center gap-2">
+                <Type className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
+                  Typing Area ({100 - splitPercentage}%)
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3">
+                {/* Font Size Adjusting Buttons In Header */}
+                <div className="flex items-center gap-1 bg-[#1a1a1a] px-1 py-0.5 rounded-lg border border-zinc-750">
+                  <button
+                    onClick={() =>
+                      setFontSizeIndex((prev) => Math.max(0, prev - 1))
+                    }
+                    disabled={fontSizeIndex === 0}
+                    className="p-1 text-zinc-400 hover:text-zinc-200 disabled:opacity-30 rounded transition-colors cursor-pointer"
+                    title="Decrease Font Size"
+                  >
+                    <ZoomOut className="w-3 h-3" />
+                  </button>
+                  <span className="text-[11px] font-mono font-bold px-1 text-zinc-300">
+                    {currentFontSize.px}
+                  </span>
+                  <button
+                    onClick={() =>
+                      setFontSizeIndex((prev) =>
+                        Math.min(FONT_SIZES.length - 1, prev + 1),
+                      )
+                    }
+                    disabled={fontSizeIndex === FONT_SIZES.length - 1}
+                    className="p-1 text-zinc-400 hover:text-zinc-200 disabled:opacity-30 rounded transition-colors cursor-pointer"
+                    title="Increase Font Size"
+                  >
+                    <ZoomIn className="w-3 h-3" />
+                  </button>
+                </div>
+
+                <span className="text-[11px] font-semibold text-zinc-400 font-mono hidden sm:inline">
+                  {inputBuffer.length}/{testText.length}
+                </span>
+              </div>
+            </div>
+
+            {/* Textarea Area */}
+            <div className="flex-1 min-h-0 p-3 sm:p-4 md:p-5 overflow-hidden bg-[#181b21] relative">
+              <textarea
+                ref={textareaRef}
+                value={inputBuffer}
+                onChange={handleInputChange}
+                disabled={isFinished || isPaused}
+                placeholder={
+                  isPaused
+                    ? "Test paused. Click Resume above to continue typing..."
+                    : "Start typing the passage here..."
+                }
+                className={`w-full h-full font-mono bg-transparent resize-none focus:outline-none text-zinc-100 placeholder:text-zinc-600 overflow-y-auto leading-relaxed ${currentFontSize.sizeClass}`}
+                autoFocus
+                spellCheck={false}
+                autoCapitalize="none"
+                autoComplete="off"
+                autoCorrect="off"
+              />
+
+              {/* Pause Overlay */}
+              {isPaused && (
+                <div className="absolute inset-0 bg-[#121212]/85 backdrop-blur-xs flex flex-col items-center justify-center gap-3 p-6 text-center z-10">
+                  <div className="w-12 h-12 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <Pause className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-zinc-100 mb-0.5">
+                      Test Paused
+                    </h3>
+                    <p className="text-xs text-zinc-400 max-w-xs">
+                      Timer is stopped. Take a breather and click resume
+                      whenever you're ready.
+                    </p>
+                  </div>
+                  <button
+                    onClick={handleTogglePause}
+                    className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-5 rounded-lg shadow-xs transition-all flex items-center gap-2 cursor-pointer active:scale-95"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Resume Typing</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* LEETCODE BOTTOM RESULTS CONSOLE / POPUP (with 80% Match Validation) */}
+            {inlineResult && (
+              <div
+                className={`w-full bg-[#181b21] border-t border-[#30343b] shadow-2xl transition-all duration-300 shrink-0 z-20 ${
+                  isConsoleCollapsed ? "h-9" : "max-h-[48%]"
+                }`}
+              >
+                {/* Console Top Bar */}
+                <div className="px-3 py-1.5 bg-[#12151a] border-b border-[#30343b] flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {inlineResult.isMatchFailed ? (
+                      <span className="inline-flex items-center gap-1.5 text-rose-400 font-bold text-xs bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 rounded">
+                        <XCircle className="w-3.5 h-3.5" />
+                        <span>Failed • Match Below 80%</span>
+                      </span>
+                    ) : inlineResult.targetAchieved ? (
+                      <span className="inline-flex items-center gap-1.5 text-emerald-400 font-bold text-xs bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Accepted • Target Met</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 text-amber-400 font-bold text-xs bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Completed • Target Missed</span>
+                      </span>
+                    )}
+
+                    <span className="text-[11px] font-mono text-zinc-400 hidden sm:inline">
+                      Time: {inlineResult.timeSpentSeconds}s
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setIsConsoleCollapsed(!isConsoleCollapsed)}
+                      className="p-1 text-zinc-400 hover:text-zinc-200 rounded transition-colors cursor-pointer"
+                      title={
+                        isConsoleCollapsed
+                          ? "Expand Results"
+                          : "Collapse Results"
+                      }
+                    >
+                      {isConsoleCollapsed ? (
+                        <ChevronUp className="w-4 h-4" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Console Body Stats & Actions */}
+                {!isConsoleCollapsed && (
+                  <div className="p-2.5 sm:p-3 space-y-2">
+                    {/* Failed Warning Banner if < 80% Match */}
+                    {inlineResult.isMatchFailed && (
+                      <div className="bg-rose-500/10 border border-rose-500/30 rounded-lg p-2.5 flex items-start gap-2.5 text-rose-300 text-xs">
+                        <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold text-rose-200">
+                            Test Failed: Insufficient Paragraph Match (
+                            {inlineResult.accuracy}% Accuracy)
+                          </p>
+                          <p className="text-[11px] text-rose-400/90 mt-0.5">
+                            At least <strong>80%</strong> of your typed text
+                            must accurately match the reference paragraph.
+                            Random or mismatched characters are not accredited
+                            for speed benchmarks.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Compact Stat Badges Grid */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
+                      {/* WPM Speed */}
+                      <div className="bg-[#1e1e1e] border border-zinc-800 p-2 rounded-lg">
+                        <div className="text-[10px] text-zinc-400 uppercase font-semibold">
+                          Speed
+                        </div>
+                        <div
+                          className={`text-base font-bold font-mono ${inlineResult.isMatchFailed ? "text-zinc-500 line-through" : "text-emerald-400"}`}
+                        >
+                          {inlineResult.wpm}{" "}
+                          <span className="text-[10px] text-zinc-400 font-normal">
+                            WPM
+                          </span>
+                        </div>
+                        <div className="text-[9px] text-zinc-500 font-mono">
+                          {inlineResult.isMatchFailed
+                            ? "Disqualified"
+                            : `Raw: ${inlineResult.rawWpm} WPM`}
+                        </div>
+                      </div>
+
+                      {/* Accuracy */}
+                      <div className="bg-[#1e1e1e] border border-zinc-800 p-2 rounded-lg">
+                        <div className="text-[10px] text-zinc-400 uppercase font-semibold">
+                          Match Accuracy
+                        </div>
+                        <div
+                          className={`text-base font-bold font-mono ${inlineResult.isMatchFailed ? "text-rose-400" : "text-zinc-100"}`}
+                        >
+                          {inlineResult.accuracy}%
+                        </div>
+                        <div className="text-[9px] text-zinc-500 font-mono">
+                          Req: &ge;80% • {inlineResult.errorChars} errors
+                        </div>
+                      </div>
+
+                      {/* Characters Typed */}
+                      <div className="bg-[#1e1e1e] border border-zinc-800 p-2 rounded-lg">
+                        <div className="text-[10px] text-zinc-400 uppercase font-semibold">
+                          Characters
+                        </div>
+                        <div className="text-base font-bold font-mono text-zinc-100">
+                          {inlineResult.totalChars}
+                        </div>
+                        <div className="text-[9px] text-emerald-400/80 font-mono">
+                          {inlineResult.correctChars} matched
+                        </div>
+                      </div>
+
+                      {/* Target Goal */}
+                      <div className="bg-[#1e1e1e] border border-zinc-800 p-2 rounded-lg">
+                        <div className="text-[10px] text-zinc-400 uppercase font-semibold">
+                          Target Goal
+                        </div>
+                        <div className="text-base font-bold font-mono text-amber-400">
+                          {inlineResult.targetWpm
+                            ? `${inlineResult.targetWpm} WPM`
+                            : "Free"}
+                        </div>
+                        <div className="text-[9px] text-zinc-400">
+                          {inlineResult.isMatchFailed
+                            ? "✗ Failed"
+                            : inlineResult.targetAchieved
+                              ? "✓ Passed"
+                              : "Target not met"}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Console Bottom Action Buttons */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-zinc-800">
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={handleRestartTest}
+                          className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-1.5 px-3.5 rounded-lg shadow-xs transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span>Try Again</span>
+                        </button>
+
+                        {/* Claim Certificate Button if eligible */}
+                        {isResultEligibleForCertificate(inlineResult)
+                          .eligible &&
+                          onClaimCertificate && (
+                            <button
+                              onClick={() => onClaimCertificate(inlineResult)}
+                              className="bg-[#ffa116] hover:bg-[#ff8f00] text-black font-bold text-xs py-1.5 px-3 rounded-lg shadow-md transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+                            >
+                              <Award className="w-3.5 h-3.5 stroke-[2.5]" />
+                              <span>Claim Certificate</span>
+                            </button>
+                          )}
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        {onNavigateToProgress && (
+                          <button
+                            onClick={onNavigateToProgress}
+                            className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-semibold text-xs py-1.5 px-3 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
+                          >
+                            <BarChart2 className="w-3.5 h-3.5 text-emerald-400" />
+                            <span>View Progress</span>
+                          </button>
+                        )}
+                        <button
+                          onClick={onBackToSelection}
+                          className="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700 font-semibold text-xs py-1.5 px-3 rounded-lg transition-colors cursor-pointer"
+                        >
+                          Back to Tests
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,74 @@
+export type TestDuration = 60 | 300 | 600 | 900 | 1200 | 1500 | 1800; // in seconds: 1m, 5m, 10m, 15m, 20m, 25m, 30m
+
+export type ActiveSection = 'standard' | 'custom' | 'progress' | 'certificates' | 'guide' | 'about' | 'privacy' | 'terms';
+
+export type DifficultyLevel = 'Easy' | 'Medium' | 'Hard' | 'Expert';
+
+export type CertificateTier = 'Novice' | 'Intermediate' | 'Proficient' | 'Advanced' | 'Pro' | 'Master' | 'Grandmaster';
+
+export interface TypingCertificate {
+  id: string; // e.g. "TS-2026-X8B2"
+  recipientName: string;
+  wpm: number;
+  rawWpm: number;
+  accuracy: number;
+  durationSeconds: number;
+  testTitle: string;
+  issueDate: string;
+  issueTimestamp: number;
+  tier: CertificateTier;
+  verificationCode: string;
+}
+
+export interface PredefinedTest {
+  id: string;
+  testNumber: number;
+  title: string;
+  category: string;
+  text: string;
+  durationSeconds: TestDuration;
+  targetWpm?: number;
+  difficulty: DifficultyLevel;
+}
+
+export interface CustomTest {
+  id: string;
+  name: string;
+  text: string;
+  defaultDurationSeconds: number;
+  targetWpm: number;
+  createdAt: number;
+  bestWpm?: number;
+  bestAccuracy?: number;
+  totalAttempts?: number;
+}
+
+export interface TestResult {
+  id: string;
+  timestamp: number;
+  testTitle: string;
+  category?: string;
+  difficulty?: DifficultyLevel;
+  durationSeconds: number;
+  timeSpentSeconds: number;
+  wpm: number;
+  rawWpm: number;
+  accuracy: number;
+  totalChars: number;
+  correctChars: number;
+  errorChars: number;
+  targetWpm?: number;
+  targetAchieved?: boolean;
+  isMatchFailed?: boolean;
+  failureReason?: string;
+  isCustom?: boolean;
+  customTestId?: string;
+  isPersonalBest?: boolean;
+}
+
+export interface UserSettings {
+  theme: 'dark' | 'light';
+  soundEnabled: boolean;
+  fontSize: 'small' | 'medium' | 'large';
+  selectedDuration: TestDuration;
+}

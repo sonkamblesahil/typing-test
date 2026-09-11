@@ -13,15 +13,12 @@ import {
   ChevronRight,
   CalendarDays,
   Flame,
-  Target,
   Clock,
 } from "lucide-react";
 
 interface ProgressDashboardProps {
   onStartNewTest: () => void;
   onClearHistory?: () => void;
-  onClaimCertificate?: (result: TestResult) => void;
-  onNavigateToCertificates?: () => void;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -40,8 +37,6 @@ const formatDuration = (seconds: number) => {
 export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
   onStartNewTest,
   onClearHistory,
-  onClaimCertificate,
-  onNavigateToCertificates,
 }) => {
   const [history, setHistory] = useState<TestResult[]>(() =>
     getStoredHistory(),
@@ -276,18 +271,6 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
       return matchesSearch && matchesDifficulty && matchesDuration;
     });
   }, [history, searchQuery, selectedDifficulty, selectedDurationFilter]);
-
-  const bestQualifyingResult = useMemo(() => {
-    const eligible = history.filter(
-      (h) =>
-        !h.isMatchFailed &&
-        h.accuracy >= 85 &&
-        (h.durationSeconds >= 60 || (h.timeSpentSeconds || 0) >= 60),
-    );
-    return eligible.length
-      ? [...eligible].sort((a, b) => b.wpm - a.wpm)[0]
-      : null;
-  }, [history]);
 
   const resetHistory = () => {
     if (!window.confirm("Reset all typing statistics and submission history?"))
@@ -586,40 +569,6 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
               ))}
             </div>
           </section>
-
-          {/* Certificate */}
-          {bestQualifyingResult && onClaimCertificate && (
-            <section className="mt-6 flex w-full flex-col gap-3 rounded-lg border border-[#3a2f18] bg-[#ffa116]/5 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <Target className="mt-0.5 h-5 w-5 shrink-0 text-[#ffa116]" />
-                <div>
-                  <p className="text-sm font-semibold text-[#e8e8e6]">
-                    Certificate unlocked
-                  </p>
-                  <p className="mt-0.5 text-sm text-[#a8a8a8]">
-                    Your best qualifying run: {bestQualifyingResult.wpm} WPM at{" "}
-                    {bestQualifyingResult.accuracy}% accuracy
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => onClaimCertificate(bestQualifyingResult)}
-                  className="rounded-md bg-[#ffa116] px-3 py-2 text-xs font-semibold text-black hover:bg-[#ffb13b]"
-                >
-                  Issue certificate
-                </button>
-                {onNavigateToCertificates && (
-                  <button
-                    onClick={onNavigateToCertificates}
-                    className="rounded-md border border-[#2e2e2e] px-3 py-2 text-xs text-[#c6c6c6] hover:bg-[#262626]"
-                  >
-                    View certificates
-                  </button>
-                )}
-              </div>
-            </section>
-          )}
 
           {/* Test performance */}
           <section className="mt-6 w-full rounded-lg border border-[#262626] bg-[#1a1a1a]">

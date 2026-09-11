@@ -26,9 +26,7 @@ import {
   Play,
   Square,
   AlertTriangle,
-  Award,
 } from "lucide-react";
-import { isResultEligibleForCertificate } from "../utils/certificates";
 
 interface TypingTestSplitViewProps {
   testId: string;
@@ -44,7 +42,6 @@ interface TypingTestSplitViewProps {
   onFinishTest: (result: TestResult) => void;
   onBackToSelection: () => void;
   onNavigateToProgress?: () => void;
-  onClaimCertificate?: (result: TestResult) => void;
 }
 
 const FONT_SIZES = [
@@ -67,7 +64,6 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
   onFinishTest,
   onBackToSelection,
   onNavigateToProgress,
-  onClaimCertificate,
 }) => {
   const [inputBuffer, setInputBuffer] = useState<string>("");
   const [isStarted, setIsStarted] = useState<boolean>(false);
@@ -841,19 +837,6 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
                           <RotateCcw className="w-3.5 h-3.5" />
                           <span>Try Again</span>
                         </button>
-
-                        {/* Claim Certificate Button if eligible */}
-                        {isResultEligibleForCertificate(inlineResult)
-                          .eligible &&
-                          onClaimCertificate && (
-                            <button
-                              onClick={() => onClaimCertificate(inlineResult)}
-                              className="bg-[#ffa116] hover:bg-[#ff8f00] text-black font-bold text-xs py-1.5 px-3 rounded-lg shadow-md transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
-                            >
-                              <Award className="w-3.5 h-3.5 stroke-[2.5]" />
-                              <span>Claim Certificate</span>
-                            </button>
-                          )}
                       </div>
 
                       <div className="flex items-center gap-2">

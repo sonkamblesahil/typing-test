@@ -1,6 +1,6 @@
 export type TestDuration = 60 | 300 | 600 | 900 | 1200 | 1500 | 1800; // in seconds: 1m, 5m, 10m, 15m, 20m, 25m, 30m
 
-export type ActiveSection = 'standard' | 'custom' | 'progress' | 'certificates' | 'guide' | 'about' | 'privacy' | 'terms';
+export type ActiveSection = 'standard' | 'custom' | 'progress' | 'guide' | 'about' | 'privacy' | 'terms';
 
 export type DifficultyLevel = 'Easy' | 'Medium' | 'Hard' | 'Expert';
 

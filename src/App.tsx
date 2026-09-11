@@ -6,7 +6,6 @@ import {
   CustomTest,
   TestResult,
   DifficultyLevel,
-  TypingCertificate,
 } from "./types";
 import {
   getStoredSettings,
@@ -16,16 +15,12 @@ import {
   deleteCustomTest,
   saveStoredHistory,
   clearAllTypingData,
-  getSavedRecipientName,
 } from "./utils/storage";
-import { createCertificateFromResult } from "./utils/certificates";
 import { Header } from "./components/Header";
 import { TestSelectionList } from "./components/TestSelectionList";
 import { CustomTestsList } from "./components/CustomTestsList";
 import { TypingTestSplitView } from "./components/TypingTestSplitView";
 import { ProgressDashboard } from "./components/ProgressDashboard";
-import { CertificatesHub } from "./components/CertificatesHub";
-import { CertificateModal } from "./components/CertificateModal";
 import { TypingGuidePage } from "./components/TypingGuidePage";
 import { AboutPage } from "./components/AboutPage";
 import { PrivacyPolicyPage } from "./components/PrivacyPolicyPage";
@@ -52,11 +47,6 @@ export default function App() {
   const [isCreateCustomModalOpen, setIsCreateCustomModalOpen] =
     useState<boolean>(false);
 
-  // Certificate Modal state
-  const [activeCertificate, setActiveCertificate] =
-    useState<TypingCertificate | null>(null);
-  const [isCertModalOpen, setIsCertModalOpen] = useState<boolean>(false);
-
   // Persistent settings & Custom tests
   const [settings, setSettings] = useState<UserSettings>(() =>
     getStoredSettings(),
@@ -80,10 +70,6 @@ export default function App() {
       case "standard":
         document.title =
           "Typing Test — Free Online Typing Speed Test & WPM Benchmark";
-        break;
-      case "certificates":
-        document.title =
-          "Official Typing Speed & Accuracy Certification — Typing Test";
         break;
       case "custom":
         document.title =
@@ -219,30 +205,11 @@ export default function App() {
     setCustomTests(getCustomTests());
   };
 
-  // Claim Certificate from test result or progress dashboard
-  const handleClaimCertificate = (result: TestResult) => {
-    const savedName = getSavedRecipientName();
-    const cert = createCertificateFromResult(
-      result,
-      savedName || "Typist Achiever",
-    );
-    setActiveCertificate(cert);
-    setIsCertModalOpen(true);
-  };
-
-  // View existing certificate from vault
-  const handleViewCertificate = (cert: TypingCertificate) => {
-    setActiveCertificate(cert);
-    setIsCertModalOpen(true);
-  };
-
   // Clear all data
   const handleClearAllData = () => {
     clearAllTypingData();
     setCustomTests(getCustomTests());
     setActiveRunningTest(null);
-    setActiveCertificate(null);
-    setIsCertModalOpen(false);
   };
 
   const isTestRunning = Boolean(activeRunningTest);
@@ -289,7 +256,6 @@ export default function App() {
               setActiveRunningTest(null);
               setActiveSection("progress");
             }}
-            onClaimCertificate={handleClaimCertificate}
           />
         )}
 
@@ -304,16 +270,7 @@ export default function App() {
           />
         )}
 
-        {/* State 3: Official Certification Hub */}
-        {!activeRunningTest && activeSection === "certificates" && (
-          <CertificatesHub
-            onStartExam={handleStartPredefinedTest}
-            onViewCertificate={handleViewCertificate}
-            onBackToTests={() => setActiveSection("standard")}
-          />
-        )}
-
-        {/* State 4: Custom Speed Tests List */}
+        {/* State 3: Custom Speed Tests List */}
         {!activeRunningTest && activeSection === "custom" && (
           <CustomTestsList
             customTests={customTests}
@@ -323,33 +280,31 @@ export default function App() {
           />
         )}
 
-        {/* State 5: Progress & Performance Reports Dashboard */}
+        {/* State 4: Progress & Performance Reports Dashboard */}
         {!activeRunningTest && activeSection === "progress" && (
           <ProgressDashboard
             onStartNewTest={() => setActiveSection("standard")}
-            onClaimCertificate={handleClaimCertificate}
-            onNavigateToCertificates={() => setActiveSection("certificates")}
           />
         )}
 
-        {/* State 6: Educational Typing Guide */}
+        {/* State 5: Educational Typing Guide */}
         {!activeRunningTest && activeSection === "guide" && (
           <TypingGuidePage onBackToHome={() => setActiveSection("standard")} />
         )}
 
-        {/* State 7: About Us & Methodology */}
+        {/* State 6: About Us & Methodology */}
         {!activeRunningTest && activeSection === "about" && (
           <AboutPage onBackToHome={() => setActiveSection("standard")} />
         )}
 
-        {/* State 8: Privacy Policy (GDPR / CCPA / DART Cookies) */}
+        {/* State 7: Privacy Policy (GDPR / CCPA / DART Cookies) */}
         {!activeRunningTest && activeSection === "privacy" && (
           <PrivacyPolicyPage
             onBackToHome={() => setActiveSection("standard")}
           />
         )}
 
-        {/* State 9: Terms of Service */}
+        {/* State 8: Terms of Service */}
         {!activeRunningTest && activeSection === "terms" && (
           <TermsOfServicePage
             onBackToHome={() => setActiveSection("standard")}
@@ -361,13 +316,6 @@ export default function App() {
       {!isTestRunning && (
         <Footer onSelectSection={(sec) => setActiveSection(sec)} />
       )}
-
-      {/* Official Certificate Viewer & Customizer Modal */}
-      <CertificateModal
-        isOpen={isCertModalOpen}
-        certificate={activeCertificate}
-        onClose={() => setIsCertModalOpen(false)}
-      />
 
       {/* Create Custom Test Modal */}
       <CreateCustomTestModal

@@ -1,9 +1,7 @@
 import React from "react";
 import { TestResult } from "../types";
 import { getDurationLabel } from "../utils/calculations";
-import { isResultEligibleForCertificate } from "../utils/certificates";
 import {
-  Award,
   ArrowLeft,
   RotateCcw,
   Target,
@@ -16,20 +14,16 @@ interface ResultsModalProps {
   result: TestResult;
   onTestAgain: () => void;
   onBackToSelection: () => void;
-  onClaimCertificate?: (result: TestResult) => void;
 }
 
 export const ResultsModal: React.FC<ResultsModalProps> = ({
   result,
   onTestAgain,
   onBackToSelection,
-  onClaimCertificate,
 }) => {
   const isGoalAchieved = result.targetWpm
     ? result.wpm >= result.targetWpm
     : false;
-  const certificateEligibility = isResultEligibleForCertificate(result);
-
   return (
     <div className="w-full h-full min-h-0 overflow-hidden bg-[#0f1115] text-zinc-300 px-4 sm:px-6 py-4 flex flex-col">
       <div className="w-full h-full min-h-0 flex flex-col rounded-xl border border-[#30343b] bg-[#181b21] overflow-hidden">
@@ -153,33 +147,6 @@ export const ResultsModal: React.FC<ResultsModalProps> = ({
               </span>
             </div>
           </section>
-
-          {/* Certificate */}
-          {certificateEligibility.eligible && onClaimCertificate && (
-            <section className="col-span-12 rounded-lg border border-amber-500/30 bg-amber-500/[0.06] px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-md bg-[#ffa116]/10 border border-[#ffa116]/25 text-[#ffa116] flex items-center justify-center shrink-0">
-                  <Award className="w-4.5 h-4.5" />
-                </div>
-                <div className="min-w-0">
-                  <h4 className="text-xs font-bold text-zinc-100">
-                    Official Certification Available
-                  </h4>
-                  <p className="text-[10px] text-zinc-500 truncate">
-                    {result.wpm} WPM • {result.accuracy}% Accuracy meets
-                    standard benchmark criteria.
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => onClaimCertificate(result)}
-                className="shrink-0 inline-flex items-center gap-1.5 bg-[#ffa116] hover:bg-[#ff8f00] text-black font-bold text-xs py-2 px-4 rounded-md transition-colors cursor-pointer active:scale-95"
-              >
-                <Award className="w-3.5 h-3.5" />
-                Claim Certificate
-              </button>
-            </section>
-          )}
         </main>
 
         {/* Actions */}

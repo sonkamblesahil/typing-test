@@ -1,7 +1,7 @@
 import React from "react";
 import { ActiveSection, TestDuration } from "../types";
 import { Logo } from "./Logo";
-import { BarChart3, Plus, Trash2, BookOpen, Info, Award } from "lucide-react";
+import { BarChart3, Plus, Trash2, BookOpen, Info } from "lucide-react";
 
 interface HeaderProps {
   activeSection: ActiveSection;
@@ -44,18 +44,6 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <span className="hidden sm:inline">Practice Tests</span>
               <span className="sm:hidden">Tests</span>
-            </button>
-
-            <button
-              onClick={() => onSelectSection("certificates")}
-              className={`px-2.5 py-1.5 rounded-md text-xs font-bold whitespace-nowrap transition-colors cursor-pointer flex items-center gap-1.5 ${
-                activeSection === "certificates"
-                  ? "bg-[#ffa116] text-black"
-                  : "bg-[#22262d] text-zinc-300 border border-[#30343b] hover:text-[#ffa116] hover:border-[#4a3a24]"
-              }`}
-            >
-              <Award className="w-3.5 h-3.5" />
-              Certificates
             </button>
 
             <button

@@ -21,14 +21,6 @@ export const Footer: React.FC<FooterProps> = ({ onSelectSection }) => {
 
         <nav className="flex items-center justify-end gap-3 text-[10px] whitespace-nowrap">
           <button
-            onClick={() => onSelectSection("certificates")}
-            className="text-[#ffa116] hover:text-[#ffb84d] font-semibold transition-colors cursor-pointer"
-          >
-            Certificates
-          </button>
-          <span className="text-zinc-700">•</span>
-
-          <button
             onClick={() => onSelectSection("guide")}
             className="hover:text-zinc-100 transition-colors cursor-pointer"
           >

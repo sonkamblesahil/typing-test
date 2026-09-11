@@ -28,6 +28,7 @@ import { TermsOfServicePage } from "./components/TermsOfServicePage";
 import { Footer } from "./components/Footer";
 import { CreateCustomTestModal } from "./components/CreateCustomTestModal";
 import { ResetConfirmModal } from "./components/ResetConfirmModal";
+import { Analytics } from "@vercel/analytics/react";
 
 interface ActiveRunningTest {
   id: string;
@@ -330,6 +331,9 @@ export default function App() {
         onClose={() => setIsResetModalOpen(false)}
         onConfirm={handleClearAllData}
       />
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }

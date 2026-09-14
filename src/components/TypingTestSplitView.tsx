@@ -4,6 +4,7 @@ import {
   calculateWPM,
   calculateRawWPM,
   calculateAccuracy,
+  countMatchingChars,
   formatTimeRemaining,
 } from "../utils/calculations";
 import { soundFx } from "../utils/sound";
@@ -73,6 +74,7 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
   const [fontSizeIndex, setFontSizeIndex] = useState<number>(1); // Default to Medium (18px)
   const [inlineResult, setInlineResult] = useState<TestResult | null>(null);
   const [isConsoleCollapsed, setIsConsoleCollapsed] = useState<boolean>(false);
+  const [showSubmitConfirm, setShowSubmitConfirm] = useState<boolean>(false);
 
   // Custom user-adjustable split width percentage (25% - 75%, default 50%)
   const [splitPercentage, setSplitPercentage] = useState<number>(() => {
@@ -187,13 +189,8 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
 
     const elapsed = getNetElapsedTimeSeconds();
 
-    let finalCorrect = 0;
-    let finalErrors = 0;
-
-    for (let i = 0; i < inputBuffer.length; i++) {
-      if (inputBuffer[i] === testText[i]) finalCorrect++;
-      else finalErrors++;
-    }
+    const finalCorrect = countMatchingChars(testText, inputBuffer);
+    const finalErrors = Math.max(0, inputBuffer.length - finalCorrect);
 
     const calculatedAcc = calculateAccuracy(finalCorrect, inputBuffer.length);
     const calculatedWpm = calculateWPM(finalCorrect, elapsed);
@@ -255,6 +252,7 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
     setIsPaused(false);
     setIsFinished(false);
     setInlineResult(null);
+    setShowSubmitConfirm(false);
     setTimeLeft(durationSeconds);
     timerStartTimeRef.current = null;
     totalPausedDurationMsRef.current = 0;
@@ -287,16 +285,14 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
     }
   };
 
-  // Stop Test Early
-  const handleStopTest = () => {
+  const handleSubmit = () => {
     if (!isStarted || isFinished) return;
-    if (
-      window.confirm(
-        "Do you want to stop the test and evaluate your results now?",
-      )
-    ) {
-      handleFinish();
-    }
+    setShowSubmitConfirm(true);
+  };
+
+  const confirmSubmit = () => {
+    setShowSubmitConfirm(false);
+    handleFinish();
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -315,7 +311,6 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
     }
 
     setInputBuffer(value);
-    if (value.length >= testText.length) handleFinish();
   };
 
   // Active Timer Loop
@@ -340,12 +335,15 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
   }, [isStarted, isFinished, isPaused, durationSeconds, handleFinish]);
 
   // Live WPM calculation
-  const liveWpm = isStarted
-    ? calculateWPM(
-        inputBuffer.split("").filter((c, i) => c === testText[i]).length,
-        getNetElapsedTimeSeconds(),
-      )
-    : 0;
+  const correctCharsSoFar = countMatchingChars(testText, inputBuffer);
+
+  const liveElapsed = Math.max(1, getNetElapsedTimeSeconds());
+
+  const liveWpm = isStarted ? calculateWPM(correctCharsSoFar, liveElapsed) : 0;
+
+  const liveAccuracy = isStarted
+    ? calculateAccuracy(correctCharsSoFar, inputBuffer.length)
+    : 100;
 
   const currentFontSize = FONT_SIZES[fontSizeIndex];
 
@@ -399,14 +397,14 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
                   </span>
                 </button>
 
-                {/* Stop Test Button */}
+                {/* Submit Button */}
                 <button
-                  onClick={handleStopTest}
-                  className="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold bg-zinc-800 hover:bg-rose-950/50 text-rose-400 hover:text-rose-300 border border-zinc-700 hover:border-rose-800/60 transition-colors cursor-pointer flex items-center gap-1"
-                  title="Stop test and evaluate current input"
+                  onClick={handleSubmit}
+                  className="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-500/60 transition-colors cursor-pointer flex items-center gap-1"
+                  title="Submit your typing and evaluate the result"
                 >
-                  <Square className="w-3 h-3 fill-current" />
-                  <span className="hidden sm:inline">Stop</span>
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span className="hidden sm:inline">Submit</span>
                 </button>
               </div>
             )}
@@ -632,6 +630,14 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
                   </button>
                 </div>
 
+                <button
+                  onClick={handleSubmit}
+                  disabled={!isStarted || isFinished || isPaused}
+                  className="bg-emerald-600 hover:bg-emerald-500 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:border-zinc-700 text-white text-[11px] font-bold py-1.5 px-3 rounded-lg border border-emerald-500/60 transition-all cursor-pointer disabled:cursor-not-allowed"
+                >
+                  Submit
+                </button>
+
                 <span className="text-[11px] font-semibold text-zinc-400 font-mono hidden sm:inline">
                   {inputBuffer.length}/{testText.length}
                 </span>
@@ -685,6 +691,66 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
             </div>
 
             {/* LEETCODE BOTTOM RESULTS CONSOLE / POPUP (with 80% Match Validation) */}
+            {showSubmitConfirm && (
+              <div className="absolute inset-0 bg-[#0f1115]/85 backdrop-blur-sm z-30 flex items-center justify-center p-4">
+                <div className="w-full max-w-md rounded-2xl border border-zinc-700 bg-[#181b21] shadow-2xl p-5">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                      <CheckCircle2 className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-zinc-100">
+                        Submit typing test?
+                      </h3>
+                      <p className="text-xs text-zinc-400">
+                        Your result will be calculated now.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 mb-4 text-xs">
+                    <div className="bg-[#1e1e1e] border border-zinc-800 rounded-lg p-2.5">
+                      <div className="text-[10px] uppercase text-zinc-400">
+                        Characters
+                      </div>
+                      <div className="mt-1 text-sm font-bold font-mono text-zinc-100">
+                        {inputBuffer.length}
+                      </div>
+                    </div>
+                    <div className="bg-[#1e1e1e] border border-zinc-800 rounded-lg p-2.5">
+                      <div className="text-[10px] uppercase text-zinc-400">
+                        Accuracy
+                      </div>
+                      <div className="mt-1 text-sm font-bold font-mono text-emerald-400">
+                        {liveAccuracy}%
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-zinc-300 mb-4">
+                    You must match at least{" "}
+                    <span className="font-bold text-emerald-400">80%</span> of
+                    the passage to pass.
+                  </p>
+
+                  <div className="flex items-center justify-end gap-2">
+                    <button
+                      onClick={() => setShowSubmitConfirm(false)}
+                      className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-semibold text-xs py-2 px-3 rounded-lg transition-colors cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      onClick={confirmSubmit}
+                      className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-3 rounded-lg shadow-xs transition-all cursor-pointer"
+                    >
+                      Submit Now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {inlineResult && (
               <div
                 className={`w-full bg-[#181b21] border-t border-[#30343b] shadow-2xl transition-all duration-300 shrink-0 z-20 ${

@@ -26,6 +26,19 @@ export function formatTimeRemaining(secondsRemaining: number): string {
  * Standard WPM Calculation: 5 characters = 1 word
  * WPM = (correct characters / 5) / (elapsed minutes)
  */
+export function countMatchingChars(reference: string, actual: string): number {
+  const maxLength = Math.max(reference.length, actual.length);
+  let matches = 0;
+
+  for (let i = 0; i < maxLength; i++) {
+    if (actual[i] === reference[i]) {
+      matches++;
+    }
+  }
+
+  return matches;
+}
+
 export function calculateWPM(correctChars: number, elapsedSeconds: number): number {
   if (elapsedSeconds <= 0 || correctChars <= 0) return 0;
   const elapsedMinutes = elapsedSeconds / 60;

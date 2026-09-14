@@ -1,6 +1,6 @@
 import React from "react";
 import { TestResult } from "../types";
-import { getDurationLabel } from "../utils/calculations";
+import { formatTimeRemaining } from "../utils/calculations";
 import {
   ArrowLeft,
   RotateCcw,
@@ -109,7 +109,7 @@ export const ResultsModal: React.FC<ResultsModalProps> = ({
                 </span>
               </div>
               <span className="mt-2 text-2xl font-bold text-zinc-100">
-                {getDurationLabel(result.durationSeconds)}
+                {formatTimeRemaining(result.timeSpentSeconds)}
               </span>
             </div>
 

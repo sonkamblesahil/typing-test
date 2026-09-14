@@ -175,7 +175,7 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
       timerStartTimeRef.current -
       totalPausedDurationMsRef.current -
       currentPauseExtra;
-    return Math.min(durationSeconds, Math.max(1, Math.round(netMs / 1000)));
+    return Math.min(durationSeconds, Math.max(0.1, netMs / 1000));
   }, [durationSeconds]);
 
   // Finish test callback with mandatory 80% Match Validation

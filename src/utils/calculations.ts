@@ -27,12 +27,71 @@ export function formatTimeRemaining(secondsRemaining: number): string {
  * WPM = (correct characters / 5) / (elapsed minutes)
  */
 export function countMatchingChars(reference: string, actual: string): number {
-  const maxLength = Math.max(reference.length, actual.length);
+  const lookaheadLimit = 32;
+  const matchRunLength = 2;
+  let referenceIndex = 0;
+  let actualIndex = 0;
   let matches = 0;
 
-  for (let i = 0; i < maxLength; i++) {
-    if (actual[i] === reference[i]) {
+  const hasMatchingRun = (
+    firstReferenceIndex: number,
+    firstActualIndex: number,
+  ): boolean => {
+    for (let offset = 0; offset < matchRunLength; offset++) {
+      if (
+        reference[firstReferenceIndex + offset] !==
+        actual[firstActualIndex + offset]
+      ) {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  while (actualIndex < actual.length && referenceIndex < reference.length) {
+    if (actual[actualIndex] === reference[referenceIndex]) {
       matches++;
+      actualIndex++;
+      referenceIndex++;
+      continue;
+    }
+
+    let referenceResyncOffset = -1;
+    let actualResyncOffset = -1;
+
+    for (
+      let offset = 1;
+      offset <= lookaheadLimit && referenceIndex + offset < reference.length;
+      offset++
+    ) {
+      if (hasMatchingRun(referenceIndex + offset, actualIndex)) {
+        referenceResyncOffset = offset;
+        break;
+      }
+    }
+
+    for (
+      let offset = 1;
+      offset <= lookaheadLimit && actualIndex + offset < actual.length;
+      offset++
+    ) {
+      if (hasMatchingRun(referenceIndex, actualIndex + offset)) {
+        actualResyncOffset = offset;
+        break;
+      }
+    }
+
+    if (
+      actualResyncOffset !== -1 &&
+      (referenceResyncOffset === -1 ||
+        actualResyncOffset < referenceResyncOffset)
+    ) {
+      actualIndex += actualResyncOffset;
+    } else if (referenceResyncOffset !== -1) {
+      referenceIndex += referenceResyncOffset;
+    } else {
+      actualIndex++;
+      referenceIndex++;
     }
   }
 

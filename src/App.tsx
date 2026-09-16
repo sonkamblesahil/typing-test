@@ -99,41 +99,6 @@ export default function App() {
     }
   }, [activeSection, activeRunningTest]);
 
-  // Load Auto ads only on pages with substantial editorial content.
-  useEffect(() => {
-    const scriptId = "google-adsense-script";
-    const isContentPage =
-      !activeRunningTest &&
-      (activeSection === "guide" || activeSection === "about");
-    const existingScript = document.getElementById(scriptId);
-    const removeAdElements = () => {
-      document
-        .querySelectorAll(".google-auto-placed, ins.adsbygoogle")
-        .forEach((element) => element.remove());
-    };
-
-    if (!isContentPage) {
-      existingScript?.remove();
-      removeAdElements();
-      return;
-    }
-
-    if (existingScript) return;
-
-    const script = document.createElement("script");
-    script.id = scriptId;
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.src =
-      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3708596612444604";
-    document.head.appendChild(script);
-
-    return () => {
-      document.getElementById(scriptId)?.remove();
-      removeAdElements();
-    };
-  }, [activeSection, activeRunningTest]);
-
   // Apply dark/light theme to document
   useEffect(() => {
     const root = document.documentElement;

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { PredefinedTest, TestDuration } from "../types";
 import { DURATION_OPTIONS } from "../utils/calculations";
 import {
@@ -23,36 +23,149 @@ import { PublisherEditorialSection } from "./PublisherEditorialSection";
 
 interface TestSelectionListProps {
   selectedDuration: TestDuration;
-  onSelectDuration: (duration: TestDuration) => void;
+  onSelectDuration: (duration: TestDuration | null) => void;
   onStartPredefinedTest: (test: PredefinedTest) => void;
 }
 
 type SpeedTier = "all" | "beginner" | "intermediate" | "advanced" | "expert";
+
+const TEST_SELECTION_STATE_KEY = "typing-test-selection-state-v1";
+
+interface PersistedTestSelectionState {
+  searchQuery: string;
+  selectedSpeedTier: SpeedTier;
+  selectedExactWpm: number | "all";
+  selectedCategory: string;
+  currentPage: number;
+  pageSize: number;
+  durationFilter: TestDuration | null;
+}
+
+const getPersistedTestSelectionState = (): Partial<PersistedTestSelectionState> => {
+  if (typeof window === "undefined") return {};
+
+  try {
+    const raw = window.localStorage.getItem(TEST_SELECTION_STATE_KEY);
+    if (!raw) return {};
+
+    const parsed = JSON.parse(raw) as Partial<PersistedTestSelectionState>;
+
+    return {
+      ...(typeof parsed.searchQuery === "string"
+        ? { searchQuery: parsed.searchQuery }
+        : {}),
+      ...(typeof parsed.selectedSpeedTier === "string"
+        ? { selectedSpeedTier: parsed.selectedSpeedTier as SpeedTier }
+        : {}),
+      ...(parsed.selectedExactWpm === "all" ||
+      typeof parsed.selectedExactWpm === "number"
+        ? { selectedExactWpm: parsed.selectedExactWpm }
+        : {}),
+      ...(typeof parsed.selectedCategory === "string"
+        ? { selectedCategory: parsed.selectedCategory }
+        : {}),
+      ...(typeof parsed.currentPage === "number" && parsed.currentPage >= 1
+        ? { currentPage: Math.floor(parsed.currentPage) }
+        : {}),
+      ...(typeof parsed.pageSize === "number" &&
+      [10, 15, 25, 50, 105].includes(parsed.pageSize)
+        ? { pageSize: parsed.pageSize }
+        : {}),
+      ...(parsed.durationFilter === null || typeof parsed.durationFilter === "string"
+        ? { durationFilter: parsed.durationFilter as TestDuration | null }
+        : {}),
+    };
+  } catch {
+    return {};
+  }
+};
+
+const persistTestSelectionState = (state: PersistedTestSelectionState) => {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.localStorage.setItem(
+      TEST_SELECTION_STATE_KEY,
+      JSON.stringify(state),
+    );
+  } catch {
+    // Ignore storage failures (private mode, quota, disabled storage, etc.).
+  }
+};
 
 export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   selectedDuration,
   onSelectDuration,
   onStartPredefinedTest,
 }) => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedSpeedTier, setSelectedSpeedTier] = useState<SpeedTier>("all");
-  const [selectedExactWpm, setSelectedExactWpm] = useState<number | "all">(
-    "all",
+  const persistedState = useMemo(getPersistedTestSelectionState, []);
+
+  const [searchQuery, setSearchQuery] = useState(
+    persistedState.searchQuery ?? "",
   );
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedSpeedTier, setSelectedSpeedTier] = useState<SpeedTier>(
+    persistedState.selectedSpeedTier ?? "all",
+  );
+  const [selectedExactWpm, setSelectedExactWpm] = useState<number | "all">(
+    persistedState.selectedExactWpm ?? "all",
+  );
+  const [selectedCategory, setSelectedCategory] = useState(
+    persistedState.selectedCategory ?? "all",
+  );
 
   // Pagination state
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(15);
+  const [currentPage, setCurrentPage] = useState<number>(
+    persistedState.currentPage ?? 1,
+  );
+  const [pageSize, setPageSize] = useState<number>(
+    persistedState.pageSize ?? 15,
+  );
   const [durationFilter, setDurationFilter] = useState<TestDuration | null>(
-    selectedDuration,
+    persistedState.durationFilter !== undefined
+      ? persistedState.durationFilter
+      : selectedDuration,
   );
 
   const [allTests, setAllTests] = useState<PredefinedTest[]>([]);
+  const skipInitialDurationSync = useRef(true);
+  const skipInitialPageReset = useRef(true);
 
+  // Do not overwrite the restored duration with the parent's default on mount.
+  // After mount, parent-driven duration changes are still respected.
   useEffect(() => {
+    if (skipInitialDurationSync.current) {
+      skipInitialDurationSync.current = false;
+
+      if (persistedState.durationFilter !== undefined) {
+        onSelectDuration(persistedState.durationFilter);
+      }
+      return;
+    }
+
     setDurationFilter(selectedDuration);
-  }, [selectedDuration]);
+  }, [selectedDuration, onSelectDuration, persistedState.durationFilter]);
+
+  // Persist the complete selection so leaving the test and returning restores
+  // the exact duration, filters, page size, and page.
+  useEffect(() => {
+    persistTestSelectionState({
+      searchQuery,
+      selectedSpeedTier,
+      selectedExactWpm,
+      selectedCategory,
+      currentPage,
+      pageSize,
+      durationFilter,
+    });
+  }, [
+    searchQuery,
+    selectedSpeedTier,
+    selectedExactWpm,
+    selectedCategory,
+    currentPage,
+    pageSize,
+    durationFilter,
+  ]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -81,8 +194,14 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
     return Array.from(set);
   }, [allTests]);
 
-  // Reset to page 1 whenever any filter or duration changes
+  // Reset to page 1 whenever any filter or duration changes, but keep the
+  // persisted page on the first render when returning from a completed test.
   useEffect(() => {
+    if (skipInitialPageReset.current) {
+      skipInitialPageReset.current = false;
+      return;
+    }
+
     setCurrentPage(1);
   }, [
     durationFilter,
@@ -375,7 +494,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                   onClick={() => {
                     const nextDuration = isSelected ? null : opt.value;
                     setDurationFilter(nextDuration);
-                    if (nextDuration !== null) onSelectDuration(nextDuration);
+                    onSelectDuration(nextDuration);
                   }}
                   className={`px-3 py-1.5 rounded-xl font-semibold text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 border ${
                     isSelected

@@ -75,6 +75,7 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
   const [inlineResult, setInlineResult] = useState<TestResult | null>(null);
   const [isConsoleCollapsed, setIsConsoleCollapsed] = useState<boolean>(false);
   const [showSubmitConfirm, setShowSubmitConfirm] = useState<boolean>(false);
+  const [typedContentScrollTop, setTypedContentScrollTop] = useState(0);
 
   // Custom user-adjustable split width percentage (25% - 75%, default 50%)
   const [splitPercentage, setSplitPercentage] = useState<number>(() => {
@@ -93,6 +94,7 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
 
   const splitWorkspaceRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const typedContentRef = useRef<HTMLDivElement>(null);
   const passageContainerRef = useRef<HTMLDivElement>(null);
   const currentCharRef = useRef<HTMLSpanElement>(null);
 
@@ -646,17 +648,60 @@ export const TypingTestSplitView: React.FC<TypingTestSplitViewProps> = ({
 
             {/* Textarea Area */}
             <div className="flex-1 min-h-0 p-3 sm:p-4 md:p-5 overflow-hidden bg-[#181b21] relative">
+              {inlineResult && (
+                <div
+                  ref={typedContentRef}
+                  aria-hidden="true"
+                  className={`absolute inset-0 pointer-events-none overflow-hidden whitespace-pre-wrap break-words font-mono leading-relaxed ${currentFontSize.sizeClass}`}
+                >
+                  <div
+                    className="p-3 sm:p-4 md:p-5"
+                    style={{
+                      transform: `translateY(-${typedContentScrollTop}px)`,
+                    }}
+                  >
+                    {inputBuffer.split("").map((char, charIndex) => (
+                      <span
+                        key={`typed-${charIndex}`}
+                        className={
+                          charIndex >= testText.length ||
+                          char !== testText[charIndex]
+                            ? "text-rose-100 bg-rose-500/70 rounded-sm"
+                            : "text-zinc-100"
+                        }
+                      >
+                        {char}
+                      </span>
+                    ))}
+                    {testText
+                      .slice(inputBuffer.length)
+                      .split("")
+                      .map((char, charIndex) => (
+                        <span
+                          key={`skipped-${charIndex}`}
+                          className="text-white bg-white/20 rounded-sm"
+                        >
+                          {char}
+                        </span>
+                      ))}
+                  </div>
+                </div>
+              )}
+
               <textarea
                 ref={textareaRef}
                 value={inputBuffer}
                 onChange={handleInputChange}
+                onScroll={(event) =>
+                  setTypedContentScrollTop(event.currentTarget.scrollTop)
+                }
                 disabled={isFinished || isPaused}
                 placeholder={
                   isPaused
                     ? "Test paused. Click Resume above to continue typing..."
                     : "Start typing the passage here..."
                 }
-                className={`w-full h-full font-mono bg-transparent resize-none focus:outline-none text-zinc-100 placeholder:text-zinc-600 overflow-y-auto leading-relaxed ${currentFontSize.sizeClass}`}
+                className={`relative z-10 w-full h-full p-0 font-mono bg-transparent resize-none focus:outline-none ${inlineResult ? "text-transparent" : "text-zinc-100"} caret-zinc-100 placeholder:text-zinc-600 overflow-y-auto leading-relaxed ${currentFontSize.sizeClass}`}
                 autoFocus
                 spellCheck={false}
                 autoCapitalize="none"

@@ -18,6 +18,8 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
+  UserRound,
+  SlidersHorizontal,
 } from "lucide-react";
 import { PublisherEditorialSection } from "./PublisherEditorialSection";
 
@@ -28,6 +30,54 @@ interface TestSelectionListProps {
 }
 
 type SpeedTier = "all" | "beginner" | "intermediate" | "advanced" | "expert";
+type Difficulty = "all" | "Easy" | "Medium" | "Hard" | "Expert";
+
+const TEST_PROFILE_KEY = "typing-test-user-profile-v1";
+
+interface RecommendationProfile {
+  currentWpm: number;
+  preferredDuration: TestDuration | "all";
+  preferredCategory: string;
+  preferredDifficulty: Difficulty;
+}
+
+const DEFAULT_RECOMMENDATION_PROFILE: RecommendationProfile = {
+  currentWpm: 40,
+  preferredDuration: "all",
+  preferredCategory: "all",
+  preferredDifficulty: "all",
+};
+
+const getRecommendationProfile = (): RecommendationProfile => {
+  if (typeof window === "undefined") return DEFAULT_RECOMMENDATION_PROFILE;
+
+  try {
+    const raw = window.localStorage.getItem(TEST_PROFILE_KEY);
+    if (!raw) return DEFAULT_RECOMMENDATION_PROFILE;
+    const parsed = JSON.parse(raw) as Partial<RecommendationProfile>;
+
+    return {
+      currentWpm:
+        typeof parsed.currentWpm === "number" && parsed.currentWpm > 0
+          ? Math.min(120, Math.max(10, parsed.currentWpm))
+          : DEFAULT_RECOMMENDATION_PROFILE.currentWpm,
+      preferredDuration:
+        parsed.preferredDuration === "all" || typeof parsed.preferredDuration === "string"
+          ? (parsed.preferredDuration as TestDuration | "all")
+          : "all",
+      preferredCategory:
+        typeof parsed.preferredCategory === "string" ? parsed.preferredCategory : "all",
+      preferredDifficulty:
+        ["all", "Easy", "Medium", "Hard", "Expert"].includes(
+          parsed.preferredDifficulty as string,
+        )
+          ? (parsed.preferredDifficulty as Difficulty)
+          : "all",
+    };
+  } catch {
+    return DEFAULT_RECOMMENDATION_PROFILE;
+  }
+};
 
 const TEST_SELECTION_STATE_KEY = "typing-test-selection-state-v1";
 
@@ -39,6 +89,7 @@ interface PersistedTestSelectionState {
   currentPage: number;
   pageSize: number;
   durationFilter: TestDuration | null;
+  showRecommendedOnly: boolean;
 }
 
 const getPersistedTestSelectionState = (): Partial<PersistedTestSelectionState> => {
@@ -73,6 +124,9 @@ const getPersistedTestSelectionState = (): Partial<PersistedTestSelectionState> 
         : {}),
       ...(parsed.durationFilter === null || typeof parsed.durationFilter === "string"
         ? { durationFilter: parsed.durationFilter as TestDuration | null }
+        : {}),
+      ...(typeof parsed.showRecommendedOnly === "boolean"
+        ? { showRecommendedOnly: parsed.showRecommendedOnly }
         : {}),
     };
   } catch {
@@ -111,6 +165,13 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   );
   const [selectedCategory, setSelectedCategory] = useState(
     persistedState.selectedCategory ?? "all",
+  );
+  const [showRecommendedOnly, setShowRecommendedOnly] = useState(
+    persistedState.showRecommendedOnly ?? false,
+  );
+  const [showProfileSettings, setShowProfileSettings] = useState(false);
+  const [recommendationProfile, setRecommendationProfile] = useState<RecommendationProfile>(
+    getRecommendationProfile,
   );
 
   // Pagination state
@@ -156,6 +217,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
       currentPage,
       pageSize,
       durationFilter,
+      showRecommendedOnly,
     });
   }, [
     searchQuery,
@@ -165,6 +227,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
     currentPage,
     pageSize,
     durationFilter,
+    showRecommendedOnly,
   ]);
 
   useEffect(() => {
@@ -264,25 +327,92 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
     selectedCategory,
   ]);
 
+  const updateRecommendationProfile = (patch: Partial<RecommendationProfile>) => {
+    setRecommendationProfile((current) => {
+      const next = { ...current, ...patch };
+      try {
+        window.localStorage.setItem(TEST_PROFILE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage failures.
+      }
+      return next;
+    });
+  };
+
+  // Score each test against the user's profile. Higher is a closer match.
+  const recommendedTests = useMemo(() => {
+    const profile = recommendationProfile;
+    const difficultyWeight: Record<Difficulty, number> = {
+      all: 0,
+      Easy: 1,
+      Medium: 2,
+      Hard: 3,
+      Expert: 4,
+    };
+
+    return filteredTests
+      .map((test) => {
+        const wpmDistance = Math.abs(test.targetWpm - profile.currentWpm);
+        const progressiveTargetBonus =
+          test.targetWpm >= profile.currentWpm &&
+          test.targetWpm <= profile.currentWpm + 10
+            ? 25
+            : 0;
+        const wpmScore = Math.max(0, 45 - wpmDistance * 2) + progressiveTargetBonus;
+        const durationScore =
+          profile.preferredDuration === "all" || profile.preferredDuration === durationFilter
+            ? 15
+            : 0;
+        const categoryScore =
+          profile.preferredCategory === "all" ||
+          profile.preferredCategory === test.category
+            ? 15
+            : 0;
+        const difficultyScore =
+          profile.preferredDifficulty === "all"
+            ? 10
+            : profile.preferredDifficulty === test.difficulty
+              ? 15
+              : Math.max(0, 10 - Math.abs(
+                  difficultyWeight[profile.preferredDifficulty] -
+                    difficultyWeight[test.difficulty as Difficulty],
+                ) * 4);
+
+        return {
+          test,
+          score: wpmScore + durationScore + categoryScore + difficultyScore,
+        };
+      })
+      .sort((a, b) => b.score - a.score);
+  }, [filteredTests, recommendationProfile, durationFilter]);
+
+  const displayedTests = useMemo(
+    () =>
+      showRecommendedOnly
+        ? recommendedTests.filter((item) => item.score >= 55).map((item) => item.test)
+        : filteredTests,
+    [showRecommendedOnly, recommendedTests, filteredTests],
+  );
+
   // Total pages and safe current page
   const effectivePageSize =
-    pageSize === 0 ? Math.max(1, filteredTests.length) : pageSize;
+    pageSize === 0 ? Math.max(1, displayedTests.length) : pageSize;
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredTests.length / effectivePageSize),
+    Math.ceil(displayedTests.length / effectivePageSize),
   );
   const safePage = Math.min(Math.max(1, currentPage), totalPages);
 
   // Paginated tests slice
   const paginatedTests = useMemo(() => {
-    if (pageSize === 0) return filteredTests; // Show all
+    if (pageSize === 0) return displayedTests; // Show all
     const startIdx = (safePage - 1) * pageSize;
-    return filteredTests.slice(startIdx, startIdx + pageSize);
-  }, [filteredTests, safePage, pageSize]);
+    return displayedTests.slice(startIdx, startIdx + pageSize);
+  }, [displayedTests, safePage, pageSize]);
 
   const startIndex =
-    filteredTests.length === 0 ? 0 : (safePage - 1) * effectivePageSize + 1;
-  const endIndex = Math.min(safePage * effectivePageSize, filteredTests.length);
+    displayedTests.length === 0 ? 0 : (safePage - 1) * effectivePageSize + 1;
+  const endIndex = Math.min(safePage * effectivePageSize, displayedTests.length);
 
   // Generate page numbers array for pagination buttons
   const paginationRange = useMemo(() => {
@@ -339,7 +469,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   };
 
   const renderPaginationControls = () => {
-    if (filteredTests.length === 0) return null;
+    if (displayedTests.length === 0) return null;
 
     return (
       <div className="w-full shrink-0 flex flex-col sm:flex-row items-center justify-between gap-2 bg-[#181b21] px-3 py-1.5 rounded-md border border-zinc-800 text-xs text-zinc-300">
@@ -354,7 +484,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
             <strong className="text-zinc-100 font-semibold">{endIndex}</strong>{" "}
             of{" "}
             <strong className="text-zinc-100 font-semibold">
-              {filteredTests.length}
+              {displayedTests.length}
             </strong>
           </span>
 
@@ -511,6 +641,111 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
             })}
           </div>
 
+          {/* Profile-based recommendations */}
+          <div className="mt-2 border-t border-zinc-800/80 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowRecommendedOnly((value) => !value)}
+                  className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    showRecommendedOnly
+                      ? "bg-emerald-600 text-white border-emerald-400"
+                      : "bg-[#1e1e1e] text-zinc-300 border-zinc-700 hover:border-zinc-600"
+                  }`}
+                >
+                  <UserRound className="w-3.5 h-3.5" />
+                  Recommended for me
+                </button>
+                <span className="text-[10px] text-zinc-500">
+                  Based on {recommendationProfile.currentWpm} WPM profile
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowProfileSettings((value) => !value)}
+                className="px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-[#1e1e1e] text-[11px] font-medium text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 cursor-pointer flex items-center gap-1.5"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                Profile settings
+              </button>
+            </div>
+
+            {showProfileSettings && (
+              <div className="mt-2 grid grid-cols-1 sm:grid-cols-4 gap-2 p-2 rounded-lg border border-zinc-800 bg-[#14171b]">
+                <label className="text-[10px] text-zinc-400">
+                  Current WPM
+                  <input
+                    type="number"
+                    min={10}
+                    max={120}
+                    value={recommendationProfile.currentWpm}
+                    onChange={(e) =>
+                      updateRecommendationProfile({
+                        currentWpm: Number(e.target.value) || 10,
+                      })
+                    }
+                    className="mt-1 w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-200 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500"
+                  />
+                </label>
+                <label className="text-[10px] text-zinc-400">
+                  Preferred duration
+                  <select
+                    value={recommendationProfile.preferredDuration}
+                    onChange={(e) =>
+                      updateRecommendationProfile({
+                        preferredDuration: e.target.value as TestDuration | "all",
+                      })
+                    }
+                    className="mt-1 w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-200 rounded-md border border-zinc-700"
+                  >
+                    <option value="all">Any duration</option>
+                    {DURATION_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="text-[10px] text-zinc-400">
+                  Preferred category
+                  <select
+                    value={recommendationProfile.preferredCategory}
+                    onChange={(e) =>
+                      updateRecommendationProfile({ preferredCategory: e.target.value })
+                    }
+                    className="mt-1 w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-200 rounded-md border border-zinc-700"
+                  >
+                    <option value="all">Any category</option>
+                    {categories.map((category) => (
+                      <option key={category} value={category}>
+                        {category}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="text-[10px] text-zinc-400">
+                  Difficulty
+                  <select
+                    value={recommendationProfile.preferredDifficulty}
+                    onChange={(e) =>
+                      updateRecommendationProfile({
+                        preferredDifficulty: e.target.value as Difficulty,
+                      })
+                    }
+                    className="mt-1 w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-200 rounded-md border border-zinc-700"
+                  >
+                    <option value="all">Any difficulty</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                    <option value="Expert">Expert</option>
+                  </select>
+                </label>
+              </div>
+            )}
+          </div>
+
           {/* Search, Speed Tier & Category Controls */}
           <div className="mt-2 border-t border-zinc-800/80 pt-2 flex flex-col gap-1.5">
             {/* Search Input & Dropdowns Row */}
@@ -615,7 +850,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
 
           {/* Test Items List */}
           <div className="min-h-0 flex-1 overflow-y-auto pr-1 lg:grid lg:grid-cols-2 lg:content-start lg:items-start lg:gap-1.5">
-            {filteredTests.length === 0 ? (
+            {displayedTests.length === 0 ? (
               <div className="p-8 text-center bg-[#262626] rounded-xl border border-zinc-800 text-zinc-400">
                 <p className="text-sm font-medium text-zinc-300">
                   No tests match your filter criteria.

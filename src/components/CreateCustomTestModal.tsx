@@ -184,11 +184,14 @@ export const CreateCustomTestModal: React.FC<CreateCustomTestModalProps> = ({
                 >
                   {DURATION_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
-                      {opt.label} ({opt.value}s)
+                      {opt.label} ({opt.value}s + {Math.round(opt.value / 3)}s bonus)
                     </option>
                   ))}
                 </select>
               </div>
+              <p className="mt-1 text-[11px] text-zinc-400">
+                ⚡ Includes <strong className="text-emerald-400 font-semibold">+1/3 bonus time</strong> (+{Math.round(durationSeconds / 3)}s extra) so drills are unhurried and relaxed.
+              </p>
             </div>
 
             {/* Target Speed */}

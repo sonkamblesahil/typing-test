@@ -19,6 +19,11 @@ export const PublisherEditorialSection: React.FC = () => {
         'To prevent artificial speed inflation from random keystrokes or skipping words, our testing engine requires at least 80% accuracy against the reference passage for a session to be certified.',
     },
     {
+      question: 'Why do practice tests and drills include +1/3 extra relaxed time?',
+      answer:
+        'To reduce typing anxiety and avoid strict abrupt cutoffs mid-word, every practice drill and test includes a +1/3 extra bonus time allowance (e.g. 80s for 1 min, 560s for 7 min). Your final WPM is always calculated from your precise net elapsed time, giving you a calm, realistic typing environment.',
+    },
+    {
       question: 'What is considered a good typing speed for programmers and professionals?',
       answer:
         'The global average typing speed is approximately 40 WPM. For software engineers, data analysts, and writers, a productive range is 60–80 WPM with 95%+ accuracy. Competitive typists often exceed 100–120 WPM.',

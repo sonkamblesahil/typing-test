@@ -179,7 +179,7 @@ export const CertificatesHub: React.FC<CertificatesHubProps> = ({
               <Clock className="w-3 h-3 text-zinc-400" />
               Duration:
             </span>
-            {([60, 300, 600] as TestDuration[]).map((dur) => (
+            {([60, 300, 420, 600] as TestDuration[]).map((dur) => (
               <button
                 key={dur}
                 onClick={() => setSelectedDuration(dur)}

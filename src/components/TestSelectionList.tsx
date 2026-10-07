@@ -639,6 +639,12 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                 </button>
               );
             })}
+            <span
+              className="ml-2 text-[11px] text-emerald-400 font-medium whitespace-nowrap hidden sm:inline-flex items-center gap-1 bg-emerald-950/40 border border-emerald-800/40 px-2 py-1 rounded-md"
+              title="All practice tests include +1/3 extra relaxed time so you are not abruptly cut off"
+            >
+              ⚡ +1/3 Bonus Time
+            </span>
           </div>
 
           {/* Profile-based recommendations */}

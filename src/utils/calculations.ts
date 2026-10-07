@@ -3,12 +3,24 @@ import { TestDuration } from '../types';
 export const DURATION_OPTIONS: { value: TestDuration; label: string }[] = [
   { value: 60, label: '1 min' },
   { value: 300, label: '5 min' },
+  { value: 420, label: '7 min' },
   { value: 600, label: '10 min' },
   { value: 900, label: '15 min' },
   { value: 1200, label: '20 min' },
   { value: 1500, label: '25 min' },
   { value: 1800, label: '30 min' },
 ];
+
+/**
+ * Calculates 1/3 extra bonus time so practice and tests are not strictly cut off.
+ */
+export function getBonusSeconds(durationSeconds: number): number {
+  return Math.max(1, Math.round(durationSeconds / 3));
+}
+
+export function getRelaxedDurationSeconds(durationSeconds: number): number {
+  return durationSeconds + getBonusSeconds(durationSeconds);
+}
 
 export function getDurationLabel(seconds: number): string {
   const mins = Math.floor(seconds / 60);

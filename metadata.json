@@ -1,6 +1,6 @@
 {
   "name": "Typing Speed Test",
-  "description": "A high-performance typing speed test, benchmark, and touch typing practice platform featuring 105+ stories across 20-120 WPM, real-time analytics, custom drills, and downloadable high-resolution typing speed certificates.",
+  "description": "A high-performance typing speed test, benchmark, and touch typing practice platform featuring 2,520+ stories across 20-120 WPM, 1 to 30 min tests (including 7 min), relaxed timer buffers, real-time analytics, and downloadable certificates.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -16,6 +16,8 @@ import {
   calculateAccuracy,
   countMatchingChars,
   formatTimeRemaining,
+  getRelaxedDurationSeconds,
+  getBonusSeconds,
 } from "../utils/calculations";
 
 import { soundFx } from "../utils/sound";
@@ -292,6 +294,9 @@ export const TypingTestSplitView: React.FC<
   onBackToSelection,
   onNavigateToProgress,
 }) => {
+  const bonusSeconds = getBonusSeconds(durationSeconds);
+  const totalAllowedSeconds = getRelaxedDurationSeconds(durationSeconds);
+
   const [inputBuffer, setInputBuffer] =
     useState<string>("");
 
@@ -305,7 +310,7 @@ export const TypingTestSplitView: React.FC<
     useState<boolean>(false);
 
   const [timeLeft, setTimeLeft] =
-    useState<number>(durationSeconds);
+    useState<number>(totalAllowedSeconds);
 
   const [fontSizeIndex, setFontSizeIndex] =
     useState<number>(1);
@@ -555,10 +560,10 @@ export const TypingTestSplitView: React.FC<
         currentPauseExtra;
 
       return Math.min(
-        durationSeconds,
+        totalAllowedSeconds,
         Math.max(0.1, netMs / 1000),
       );
-    }, [durationSeconds]);
+    }, [totalAllowedSeconds]);
 
   /*
    * ============================================================
@@ -726,7 +731,7 @@ export const TypingTestSplitView: React.FC<
 
     setShowSubmitConfirm(false);
 
-    setTimeLeft(durationSeconds);
+    setTimeLeft(totalAllowedSeconds);
 
     timerStartTimeRef.current = null;
 
@@ -886,7 +891,7 @@ export const TypingTestSplitView: React.FC<
 
           const remaining = Math.max(
             0,
-            durationSeconds -
+            totalAllowedSeconds -
               netElapsedSeconds,
           );
 
@@ -921,7 +926,7 @@ export const TypingTestSplitView: React.FC<
     isStarted,
     isFinished,
     isPaused,
-    durationSeconds,
+    totalAllowedSeconds,
     handleFinish,
   ]);
 
@@ -1116,6 +1121,14 @@ export const TypingTestSplitView: React.FC<
                 {formatTimeRemaining(
                   timeLeft,
                 )}
+              </span>
+
+              {/* Relaxed 1/3 extra time indicator */}
+              <span
+                className="hidden lg:inline-flex items-center text-[9px] font-semibold text-emerald-400 bg-emerald-950/70 border border-emerald-800/70 px-1.5 py-0.5 rounded"
+                title={`Includes +${bonusSeconds}s (1/3 bonus time) so practice is relaxed and not strictly cut off`}
+              >
+                +1/3 Time
               </span>
             </div>
 

@@ -42,6 +42,7 @@ import {
   Play,
   AlertTriangle,
   Delete,
+  X,
 } from "lucide-react";
 
 interface TypingTestSplitViewProps {
@@ -84,6 +85,9 @@ const FONT_SIZES = [
     px: "24px",
   },
 ];
+
+const BACKSPACE_NOTICE_DISMISSED_KEY =
+  "typing_backspace_notice_dismissed";
 
 /*
  * ============================================================
@@ -324,6 +328,19 @@ export const TypingTestSplitView: React.FC<
 
   const [backspaceEnabled, setBackspaceEnabled] =
     useState<boolean>(true);
+
+  const [showBackspaceNotice, setShowBackspaceNotice] =
+    useState<boolean>(() => {
+      try {
+        return (
+          !isCustom &&
+          localStorage.getItem(BACKSPACE_NOTICE_DISMISSED_KEY) !==
+            "true"
+        );
+      } catch {
+        return !isCustom;
+      }
+    });
 
   const [fontSizeIndex, setFontSizeIndex] =
     useState<number>(1);
@@ -1166,27 +1183,56 @@ export const TypingTestSplitView: React.FC<
             </div>
 
             {/* Backspace control */}
-            <button
-              type="button"
-              onClick={() => setBackspaceEnabled((enabled) => !enabled)}
-              disabled={isFinished}
-              title={
-                backspaceEnabled
-                  ? "Backspace enabled. Click to disable corrections."
-                  : "Backspace disabled. Click to enable corrections."
-              }
-              aria-pressed={backspaceEnabled}
-              className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg border text-[9px] sm:text-[10px] font-semibold uppercase transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
-                backspaceEnabled
-                  ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-                  : "bg-rose-500/10 border-rose-500/30 text-rose-400"
-              }`}
-            >
-              <Delete className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              <span className="hidden sm:inline">
-                Backspace {backspaceEnabled ? "On" : "Off"}
-              </span>
-            </button>
+            <div className="relative">
+              {showBackspaceNotice && !isCustom && (
+                <div className="absolute left-1/2 top-full z-20 mt-2 flex w-[min(14rem,calc(100vw-1rem))] -translate-x-1/2 items-start gap-2 rounded-lg border border-emerald-500/30 bg-[#18231f] p-2.5 text-[10px] leading-4 text-zinc-200 shadow-lg shadow-black/20">
+                  <span className="flex-1">
+                    Backspace is now available. Toggle it here to allow or
+                    prevent corrections while you practice.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      try {
+                        localStorage.setItem(
+                          BACKSPACE_NOTICE_DISMISSED_KEY,
+                          "true",
+                        );
+                      } catch {
+                        // The notice still dismisses for this session if storage is unavailable.
+                      }
+                      setShowBackspaceNotice(false);
+                    }}
+                    aria-label="Dismiss backspace notification"
+                    className="shrink-0 rounded p-0.5 text-zinc-400 transition-colors hover:bg-emerald-500/15 hover:text-zinc-100"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-emerald-500/30 bg-[#18231f]" />
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => setBackspaceEnabled((enabled) => !enabled)}
+                disabled={isFinished}
+                title={
+                  backspaceEnabled
+                    ? "Backspace enabled. Click to disable corrections."
+                    : "Backspace disabled. Click to enable corrections."
+                }
+                aria-pressed={backspaceEnabled}
+                className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg border text-[9px] sm:text-[10px] font-semibold uppercase transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+                  backspaceEnabled
+                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                    : "bg-rose-500/10 border-rose-500/30 text-rose-400"
+                }`}
+              >
+                <Delete className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span className="hidden sm:inline">
+                  Backspace {backspaceEnabled ? "On" : "Off"}
+                </span>
+              </button>
+            </div>
 
             {/* Goal */}
             {targetWpm && (

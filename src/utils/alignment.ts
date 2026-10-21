@@ -173,6 +173,48 @@ export function computeWordEvaluation(input: string, target: string): WordEvalua
   // Match contiguous non-whitespace sequences along with the preceding whitespace
   const inputMatches = Array.from(normInput.matchAll(/(\s*)([^\s]+)/g));
 
+  /*
+   * Align the typed and target word sequences before scoring them. A positional
+   * comparison makes one omitted/extra word shift every later word and wrongly
+   * deduct marks for the rest of an otherwise correct passage.
+   */
+  const alignment: number[][] = Array.from(
+    { length: inputMatches.length + 1 },
+    () => new Array(targetWords.length + 1).fill(0),
+  );
+
+  for (let inputIndex = inputMatches.length - 1; inputIndex >= 0; inputIndex--) {
+    for (let targetIndex = targetWords.length - 1; targetIndex >= 0; targetIndex--) {
+      const typedWord = inputMatches[inputIndex][2];
+      alignment[inputIndex][targetIndex] =
+        typedWord === targetWords[targetIndex]
+          ? alignment[inputIndex + 1][targetIndex + 1] + 1
+          : Math.max(
+              alignment[inputIndex + 1][targetIndex],
+              alignment[inputIndex][targetIndex + 1],
+            );
+    }
+  }
+
+  const matchedTargetIndexes = new Map<number, number>();
+  let inputIndex = 0;
+  let targetIndex = 0;
+
+  while (inputIndex < inputMatches.length && targetIndex < targetWords.length) {
+    if (inputMatches[inputIndex][2] === targetWords[targetIndex]) {
+      matchedTargetIndexes.set(inputIndex, targetIndex);
+      inputIndex++;
+      targetIndex++;
+    } else if (
+      alignment[inputIndex + 1][targetIndex] >=
+      alignment[inputIndex][targetIndex + 1]
+    ) {
+      inputIndex++;
+    } else {
+      targetIndex++;
+    }
+  }
+
   const wordTokens: WordToken[] = [];
   let correctWords = 0;
   let errorWords = 0;
@@ -181,13 +223,16 @@ export function computeWordEvaluation(input: string, target: string): WordEvalua
     const match = inputMatches[i];
     const leadingWhitespace = match[1];
     const typedWord = match[2];
-    const expectedWord = i < targetWords.length ? targetWords[i] : '';
+    const matchedTargetIndex = matchedTargetIndexes.get(i);
+    const expectedWord =
+      matchedTargetIndex !== undefined
+        ? targetWords[matchedTargetIndex]
+        : targetWords[i] || '';
 
     // If it's not the very first word, standard spacing expects exactly one space delimiter.
-    // If the user typed 2 or more spaces instead of 1, flag as negative error!
     const hasIrregularSpacing = i > 0 && leadingWhitespace.length > 1;
-
-    const isMatch = expectedWord !== '' && typedWord === expectedWord && !hasIrregularSpacing;
+    const isMatch =
+      matchedTargetIndex !== undefined && !hasIrregularSpacing;
 
     if (isMatch) {
       correctWords++;

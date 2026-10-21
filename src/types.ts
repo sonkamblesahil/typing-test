@@ -54,6 +54,11 @@ export interface TestResult {
   wpm: number;
   rawWpm: number;
   accuracy: number;
+  totalWords: number;
+  correctWords: number;
+  errorWords: number;
+  marks: number;
+  /** Legacy character fields retained for stored result compatibility. */
   totalChars: number;
   correctChars: number;
   errorChars: number;

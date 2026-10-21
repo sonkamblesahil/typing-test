@@ -142,8 +142,6 @@ export interface WordEvaluationResult {
   correctWords: number;
   errorWords: number;
   accuracy: number;
-  correctChars: number;
-  errorChars: number;
   wordTokens: WordToken[];
 }
 
@@ -160,8 +158,6 @@ export function computeWordEvaluation(input: string, target: string): WordEvalua
       correctWords: 0,
       errorWords: 0,
       accuracy: 100,
-      correctChars: 0,
-      errorChars: 0,
       wordTokens: [],
     };
   }
@@ -180,8 +176,6 @@ export function computeWordEvaluation(input: string, target: string): WordEvalua
   const wordTokens: WordToken[] = [];
   let correctWords = 0;
   let errorWords = 0;
-  let correctChars = 0;
-  let errorChars = 0;
 
   for (let i = 0; i < inputMatches.length; i++) {
     const match = inputMatches[i];
@@ -197,8 +191,6 @@ export function computeWordEvaluation(input: string, target: string): WordEvalua
 
     if (isMatch) {
       correctWords++;
-      // In typing metrics, word length + 1 space delimiter counted as correct characters
-      correctChars += typedWord.length + (i > 0 ? 1 : 0);
       wordTokens.push({
         word: typedWord,
         isCorrect: true,
@@ -206,7 +198,6 @@ export function computeWordEvaluation(input: string, target: string): WordEvalua
       });
     } else {
       errorWords++;
-      errorChars += typedWord.length + (hasIrregularSpacing ? (leadingWhitespace.length - 1) : 0);
       wordTokens.push({
         word: typedWord,
         isCorrect: false,
@@ -227,9 +218,6 @@ export function computeWordEvaluation(input: string, target: string): WordEvalua
     correctWords,
     errorWords,
     accuracy,
-    correctChars,
-    errorChars,
     wordTokens,
   };
 }
-

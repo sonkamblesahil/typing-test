@@ -745,7 +745,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
                             {result.accuracy}%
                           </td>
                           <td className="px-5 py-3 font-mono text-[#5f5f5f]">
-                            {result.errorChars}
+                            {result.errorWords ?? 0}
                           </td>
                           <td className="px-5 py-3 text-xs text-[#7a7a7a]">
                             {new Date(result.timestamp).toLocaleDateString(

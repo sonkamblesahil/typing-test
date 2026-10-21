@@ -119,14 +119,13 @@ export const ResultsModal: React.FC<ResultsModalProps> = ({
                   <Type className="w-3.5 h-3.5 text-violet-400" />
                 </span>
                 <span className="text-[10px] uppercase tracking-wider font-bold">
-                  Characters
+                  Marks
                 </span>
               </div>
               <span className="mt-2 text-2xl font-bold text-zinc-100">
-                {result.correctChars}
+                {result.marks ?? result.correctWords ?? 0}
                 <span className="text-sm font-medium text-zinc-500">
-                  {" "}
-                  / {result.totalChars}
+                  {" "}correct words
                 </span>
               </span>
             </div>
@@ -137,13 +136,13 @@ export const ResultsModal: React.FC<ResultsModalProps> = ({
                   <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
                 </span>
                 <span className="text-[10px] uppercase tracking-wider font-bold">
-                  Errors
+                  Word Errors
                 </span>
               </div>
               <span
-                className={`mt-2 text-2xl font-bold ${result.errorChars > 0 ? "text-rose-400" : "text-zinc-400"}`}
+                className={`mt-2 text-2xl font-bold ${(result.errorWords ?? 0) > 0 ? "text-rose-400" : "text-zinc-400"}`}
               >
-                {result.errorChars}
+                {result.errorWords ?? 0}
               </span>
             </div>
           </section>

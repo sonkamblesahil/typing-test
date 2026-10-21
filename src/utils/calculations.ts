@@ -35,8 +35,8 @@ export function formatTimeRemaining(secondsRemaining: number): string {
 }
 
 /**
- * Standard WPM Calculation: 5 characters = 1 word
- * WPM = (correct characters / 5) / (elapsed minutes)
+ * Word-based WPM calculation.
+ * WPM = correct words / elapsed minutes
  */
 export function countMatchingChars(reference: string, actual: string): number {
   const lookaheadLimit = 32;
@@ -110,29 +110,27 @@ export function countMatchingChars(reference: string, actual: string): number {
   return matches;
 }
 
-export function calculateWPM(correctChars: number, elapsedSeconds: number): number {
-  if (elapsedSeconds <= 0 || correctChars <= 0) return 0;
+export function calculateWPM(correctWords: number, elapsedSeconds: number): number {
+  if (elapsedSeconds <= 0 || correctWords <= 0) return 0;
   const elapsedMinutes = elapsedSeconds / 60;
-  const words = correctChars / 5;
-  return Math.max(0, Math.round(words / elapsedMinutes));
+  return Math.max(0, Math.round(correctWords / elapsedMinutes));
 }
 
 /**
- * Raw WPM Calculation: total typed characters / 5 / elapsed minutes
+ * Raw WPM Calculation: total typed words / elapsed minutes
  */
-export function calculateRawWPM(totalTypedChars: number, elapsedSeconds: number): number {
-  if (elapsedSeconds <= 0 || totalTypedChars <= 0) return 0;
+export function calculateRawWPM(totalTypedWords: number, elapsedSeconds: number): number {
+  if (elapsedSeconds <= 0 || totalTypedWords <= 0) return 0;
   const elapsedMinutes = elapsedSeconds / 60;
-  const words = totalTypedChars / 5;
-  return Math.max(0, Math.round(words / elapsedMinutes));
+  return Math.max(0, Math.round(totalTypedWords / elapsedMinutes));
 }
 
 /**
- * Accuracy percentage: (correct characters / total characters typed) * 100
+ * Word accuracy: (correct words / total typed words) * 100
  */
-export function calculateAccuracy(correctChars: number, totalTypedChars: number): number {
-  if (totalTypedChars <= 0) return 100;
-  const accuracy = (correctChars / totalTypedChars) * 100;
+export function calculateAccuracy(correctWords: number, totalTypedWords: number): number {
+  if (totalTypedWords <= 0) return 100;
+  const accuracy = (correctWords / totalTypedWords) * 100;
   return Math.max(0, Math.min(100, Math.round(accuracy * 10) / 10)); // 1 decimal place or rounded
 }
 

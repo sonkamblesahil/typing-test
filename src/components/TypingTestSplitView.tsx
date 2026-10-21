@@ -14,11 +14,11 @@ import {
   calculateWPM,
   calculateRawWPM,
   calculateAccuracy,
-  countMatchingChars,
   formatTimeRemaining,
   getRelaxedDurationSeconds,
   getBonusSeconds,
 } from "../utils/calculations";
+import { computeWordEvaluation } from "../utils/alignment";
 
 import { soundFx } from "../utils/sound";
 
@@ -94,7 +94,6 @@ const FONT_SIZES = [
  * - WPM
  * - Raw WPM
  * - Accuracy
- * - countMatchingChars()
  * - pass/fail logic
  * - 80% validation
  *
@@ -605,37 +604,26 @@ export const TypingTestSplitView: React.FC<
     const elapsed =
       getNetElapsedTimeSeconds();
 
-    /*
-     * ORIGINAL MATCHING LOGIC
-     *
-     * This has intentionally NOT been changed.
-     */
-    const finalCorrect =
-      countMatchingChars(
-        testText,
-        inputBuffer,
-      );
-
-    const finalErrors = Math.max(
-      0,
-      inputBuffer.length - finalCorrect,
+    const finalWordEvaluation = computeWordEvaluation(
+      inputBuffer,
+      testText,
     );
 
     const calculatedAcc =
       calculateAccuracy(
-        finalCorrect,
-        inputBuffer.length,
+        finalWordEvaluation.correctWords,
+        finalWordEvaluation.totalTypedWords,
       );
 
     const calculatedWpm =
       calculateWPM(
-        finalCorrect,
+        finalWordEvaluation.correctWords,
         elapsed,
       );
 
     const calculatedRawWpm =
       calculateRawWPM(
-        inputBuffer.length,
+        finalWordEvaluation.totalTypedWords,
         elapsed,
       );
 
@@ -643,9 +631,9 @@ export const TypingTestSplitView: React.FC<
      * ORIGINAL 80% VALIDATION
      */
     const isMatchFailed =
-      inputBuffer.length < 5 ||
+      finalWordEvaluation.totalTypedWords === 0 ||
       calculatedAcc < 80 ||
-      finalCorrect === 0;
+      finalWordEvaluation.correctWords === 0;
 
     const failureReason =
       isMatchFailed
@@ -683,11 +671,13 @@ export const TypingTestSplitView: React.FC<
 
       accuracy: calculatedAcc,
 
-      totalChars: inputBuffer.length,
-
-      correctChars: finalCorrect,
-
-      errorChars: finalErrors,
+      totalWords: finalWordEvaluation.totalTypedWords,
+      correctWords: finalWordEvaluation.correctWords,
+      errorWords: finalWordEvaluation.errorWords,
+      marks: finalWordEvaluation.correctWords,
+      totalChars: 0,
+      correctChars: 0,
+      errorChars: 0,
 
       targetWpm,
 
@@ -969,25 +959,21 @@ export const TypingTestSplitView: React.FC<
    * ============================================================
    */
 
-  const correctCharsSoFar =
-    countMatchingChars(
-      testText,
-      inputBuffer,
-    );
+  const wordEvaluationSoFar = computeWordEvaluation(inputBuffer, testText);
 
   const liveElapsed = Math.max(1, elapsedSeconds);
 
   const liveWpm = isStarted
     ? calculateWPM(
-        correctCharsSoFar,
+        wordEvaluationSoFar.correctWords,
         liveElapsed,
       )
     : 0;
 
   const liveAccuracy = isStarted
     ? calculateAccuracy(
-        correctCharsSoFar,
-        inputBuffer.length,
+        wordEvaluationSoFar.correctWords,
+        wordEvaluationSoFar.totalTypedWords,
       )
     : 100;
 
@@ -1705,12 +1691,12 @@ export const TypingTestSplitView: React.FC<
                   <div className="grid grid-cols-2 gap-2 mb-4 text-xs">
                     <div className="bg-[#1e1e1e] border border-zinc-800 rounded-lg p-2.5">
                       <div className="text-[10px] uppercase text-zinc-400">
-                        Characters
+                        Words
                       </div>
 
                       <div className="mt-1 text-sm font-bold font-mono text-zinc-100">
                         {
-                          inputBuffer.length
+                          wordEvaluationSoFar.totalTypedWords
                         }
                       </div>
                     </div>
@@ -1871,7 +1857,7 @@ export const TypingTestSplitView: React.FC<
                             paragraph.
                             Random or
                             mismatched
-                            characters are
+                            words are
                             not accredited
                             for speed
                             benchmarks.
@@ -1932,29 +1918,29 @@ export const TypingTestSplitView: React.FC<
                         <div className="text-[9px] text-zinc-500 font-mono">
                           Req: &ge;80% •{" "}
                           {
-                            inlineResult.errorChars
+                            inlineResult.errorWords
                           }{" "}
                           errors
                         </div>
                       </div>
 
-                      {/* Characters */}
+                      {/* Word marks */}
                       <div className="bg-[#1e1e1e] border border-zinc-800 p-2 rounded-lg">
                         <div className="text-[10px] text-zinc-400 uppercase font-semibold">
-                          Characters
+                          Marks
                         </div>
 
                         <div className="text-base font-bold font-mono text-zinc-100">
                           {
-                            inlineResult.totalChars
+                            inlineResult.marks
                           }
                         </div>
 
                         <div className="text-[9px] text-emerald-400/80 font-mono">
                           {
-                            inlineResult.correctChars
+                            inlineResult.correctWords
                           }{" "}
-                          matched
+                          correct words
                         </div>
                       </div>
 

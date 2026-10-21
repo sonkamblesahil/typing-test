@@ -28,6 +28,7 @@ import { TermsOfServicePage } from "./components/TermsOfServicePage";
 import { Footer } from "./components/Footer";
 import { CreateCustomTestModal } from "./components/CreateCustomTestModal";
 import { ResetConfirmModal } from "./components/ResetConfirmModal";
+import { loadTypingDataset } from "./data/typingDataset";
 
 interface ActiveRunningTest {
   id: string;
@@ -133,6 +134,36 @@ export default function App() {
     setActiveRunningTest(testConfig);
   };
 
+  const handleNextChapter = async () => {
+    if (!activeRunningTest || activeRunningTest.isCustom) return;
+
+    let tests: PredefinedTest[];
+    try {
+      tests = await loadTypingDataset();
+    } catch (error) {
+      console.error("Unable to load the next chapter:", error);
+      return;
+    }
+    const matchingTests = tests
+      .filter(
+        (test) =>
+          test.durationSeconds === activeRunningTest.durationSeconds &&
+          test.targetWpm === activeRunningTest.targetWpm,
+      )
+      .sort((a, b) => a.testNumber - b.testNumber);
+    const currentIndex = matchingTests.findIndex(
+      (test) => test.id === activeRunningTest.id,
+    );
+
+    if (matchingTests.length === 0 || currentIndex < 0) {
+      setActiveRunningTest(null);
+      return;
+    }
+
+    const nextTest = matchingTests[(currentIndex + 1) % matchingTests.length];
+    handleStartPredefinedTest(nextTest);
+  };
+
   // Start Custom Test
   const handleStartCustomTest = (
     test: CustomTest,
@@ -203,6 +234,7 @@ export default function App() {
         {/* State 1: Active Test Running (Top Navbar integrated + Left Passage + Right Typing + LeetCode Bottom Console) */}
         {activeRunningTest && (
           <TypingTestSplitView
+            key={activeRunningTest.id}
             testId={activeRunningTest.id}
             testTitle={activeRunningTest.title}
             category={activeRunningTest.category}
@@ -217,6 +249,7 @@ export default function App() {
             }
             onFinishTest={handleFinishTest}
             onBackToSelection={() => setActiveRunningTest(null)}
+            onNextChapter={handleNextChapter}
             onNavigateToProgress={() => {
               setActiveRunningTest(null);
               setActiveSection("progress");

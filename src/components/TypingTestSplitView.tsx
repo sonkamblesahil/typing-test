@@ -37,9 +37,11 @@ import {
   BarChart2,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
   Pause,
   Play,
   AlertTriangle,
+  Delete,
 } from "lucide-react";
 
 interface TypingTestSplitViewProps {
@@ -55,6 +57,7 @@ interface TypingTestSplitViewProps {
   onToggleSound?: () => void;
   onFinishTest: (result: TestResult) => void;
   onBackToSelection: () => void;
+  onNextChapter?: () => void;
   onNavigateToProgress?: () => void;
 }
 
@@ -292,6 +295,7 @@ export const TypingTestSplitView: React.FC<
   onToggleSound,
   onFinishTest,
   onBackToSelection,
+  onNextChapter,
   onNavigateToProgress,
 }) => {
   const bonusSeconds = getBonusSeconds(durationSeconds);
@@ -311,6 +315,12 @@ export const TypingTestSplitView: React.FC<
 
   const [timeLeft, setTimeLeft] =
     useState<number>(totalAllowedSeconds);
+
+  const [elapsedSeconds, setElapsedSeconds] =
+    useState<number>(0);
+
+  const [backspaceEnabled, setBackspaceEnabled] =
+    useState<boolean>(true);
 
   const [fontSizeIndex, setFontSizeIndex] =
     useState<number>(1);
@@ -733,6 +743,8 @@ export const TypingTestSplitView: React.FC<
 
     setTimeLeft(totalAllowedSeconds);
 
+    setElapsedSeconds(0);
+
     timerStartTimeRef.current = null;
 
     totalPausedDurationMsRef.current = 0;
@@ -832,6 +844,11 @@ export const TypingTestSplitView: React.FC<
 
     const value = e.target.value;
 
+    if (!backspaceEnabled && value.length < inputBuffer.length) {
+      e.target.value = inputBuffer;
+      return;
+    }
+
     if (
       !isStarted &&
       value.length > 0
@@ -858,6 +875,14 @@ export const TypingTestSplitView: React.FC<
     }
 
     setInputBuffer(value);
+  };
+
+  const handleInputKeyDown = (
+    e: React.KeyboardEvent<HTMLTextAreaElement>,
+  ) => {
+    if (!backspaceEnabled && (e.key === "Backspace" || e.key === "Delete")) {
+      e.preventDefault();
+    }
   };
 
   /*
@@ -893,6 +918,10 @@ export const TypingTestSplitView: React.FC<
             0,
             totalAllowedSeconds -
               netElapsedSeconds,
+          );
+
+          setElapsedSeconds(
+            Math.min(totalAllowedSeconds, Math.max(0, netElapsedSeconds)),
           );
 
           setTimeLeft(
@@ -942,10 +971,7 @@ export const TypingTestSplitView: React.FC<
       inputBuffer,
     );
 
-  const liveElapsed = Math.max(
-    1,
-    getNetElapsedTimeSeconds(),
-  );
+  const liveElapsed = Math.max(1, elapsedSeconds);
 
   const liveWpm = isStarted
     ? calculateWPM(
@@ -1147,6 +1173,29 @@ export const TypingTestSplitView: React.FC<
                 </span>
               </span>
             </div>
+
+            {/* Backspace control */}
+            <button
+              type="button"
+              onClick={() => setBackspaceEnabled((enabled) => !enabled)}
+              disabled={isFinished}
+              title={
+                backspaceEnabled
+                  ? "Backspace enabled. Click to disable corrections."
+                  : "Backspace disabled. Click to enable corrections."
+              }
+              aria-pressed={backspaceEnabled}
+              className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg border text-[9px] sm:text-[10px] font-semibold uppercase transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+                backspaceEnabled
+                  ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                  : "bg-rose-500/10 border-rose-500/30 text-rose-400"
+              }`}
+            >
+              <Delete className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <span className="hidden sm:inline">
+                Backspace {backspaceEnabled ? "On" : "Off"}
+              </span>
+            </button>
 
             {/* Goal */}
             {targetWpm && (
@@ -1555,6 +1604,7 @@ export const TypingTestSplitView: React.FC<
                 onChange={
                   handleInputChange
                 }
+                onKeyDown={handleInputKeyDown}
                 onScroll={(event) =>
                   setTypedContentScrollTop(
                     event.currentTarget
@@ -1940,6 +1990,16 @@ export const TypingTestSplitView: React.FC<
                             Try Again
                           </span>
                         </button>
+
+                        {onNextChapter && !isCustom && (
+                          <button
+                            onClick={onNextChapter}
+                            className="bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs py-1.5 px-3.5 rounded-lg shadow-xs transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+                          >
+                            <ChevronRight className="w-3.5 h-3.5" />
+                            <span>Next Chapter</span>
+                          </button>
+                        )}
                       </div>
 
                       <div className="flex items-center gap-2">

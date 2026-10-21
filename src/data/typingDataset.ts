@@ -10,6 +10,180 @@ interface DatasetTest extends PredefinedTest {
 
 let datasetPromise: Promise<DatasetTest[]> | undefined;
 
+const splitSentences = (text: string): string[] =>
+  text
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+
+const countWords = (text: string): number =>
+  text.trim().split(/\s+/).filter(Boolean).length;
+
+const sentenceKey = (sentence: string): string =>
+  sentence
+    .replace(/[^a-z0-9\s]/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+const storyKey = (test: DatasetTest): string =>
+  test.id.match(/story_\d+$/)?.[0] ?? test.title;
+
+const addWordsToTarget = (
+  sentences: string[],
+  targetWords: number,
+  candidates: string[],
+): string => {
+  const selected = [...sentences];
+  const used = new Set(selected.map(sentenceKey));
+  let words = countWords(selected.join(" "));
+
+  for (const candidate of candidates) {
+    if (words >= targetWords || used.has(sentenceKey(candidate))) continue;
+
+    const remaining = targetWords - words;
+    const candidateWords = candidate.split(/\s+/).filter(Boolean);
+    if (candidateWords.length <= remaining) {
+      selected.push(candidate);
+      used.add(sentenceKey(candidate));
+      words += candidateWords.length;
+      continue;
+    }
+
+    const partial = candidateWords.slice(0, remaining).join(" ");
+    if (partial) {
+      selected.push(
+        `${partial.replace(/[,:;.!?]+$/, "")}.`,
+      );
+      words += remaining;
+    }
+    break;
+  }
+
+  const deduplicated: string[] = [];
+  const finalKeys = new Set<string>();
+  for (const sentence of selected) {
+    if (!finalKeys.has(sentenceKey(sentence))) {
+      deduplicated.push(sentence);
+      finalKeys.add(sentenceKey(sentence));
+    }
+  }
+
+  let finalWords = countWords(deduplicated.join(" "));
+  for (const candidate of candidates) {
+    if (finalWords >= targetWords || finalKeys.has(sentenceKey(candidate))) continue;
+
+    const remaining = targetWords - finalWords;
+    const candidateWords = candidate.split(/\s+/).filter(Boolean);
+    const addition = candidateWords.slice(0, remaining).join(" ");
+    if (!addition) continue;
+
+    deduplicated.push(
+      addition.length === candidate.length
+        ? candidate
+        : `${addition.replace(/[,:;.!?]+$/, "")}.`,
+    );
+    finalKeys.add(sentenceKey(candidate));
+    finalWords += countWords(addition);
+  }
+
+  return deduplicated.join(" ");
+};
+
+/**
+ * Some generated records contain an earlier block again when they outgrow
+ * the available story acts. Keep the original story order, remove repeated
+ * sentences, and fill the missing words from unused acts of the same story.
+ */
+const repairRepeatedPassages = (tests: DatasetTest[]): DatasetTest[] => {
+  const storySentences = new Map<string, string[]>();
+
+  for (const test of tests) {
+    const key = storyKey(test);
+    const existing = storySentences.get(key) ?? [];
+    const seen = new Set(existing.map(sentenceKey));
+    for (const sentence of splitSentences(test.text)) {
+      if (!seen.has(sentenceKey(sentence))) {
+        existing.push(sentence);
+        seen.add(sentenceKey(sentence));
+      }
+    }
+    storySentences.set(key, existing);
+  }
+
+  const allSentences = [...storySentences.values()].flat();
+
+  return tests.map((test) => {
+    const targetWords = test.wordCount ?? countWords(test.text);
+    const originalSentences = splitSentences(test.text);
+    const uniqueSentences: string[] = [];
+    const seen = new Set<string>();
+
+    for (const sentence of originalSentences) {
+      if (!seen.has(sentenceKey(sentence))) {
+        uniqueSentences.push(sentence);
+        seen.add(sentenceKey(sentence));
+      }
+    }
+
+    const candidates = [
+      ...(storySentences.get(storyKey(test)) ?? []),
+      ...allSentences,
+    ];
+    const repairedText = addWordsToTarget(uniqueSentences, targetWords, candidates);
+
+    return repairedText === test.text ? test : { ...test, text: repairedText };
+  });
+};
+
+/**
+ * A speed variant should not just be a longer prefix of the same story.
+ * Rotate the existing stories within each speed/duration set so neighboring
+ * choices exercise different source material without inventing new content.
+ */
+const diversifyStoryVariants = (tests: DatasetTest[]): DatasetTest[] => {
+  const durations = [...new Set(tests.map((test) => test.durationSeconds))].sort(
+    (a, b) => a - b,
+  );
+  const wpms = [...new Set(tests.map((test) => test.targetWpm ?? 0))].sort(
+    (a, b) => a - b,
+  );
+  const durationIndexes = new Map(durations.map((duration, index) => [duration, index]));
+  const wpmIndexes = new Map(wpms.map((wpm, index) => [wpm, index]));
+  const groups = new Map<string, DatasetTest[]>();
+
+  for (const test of tests) {
+    const key = `${test.durationSeconds}:${test.targetWpm ?? 0}`;
+    const group = groups.get(key) ?? [];
+    group.push(test);
+    groups.set(key, group);
+  }
+
+  return tests.map((test) => {
+    const key = `${test.durationSeconds}:${test.targetWpm ?? 0}`;
+    const group = (groups.get(key) ?? []).sort((a, b) => {
+      const aStory = Number(a.id.match(/story_(\d+)$/)?.[1] ?? 0);
+      const bStory = Number(b.id.match(/story_(\d+)$/)?.[1] ?? 0);
+      return aStory - bStory;
+    });
+    const storyIndex = group.findIndex((candidate) => candidate.id === test.id);
+    if (storyIndex < 0 || group.length < 2) return test;
+
+    const offset =
+      (wpmIndexes.get(test.targetWpm ?? 0) ?? 0) +
+      (durationIndexes.get(test.durationSeconds) ?? 0);
+    const source = group[(storyIndex + offset) % group.length];
+
+    return {
+      ...test,
+      title: source.title,
+      category: source.category,
+      difficulty: source.difficulty,
+      text: source.text,
+    };
+  });
+};
+
 export function loadTypingDataset(): Promise<DatasetTest[]> {
   if (!datasetPromise) {
     datasetPromise = fetch('/typing_dataset.json')
@@ -17,7 +191,13 @@ export function loadTypingDataset(): Promise<DatasetTest[]> {
         if (!response.ok) throw new Error(`Unable to load typing dataset (${response.status})`);
         return response.json() as Promise<DatasetTest[]>;
       })
-      .then((tests) => tests.map((test, index) => ({ ...test, testNumber: index + 1 })));
+      .then((tests) =>
+        diversifyStoryVariants(
+          repairRepeatedPassages(
+            tests.map((test, index) => ({ ...test, testNumber: index + 1 })),
+          ),
+        ),
+      );
   }
 
   return datasetPromise;

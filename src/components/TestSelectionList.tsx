@@ -21,10 +21,11 @@ import {
   UserRound,
   SlidersHorizontal,
 } from "lucide-react";
-import { PublisherEditorialSection } from "./PublisherEditorialSection";
 
 interface TestSelectionListProps {
   selectedDuration: TestDuration;
+  bonusTimeEnabled: boolean;
+  onToggleBonusTime: () => void;
   onSelectDuration: (duration: TestDuration | null) => void;
   onStartPredefinedTest: (test: PredefinedTest) => void;
 }
@@ -119,7 +120,7 @@ const getPersistedTestSelectionState = (): Partial<PersistedTestSelectionState> 
         ? { currentPage: Math.floor(parsed.currentPage) }
         : {}),
       ...(typeof parsed.pageSize === "number" &&
-      [10, 15, 25, 50, 105].includes(parsed.pageSize)
+      [0, 10, 15, 25, 50].includes(parsed.pageSize)
         ? { pageSize: parsed.pageSize }
         : {}),
       ...(parsed.durationFilter === null || typeof parsed.durationFilter === "string"
@@ -149,6 +150,8 @@ const persistTestSelectionState = (state: PersistedTestSelectionState) => {
 
 export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   selectedDuration,
+  bonusTimeEnabled,
+  onToggleBonusTime,
   onSelectDuration,
   onStartPredefinedTest,
 }) => {
@@ -285,7 +288,14 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
         const matchesCat = (test.category || "").toLowerCase().includes(q);
         const matchesDiff = test.difficulty.toLowerCase().includes(q);
         const matchesWpm = test.targetWpm.toString().includes(q);
-        if (!matchesTitle && !matchesCat && !matchesDiff && !matchesWpm) {
+        const matchesText = (test.text || "").toLowerCase().includes(q);
+        if (
+          !matchesTitle &&
+          !matchesCat &&
+          !matchesDiff &&
+          !matchesWpm &&
+          !matchesText
+        ) {
           return false;
         }
       }
@@ -403,6 +413,10 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   );
   const safePage = Math.min(Math.max(1, currentPage), totalPages);
 
+  useEffect(() => {
+    if (currentPage !== safePage) setCurrentPage(safePage);
+  }, [currentPage, safePage]);
+
   // Paginated tests slice
   const paginatedTests = useMemo(() => {
     if (pageSize === 0) return displayedTests; // Show all
@@ -502,7 +516,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
               <option value={15}>15</option>
               <option value={25}>25</option>
               <option value={50}>50</option>
-              <option value={105}>All (105)</option>
+              <option value={0}>All</option>
             </select>
           </div>
         </div>
@@ -589,62 +603,107 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   return (
     <div className="h-[calc(100vh-56px)] w-full overflow-hidden bg-[#0f1115]">
       {/* Full-Width Main Content Area */}
-      <div className="flex h-full w-full min-w-0 flex-col gap-2 px-2 py-2 sm:px-3 lg:px-4">
+      <div className="flex h-full w-full min-w-0 flex-col gap-1.5 px-2 py-1.5 sm:px-3 lg:px-4">
         {/* Compact Title & Duration Selector Header */}
-        <div className="shrink-0 rounded-md border border-[#30343b] bg-[#181b21] p-3 shadow-sm">
+        <div className="shrink-0 rounded-lg border border-[#30343b] bg-gradient-to-br from-[#1b1f26] to-[#15181d] p-2 shadow-sm sm:p-2.5">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h1 className="text-base sm:text-lg font-bold text-zinc-100 tracking-tight leading-tight">
+              <h1 className="text-sm sm:text-base font-bold text-zinc-100 tracking-tight leading-tight">
                 Online Typing Speed Test & Accuracy Benchmark
               </h1>
-              <p className="text-[10px] text-zinc-400 mt-0.5">
+              <p className="text-[9px] sm:text-[10px] leading-tight text-zinc-400 mt-0.5">
                 Practice 105+ curated tests per duration — 5 unique stories for
                 every speed tier from 20 to 120 WPM.
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-medium text-zinc-400 shrink-0">
-              <span className="bg-[#1e1e1e] text-emerald-400 px-2.5 py-1 rounded-md border border-emerald-500/20 font-mono font-semibold flex items-center gap-1">
+              <span className="bg-[#1e1e1e] text-emerald-400 px-2 py-0.5 rounded-md border border-emerald-500/20 font-mono font-semibold flex items-center gap-1">
                 <Layers className="w-3.5 h-3.5 text-emerald-400" />
                 {allTests.length} Tests Available (5 stories/speed)
               </span>
             </div>
           </div>
 
-          {/* Duration Section Pills */}
-          <div className="mt-2 flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-none">
-            <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-emerald-400" />
-              Duration:
-            </span>
-            {DURATION_OPTIONS.map((opt) => {
-              const isSelected = durationFilter === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  onClick={() => {
-                    const nextDuration = isSelected ? null : opt.value;
-                    setDurationFilter(nextDuration);
-                    onSelectDuration(nextDuration);
-                  }}
-                  className={`px-3 py-1.5 rounded-xl font-semibold text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 border ${
-                    isSelected
-                      ? "bg-emerald-600 text-white border-emerald-400 shadow-sm"
-                      : "bg-zinc-800/80 hover:bg-zinc-700/80 text-zinc-300 border-zinc-700"
+          {/* Duration and practice-time controls */}
+          <div className="mt-2 flex flex-col gap-1.5 border-t border-zinc-800/70 pt-2 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 items-center gap-2">
+              <div className="flex shrink-0 items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                <Clock className="h-3.5 w-3.5 text-emerald-400" />
+                <span>Duration</span>
+              </div>
+              <div className="flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-md border border-zinc-800 bg-[#12151a] p-0.5 scrollbar-none">
+                {DURATION_OPTIONS.map((opt) => {
+                  const isSelected = durationFilter === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      onClick={() => {
+                        const nextDuration = isSelected ? null : opt.value;
+                        setDurationFilter(nextDuration);
+                        onSelectDuration(nextDuration);
+                      }}
+                      className={`flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                        isSelected
+                          ? "bg-emerald-600 text-white shadow-sm"
+                          : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                      }`}
+                    >
+                      <Zap
+                        className={`h-3 w-3 ${isSelected ? "fill-current text-white" : "text-zinc-500"}`}
+                      />
+                      <span>{opt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={onToggleBonusTime}
+              aria-pressed={bonusTimeEnabled}
+              title={
+                bonusTimeEnabled
+                  ? "Disable the extra one-third practice time"
+                  : "Enable the extra one-third practice time"
+              }
+              className={`flex w-full items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left transition-colors cursor-pointer lg:w-auto lg:min-w-[195px] ${
+                bonusTimeEnabled
+                  ? "border-emerald-500/30 bg-emerald-500/10"
+                  : "border-zinc-800 bg-[#12151a] hover:border-zinc-700"
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                <span
+                  className={`flex h-6 w-6 items-center justify-center rounded-md ${
+                    bonusTimeEnabled
+                      ? "bg-emerald-500/15 text-emerald-400"
+                      : "bg-zinc-800 text-zinc-500"
                   }`}
                 >
-                  <Zap
-                    className={`w-3 h-3 ${isSelected ? "text-white fill-current" : "text-zinc-400"}`}
-                  />
-                  <span>{opt.label}</span>
-                </button>
-              );
-            })}
-            <span
-              className="ml-2 text-[11px] text-emerald-400 font-medium whitespace-nowrap hidden sm:inline-flex items-center gap-1 bg-emerald-950/40 border border-emerald-800/40 px-2 py-1 rounded-md"
-              title="All practice tests include +1/3 extra relaxed time so you are not abruptly cut off"
-            >
-              ⚡ +1/3 Bonus Time
-            </span>
+                  <Clock className="h-3.5 w-3.5" />
+                </span>
+                <span>
+                  <span className="block text-[10px] font-bold text-zinc-200">
+                    Relaxed time
+                  </span>
+                  <span className="block text-[9px] text-zinc-500">
+                    Add one-third extra time
+                  </span>
+                </span>
+              </span>
+              <span
+                className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
+                  bonusTimeEnabled ? "bg-emerald-500" : "bg-zinc-700"
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 h-3 w-3 rounded-full bg-white shadow-sm transition-transform ${
+                    bonusTimeEnabled ? "translate-x-4" : "translate-x-0.5"
+                  }`}
+                />
+              </span>
+            </button>
           </div>
 
           {/* Profile-based recommendations */}
@@ -654,7 +713,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowRecommendedOnly((value) => !value)}
-                  className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-2 py-1 rounded-md border text-[10px] font-semibold transition-all cursor-pointer flex items-center gap-1 ${
                     showRecommendedOnly
                       ? "bg-emerald-600 text-white border-emerald-400"
                       : "bg-[#1e1e1e] text-zinc-300 border-zinc-700 hover:border-zinc-600"
@@ -663,14 +722,14 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                   <UserRound className="w-3.5 h-3.5" />
                   Recommended for me
                 </button>
-                <span className="text-[10px] text-zinc-500">
+                <span className="text-[9px] text-zinc-500">
                   Based on {recommendationProfile.currentWpm} WPM profile
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowProfileSettings((value) => !value)}
-                className="px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-[#1e1e1e] text-[11px] font-medium text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 cursor-pointer flex items-center gap-1.5"
+                className="px-2 py-1 rounded-md border border-zinc-800 bg-[#1e1e1e] text-[10px] font-medium text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 cursor-pointer flex items-center gap-1"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 Profile settings
@@ -688,10 +747,13 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                     value={recommendationProfile.currentWpm}
                     onChange={(e) =>
                       updateRecommendationProfile({
-                        currentWpm: Number(e.target.value) || 10,
+                        currentWpm: Math.min(
+                          120,
+                          Math.max(10, Number(e.target.value) || 10),
+                        ),
                       })
                     }
-                    className="mt-1 w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-200 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500"
+                    className="mt-1 w-full py-1 px-2 bg-[#1c1c1c] text-[11px] text-zinc-200 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500"
                   />
                 </label>
                 <label className="text-[10px] text-zinc-400">
@@ -703,7 +765,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                         preferredDuration: e.target.value as TestDuration | "all",
                       })
                     }
-                    className="mt-1 w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-200 rounded-md border border-zinc-700"
+                    className="mt-1 w-full py-1 px-2 bg-[#1c1c1c] text-[11px] text-zinc-200 rounded-md border border-zinc-700"
                   >
                     <option value="all">Any duration</option>
                     {DURATION_OPTIONS.map((opt) => (
@@ -720,7 +782,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                     onChange={(e) =>
                       updateRecommendationProfile({ preferredCategory: e.target.value })
                     }
-                    className="mt-1 w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-200 rounded-md border border-zinc-700"
+                    className="mt-1 w-full py-1 px-2 bg-[#1c1c1c] text-[11px] text-zinc-200 rounded-md border border-zinc-700"
                   >
                     <option value="all">Any category</option>
                     {categories.map((category) => (
@@ -739,7 +801,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                         preferredDifficulty: e.target.value as Difficulty,
                       })
                     }
-                    className="mt-1 w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-200 rounded-md border border-zinc-700"
+                    className="mt-1 w-full py-1 px-2 bg-[#1c1c1c] text-[11px] text-zinc-200 rounded-md border border-zinc-700"
                   >
                     <option value="all">Any difficulty</option>
                     <option value="Easy">Easy</option>
@@ -755,7 +817,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
           {/* Search, Speed Tier & Category Controls */}
           <div className="mt-2 border-t border-zinc-800/80 pt-2 flex flex-col gap-1.5">
             {/* Search Input & Dropdowns Row */}
-            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-12">
+            <div className="grid grid-cols-1 gap-1 sm:grid-cols-12">
               {/* Search Input */}
               <div className="sm:col-span-6 lg:col-span-5 relative">
                 <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -764,12 +826,12 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                   placeholder="Search test title, keyword, or topic..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 bg-[#1c1c1c] text-xs text-zinc-200 placeholder-zinc-500 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500"
+                  className="w-full pl-8 pr-3 py-1 bg-[#1c1c1c] text-[11px] text-zinc-200 placeholder-zinc-500 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500"
                 />
               </div>
 
               {/* Exact WPM / Category Filter Dropdowns */}
-              <div className="sm:col-span-6 lg:col-span-7 grid grid-cols-2 gap-2">
+              <div className="sm:col-span-6 lg:col-span-7 grid grid-cols-2 gap-1.5">
                 <select
                   aria-label="Filter by exact speed"
                   value={selectedExactWpm}
@@ -779,7 +841,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                     setSelectedExactWpm(val);
                     if (val !== "all") setSelectedSpeedTier("all");
                   }}
-                  className="w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-300 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer"
+                  className="w-full py-1 px-2 bg-[#1c1c1c] text-[11px] text-zinc-300 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer"
                 >
                   <option value="all">Any Speed (20-120)</option>
                   {TARGET_WPMS.map((w) => (
@@ -793,7 +855,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                   aria-label="Filter by category"
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full py-1.5 px-2 bg-[#1c1c1c] text-xs text-zinc-300 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer"
+                  className="w-full py-1 px-2 bg-[#1c1c1c] text-[11px] text-zinc-300 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer"
                 >
                   <option value="all">All Categories</option>
                   {categories.map((c) => (
@@ -806,7 +868,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
             </div>
 
             {/* Speed Tier Quick Filter Pills (Smooth scroll on mobile) */}
-            <div className="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-none">
+            <div className="flex items-center gap-1 overflow-x-auto pb-0 scrollbar-none">
               <span className="text-[10px] uppercase font-bold text-zinc-400 shrink-0 mr-1 flex items-center gap-1">
                 <Filter className="w-3 h-3 text-emerald-400" /> Tier:
               </span>
@@ -823,7 +885,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                     setSelectedSpeedTier(tier.id as SpeedTier);
                     setSelectedExactWpm("all");
                   }}
-                  className={`px-2.5 py-1 text-[11px] font-medium rounded-lg whitespace-nowrap border transition-all cursor-pointer shrink-0 ${
+                  className={`px-2 py-0.5 text-[10px] font-medium rounded-md whitespace-nowrap border transition-all cursor-pointer shrink-0 ${
                     selectedSpeedTier === tier.id && selectedExactWpm === "all"
                       ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/50 font-semibold shadow-sm"
                       : "bg-[#1e1e1e] text-zinc-400 border-zinc-800 hover:text-zinc-200 hover:border-zinc-700"
@@ -1012,3 +1074,4 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
     </div>
   );
 };
+

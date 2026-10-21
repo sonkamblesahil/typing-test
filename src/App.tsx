@@ -241,6 +241,7 @@ export default function App() {
             difficulty={activeRunningTest.difficulty}
             testText={activeRunningTest.text}
             durationSeconds={activeRunningTest.durationSeconds}
+            bonusTimeEnabled={settings.bonusTimeEnabled}
             targetWpm={activeRunningTest.targetWpm}
             isCustom={activeRunningTest.isCustom}
             soundEnabled={settings.soundEnabled}
@@ -261,6 +262,12 @@ export default function App() {
         {!activeRunningTest && activeSection === "standard" && (
           <TestSelectionList
             selectedDuration={settings.selectedDuration}
+            bonusTimeEnabled={settings.bonusTimeEnabled}
+            onToggleBonusTime={() =>
+              handleUpdateSettings({
+                bonusTimeEnabled: !settings.bonusTimeEnabled,
+              })
+            }
             onSelectDuration={(dur) =>
               handleUpdateSettings({ selectedDuration: dur })
             }

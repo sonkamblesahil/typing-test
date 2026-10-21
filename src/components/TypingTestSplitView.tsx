@@ -51,6 +51,7 @@ interface TypingTestSplitViewProps {
   difficulty?: DifficultyLevel;
   testText: string;
   durationSeconds: number;
+  bonusTimeEnabled?: boolean;
   targetWpm?: number;
   isCustom?: boolean;
   soundEnabled?: boolean;
@@ -289,6 +290,7 @@ export const TypingTestSplitView: React.FC<
   difficulty,
   testText,
   durationSeconds,
+  bonusTimeEnabled = true,
   targetWpm,
   isCustom,
   soundEnabled = true,
@@ -299,7 +301,9 @@ export const TypingTestSplitView: React.FC<
   onNavigateToProgress,
 }) => {
   const bonusSeconds = getBonusSeconds(durationSeconds);
-  const totalAllowedSeconds = getRelaxedDurationSeconds(durationSeconds);
+  const totalAllowedSeconds = bonusTimeEnabled
+    ? getRelaxedDurationSeconds(durationSeconds)
+    : durationSeconds;
 
   const [inputBuffer, setInputBuffer] =
     useState<string>("");
@@ -1149,13 +1153,14 @@ export const TypingTestSplitView: React.FC<
                 )}
               </span>
 
-              {/* Relaxed 1/3 extra time indicator */}
-              <span
-                className="hidden lg:inline-flex items-center text-[9px] font-semibold text-emerald-400 bg-emerald-950/70 border border-emerald-800/70 px-1.5 py-0.5 rounded"
-                title={`Includes +${bonusSeconds}s (1/3 bonus time) so practice is relaxed and not strictly cut off`}
-              >
-                +1/3 Time
-              </span>
+              {bonusTimeEnabled && (
+                <span
+                  className="hidden lg:inline-flex items-center text-[9px] font-semibold text-emerald-400 bg-emerald-950/70 border border-emerald-800/70 px-1.5 py-0.5 rounded"
+                  title={`Includes +${bonusSeconds}s (1/3 bonus time) so practice is relaxed and not strictly cut off`}
+                >
+                  +1/3 Time
+                </span>
+              )}
             </div>
 
             {/* Speed */}

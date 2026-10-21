@@ -14,6 +14,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   soundEnabled: false,
   fontSize: 'medium',
   selectedDuration: 300, // 5 min default or 1 min
+  bonusTimeEnabled: true,
 };
 
 // Initial sample custom tests if none exist

@@ -71,4 +71,5 @@ export interface UserSettings {
   soundEnabled: boolean;
   fontSize: 'small' | 'medium' | 'large';
   selectedDuration: TestDuration;
+  bonusTimeEnabled: boolean;
 }

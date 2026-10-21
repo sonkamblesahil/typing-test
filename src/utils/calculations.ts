@@ -117,6 +117,20 @@ export function calculateWPM(correctWords: number, elapsedSeconds: number): numb
 }
 
 /**
+ * Net WPM using the international five-keystroke standard.
+ * `correctCharacters` should include spaces and punctuation that match the
+ * reference text at the same position.
+ */
+export function calculateCharacterWPM(
+  correctCharacters: number,
+  elapsedSeconds: number,
+): number {
+  if (elapsedSeconds <= 0 || correctCharacters <= 0) return 0;
+  const elapsedMinutes = elapsedSeconds / 60;
+  return Math.max(0, Math.round((correctCharacters / 5) / elapsedMinutes));
+}
+
+/**
  * Raw WPM Calculation: total typed words / elapsed minutes
  */
 export function calculateRawWPM(totalTypedWords: number, elapsedSeconds: number): number {

@@ -11,7 +11,7 @@ import {
 } from "../types";
 
 import {
-  calculateWPM,
+  calculateCharacterWPM,
   calculateRawWPM,
   calculateAccuracy,
   formatTimeRemaining,
@@ -88,6 +88,21 @@ const FONT_SIZES = [
 
 const BACKSPACE_NOTICE_DISMISSED_KEY =
   "typing_backspace_notice_dismissed";
+
+const countCorrectCharacters = (
+  input: string,
+  target: string,
+): number => {
+  const inputCharacters = Array.from(input);
+  const targetCharacters = Array.from(target);
+
+  return inputCharacters.reduce(
+    (correctCharacters, character, index) =>
+      correctCharacters +
+      (character === targetCharacters[index] ? 1 : 0),
+    0,
+  );
+};
 
 /*
  * ============================================================
@@ -633,10 +648,10 @@ export const TypingTestSplitView: React.FC<
       );
 
     const calculatedWpm =
-      calculateWPM(
-        finalWordEvaluation.correctWords,
-        elapsed,
-      );
+        calculateCharacterWPM(
+          countCorrectCharacters(inputBuffer, testText),
+          elapsed,
+        );
 
     const calculatedRawWpm =
       calculateRawWPM(
@@ -978,11 +993,16 @@ export const TypingTestSplitView: React.FC<
 
   const wordEvaluationSoFar = computeWordEvaluation(inputBuffer, testText);
 
-  const liveElapsed = Math.max(1, elapsedSeconds);
+  const liveElapsed = isStarted
+    ? getNetElapsedTimeSeconds()
+    : 0;
+
+  const correctCharactersSoFar =
+    countCorrectCharacters(inputBuffer, testText);
 
   const liveWpm = isStarted
-    ? calculateWPM(
-        wordEvaluationSoFar.correctWords,
+    ? calculateCharacterWPM(
+        correctCharactersSoFar,
         liveElapsed,
       )
     : 0;

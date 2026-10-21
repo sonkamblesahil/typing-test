@@ -94,7 +94,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackToHome }) => {
               <p className="text-[10px] leading-4 text-zinc-400">
                 From 1-minute sprint benchmarks to 30-minute endurance tests,
                 practice across curated literature, technical prose, and
-                user-generated custom passages.
+                user-generated custom passages..
               </p>
             </div>
           </section>

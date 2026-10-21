@@ -89,19 +89,11 @@ const FONT_SIZES = [
 const BACKSPACE_NOTICE_DISMISSED_KEY =
   "typing_backspace_notice_dismissed";
 
-const countCorrectCharacters = (
-  input: string,
-  target: string,
-): number => {
-  const inputCharacters = Array.from(input);
-  const targetCharacters = Array.from(target);
-
-  return inputCharacters.reduce(
-    (correctCharacters, character, index) =>
-      correctCharacters +
-      (character === targetCharacters[index] ? 1 : 0),
-    0,
-  );
+const countTypedCharacters = (input: string): number => {
+  // WPM measures typing throughput, not positional matches against the
+  // reference. Accuracy is calculated separately by computeWordEvaluation.
+  // Array.from counts Unicode code points rather than UTF-16 code units.
+  return Array.from(input).length;
 };
 
 /*
@@ -604,9 +596,15 @@ export const TypingTestSplitView: React.FC<
         totalPausedDurationMsRef.current -
         currentPauseExtra;
 
+      const elapsedSeconds = netMs / 1000;
+
+      if (!Number.isFinite(elapsedSeconds)) {
+        return 0;
+      }
+
       return Math.min(
         totalAllowedSeconds,
-        Math.max(0.1, netMs / 1000),
+        Math.max(0, elapsedSeconds),
       );
     }, [totalAllowedSeconds]);
 
@@ -649,7 +647,7 @@ export const TypingTestSplitView: React.FC<
 
     const calculatedWpm =
         calculateCharacterWPM(
-          countCorrectCharacters(inputBuffer, testText),
+          countTypedCharacters(inputBuffer),
           elapsed,
         );
 
@@ -998,14 +996,15 @@ export const TypingTestSplitView: React.FC<
     : 0;
 
   const correctCharactersSoFar =
-    countCorrectCharacters(inputBuffer, testText);
+    countTypedCharacters(inputBuffer);
 
-  const liveWpm = isStarted
-    ? calculateCharacterWPM(
-        correctCharactersSoFar,
-        liveElapsed,
-      )
-    : 0;
+  const liveWpm =
+    isStarted && liveElapsed > 0
+      ? calculateCharacterWPM(
+          correctCharactersSoFar,
+          liveElapsed,
+        )
+      : 0;
 
   const liveAccuracy = isStarted
     ? calculateAccuracy(
@@ -1195,7 +1194,7 @@ export const TypingTestSplitView: React.FC<
               </span>
 
               <span className="text-xs sm:text-sm font-bold font-mono text-[#ffa116]">
-                {liveWpm}{" "}
+                {Number.isFinite(liveWpm) ? Math.max(0, Math.round(liveWpm)) : 0}{" "}
                 <span className="text-[9px] sm:text-[10px] font-semibold">
                   WPM
                 </span>

@@ -8,6 +8,9 @@ interface DatasetTest extends PredefinedTest {
   wordCount?: number;
 }
 
+const DATASET_CACHE_NAME = "typing-test-dataset-v1";
+const DATASET_CACHE_STORE = "datasets";
+const DATASET_CACHE_KEY = "processed";
 let datasetPromise: Promise<DatasetTest[]> | undefined;
 
 const splitSentences = (text: string): string[] =>
@@ -184,20 +187,105 @@ const diversifyStoryVariants = (tests: DatasetTest[]): DatasetTest[] => {
   });
 };
 
+export function processTypingDataset(tests: DatasetTest[]): DatasetTest[] {
+  return diversifyStoryVariants(
+    repairRepeatedPassages(
+      tests.map((test, index) => ({ ...test, testNumber: index + 1 })),
+    ),
+  );
+}
+
+const openDatasetCache = (): Promise<IDBDatabase> =>
+  new Promise((resolve, reject) => {
+    const request = indexedDB.open(DATASET_CACHE_NAME, 1);
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore(DATASET_CACHE_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? new Error("Unable to open dataset cache"));
+  });
+
+const readCachedDataset = async (): Promise<DatasetTest[] | null> => {
+  if (typeof indexedDB === "undefined") return null;
+
+  const database = await openDatasetCache();
+  return new Promise((resolve, reject) => {
+    const request = database
+      .transaction(DATASET_CACHE_STORE, "readonly")
+      .objectStore(DATASET_CACHE_STORE)
+      .get(DATASET_CACHE_KEY);
+    request.onsuccess = () => resolve((request.result as DatasetTest[] | undefined) ?? null);
+    request.onerror = () => reject(request.error ?? new Error("Unable to read dataset cache"));
+  });
+};
+
+const writeCachedDataset = async (tests: DatasetTest[]): Promise<void> => {
+  if (typeof indexedDB === "undefined") return;
+
+  const database = await openDatasetCache();
+  await new Promise<void>((resolve, reject) => {
+    const request = database
+      .transaction(DATASET_CACHE_STORE, "readwrite")
+      .objectStore(DATASET_CACHE_STORE)
+      .put(tests, DATASET_CACHE_KEY);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error ?? new Error("Unable to write dataset cache"));
+  });
+};
+
+const processDatasetInWorker = (rawDataset: string): Promise<DatasetTest[]> =>
+  new Promise((resolve, reject) => {
+    const worker = new Worker(
+      new URL("./typingDataset.worker.ts", import.meta.url),
+      { type: "module" },
+    );
+    worker.onmessage = (event: MessageEvent<DatasetTest[] | { error: string }>) => {
+      worker.terminate();
+      if ("error" in event.data) {
+        reject(new Error(event.data.error));
+      } else {
+        resolve(event.data);
+      }
+    };
+    worker.onerror = (event) => {
+      worker.terminate();
+      reject(new Error(event.message || "Unable to process typing dataset"));
+    };
+    worker.postMessage(rawDataset);
+  });
+
+const fetchAndProcessDataset = async (): Promise<DatasetTest[]> => {
+  const response = await fetch("/typing_dataset.json", { cache: "no-cache" });
+  if (!response.ok) {
+    throw new Error(`Unable to load typing dataset (${response.status})`);
+  }
+
+  const rawDataset = await response.text();
+  const tests =
+    typeof Worker === "undefined"
+      ? processTypingDataset(JSON.parse(rawDataset) as DatasetTest[])
+      : await processDatasetInWorker(rawDataset);
+
+  try {
+    await writeCachedDataset(tests);
+  } catch (error) {
+    console.warn("Unable to cache typing dataset locally:", error);
+  }
+  return tests;
+};
+
 export function loadTypingDataset(): Promise<DatasetTest[]> {
   if (!datasetPromise) {
-    datasetPromise = fetch('/typing_dataset.json')
-      .then((response) => {
-        if (!response.ok) throw new Error(`Unable to load typing dataset (${response.status})`);
-        return response.json() as Promise<DatasetTest[]>;
-      })
-      .then((tests) =>
-        diversifyStoryVariants(
-          repairRepeatedPassages(
-            tests.map((test, index) => ({ ...test, testNumber: index + 1 })),
-          ),
-        ),
-      );
+    datasetPromise = (async () => {
+      try {
+        const cachedDataset = await readCachedDataset();
+        if (cachedDataset) return cachedDataset;
+      } catch (error) {
+        console.warn("Unable to read the local typing dataset cache:", error);
+      }
+
+      return fetchAndProcessDataset();
+    })();
   }
 
   return datasetPromise;

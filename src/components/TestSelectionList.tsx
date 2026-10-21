@@ -20,6 +20,7 @@ import {
   ChevronsRight,
   UserRound,
   SlidersHorizontal,
+  Loader2,
 } from "lucide-react";
 
 interface TestSelectionListProps {
@@ -191,6 +192,8 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   );
 
   const [allTests, setAllTests] = useState<PredefinedTest[]>([]);
+  const [isLoadingTests, setIsLoadingTests] = useState(true);
+  const [datasetError, setDatasetError] = useState<string | null>(null);
   const skipInitialDurationSync = useRef(true);
   const skipInitialPageReset = useRef(true);
 
@@ -235,6 +238,8 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
 
   useEffect(() => {
     let isCurrent = true;
+    setIsLoadingTests(true);
+    setDatasetError(null);
     (durationFilter === null
       ? loadTypingDataset()
       : loadTestsForDuration(durationFilter)
@@ -243,7 +248,13 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
         if (isCurrent) setAllTests(tests);
       })
       .catch(() => {
-        if (isCurrent) setAllTests([]);
+        if (isCurrent) {
+          setAllTests([]);
+          setDatasetError("We couldn't load the typing tests. Please refresh and try again.");
+        }
+      })
+      .finally(() => {
+        if (isCurrent) setIsLoadingTests(false);
       });
 
     return () => {
@@ -918,7 +929,33 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
 
           {/* Test Items List */}
           <div className="min-h-0 flex-1 overflow-y-auto pr-1 lg:grid lg:grid-cols-2 lg:content-start lg:items-start lg:gap-1.5">
-            {displayedTests.length === 0 ? (
+            {isLoadingTests ? (
+              <div
+                className="min-h-48 flex flex-col items-center justify-center gap-3 rounded-xl border border-zinc-800 bg-[#181b21] text-zinc-300"
+                role="status"
+                aria-live="polite"
+              >
+                <Loader2 className="h-8 w-8 animate-spin text-emerald-400" />
+                <div className="text-center">
+                  <p className="text-sm font-semibold text-zinc-200">
+                    Preparing your typing tests
+                  </p>
+                  <p className="mt-1 text-xs text-zinc-500">
+                    Loading your local dataset. This only takes a moment.
+                  </p>
+                </div>
+              </div>
+            ) : datasetError ? (
+              <div
+                className="min-h-48 flex flex-col items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-[#181b21] px-5 text-center"
+                role="alert"
+              >
+                <p className="text-sm font-semibold text-zinc-200">
+                  Unable to prepare typing tests
+                </p>
+                <p className="text-xs text-zinc-500">{datasetError}</p>
+              </div>
+            ) : displayedTests.length === 0 ? (
               <div className="p-8 text-center bg-[#262626] rounded-xl border border-zinc-800 text-zinc-400">
                 <p className="text-sm font-medium text-zinc-300">
                   No tests match your filter criteria.
@@ -1074,4 +1111,3 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
     </div>
   );
 };
-

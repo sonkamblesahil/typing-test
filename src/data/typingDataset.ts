@@ -10,7 +10,7 @@ interface DatasetTest extends PredefinedTest {
 
 const DATASET_CACHE_NAME = "typing-test-dataset-v1";
 const DATASET_CACHE_STORE = "datasets";
-const DATASET_CACHE_KEY = "processed";
+const DATASET_CACHE_KEY = "processed-v2";
 let datasetPromise: Promise<DatasetTest[]> | undefined;
 
 const splitSentences = (text: string): string[] =>
@@ -255,12 +255,19 @@ const processDatasetInWorker = (rawDataset: string): Promise<DatasetTest[]> =>
   });
 
 const fetchAndProcessDataset = async (): Promise<DatasetTest[]> => {
-  const response = await fetch("/Typing_dataset_new.json", { cache: "no-cache" });
-  if (!response.ok) {
-    throw new Error(`Unable to load typing dataset (${response.status})`);
-  }
-
-  const rawDataset = await response.text();
+  const partPaths = [
+    "/Typing_dataset_new_part1.json",
+    "/Typing_dataset_new_part2.json",
+    "/Typing_dataset_new_part3.json",
+  ];
+  const rawParts = await Promise.all(partPaths.map(async (path) => {
+    const response = await fetch(path, { cache: "no-cache" });
+    if (!response.ok) {
+      throw new Error(`Unable to load typing dataset part ${path} (${response.status})`);
+    }
+    return response.text();
+  }));
+  const rawDataset = `[${rawParts.map((part) => part.trim().replace(/^\[|\]$/g, "")).join(",")}]`;
   const tests =
     typeof Worker === "undefined"
       ? processTypingDataset(JSON.parse(rawDataset) as DatasetTest[])

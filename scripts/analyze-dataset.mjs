@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 
-const d = JSON.parse(readFileSync('./public/Typing_dataset_new.json', 'utf8'));
+const d = [1, 2, 3].flatMap((part) =>
+  JSON.parse(readFileSync(`./public/Typing_dataset_new_part${part}.json`, 'utf8')),
+);
 const titles = new Set(d.map((t) => t.title.replace(/ — Story \d+$/, '')));
 const cats = new Set(d.map((t) => t.category));
 const texts = new Set(d.map((t) => t.text));

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const d = JSON.parse(readFileSync('./public/typing_dataset.json', 'utf8'));
+const d = JSON.parse(readFileSync('./public/Typing_dataset_new.json', 'utf8'));
 const pick = (id) => d.find((t) => t.id === id);
 
 const samples = [

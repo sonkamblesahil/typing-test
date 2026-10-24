@@ -255,7 +255,7 @@ const processDatasetInWorker = (rawDataset: string): Promise<DatasetTest[]> =>
   });
 
 const fetchAndProcessDataset = async (): Promise<DatasetTest[]> => {
-  const response = await fetch("/typing_dataset.json", { cache: "no-cache" });
+  const response = await fetch("/Typing_dataset_new.json", { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`Unable to load typing dataset (${response.status})`);
   }

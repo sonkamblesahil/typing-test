@@ -1,7 +1,17 @@
 import { readFileSync } from 'node:fs';
 
-const d = [1, 2, 3].flatMap((part) =>
-  JSON.parse(readFileSync(`./public/Typing_dataset_new_part${part}.json`, 'utf8')),
+const datasetFiles = [
+  'Typing_Stories_200_per_Speed_1_Minutes.json',
+  'Typing_Stories_200_per_Speed_5_Minutes.json',
+  'Typing_Stories_200_per_Speed_7_Minutes.json',
+  'Typing_Stories_200_per_Speed_10_Minutes.json',
+  'Typing_Stories_200_per_Speed_15_Minutes.json',
+  'Typing_Stories_200_per_Speed_20_Minutes.json',
+  'Typing_Stories_200_per_Speed_25_Minutes.json',
+  'Typing_Stories_200_per_Speed_30_Minutes.json',
+];
+const d = datasetFiles.flatMap((file) =>
+  JSON.parse(readFileSync(`./public/${file}`, 'utf8')),
 );
 const pick = (id) => d.find((t) => t.id === id);
 

@@ -10,7 +10,7 @@ interface DatasetTest extends PredefinedTest {
 
 const DATASET_CACHE_NAME = "typing-test-dataset-v1";
 const DATASET_CACHE_STORE = "datasets";
-const DATASET_CACHE_KEY = "processed-v4";
+const DATASET_CACHE_KEY = "processed-v5";
 const DATASET_DURATIONS = [60, 300, 420, 600, 900, 1200, 1500, 1800] as const;
 const datasetPromises = new Map<number, Promise<DatasetTest[]>>();
 let allDatasetPromise: Promise<DatasetTest[]> | undefined;
@@ -20,6 +20,16 @@ const getDatasetPath = (durationSeconds: number): string | null => {
   return Number.isInteger(minutes) && DATASET_DURATIONS.includes(durationSeconds as (typeof DATASET_DURATIONS)[number])
     ? `/Typing_Stories_200_per_Speed_${minutes}_Minutes.json`
     : null;
+};
+
+const getDatasetPaths = (durationSeconds: number): string[] => {
+  if (durationSeconds === 1800) {
+    return [1, 2, 3].map(
+      (part) => `/Typing_Stories_200_per_Speed_30_Minutes_part${part}.json`,
+    );
+  }
+  const path = getDatasetPath(durationSeconds);
+  return path ? [path] : [];
 };
 
 const splitSentences = (text: string): string[] =>
@@ -269,14 +279,17 @@ const processDataset = async (tests: DatasetTest[]): Promise<DatasetTest[]> =>
     : processDatasetInWorker(JSON.stringify(tests));
 
 const fetchAndProcessDuration = async (durationSeconds: number): Promise<DatasetTest[]> => {
-  const path = getDatasetPath(durationSeconds);
-  if (!path) return [];
+  const paths = getDatasetPaths(durationSeconds);
+  if (paths.length === 0) return [];
 
-  const response = await fetch(path, { cache: "no-cache" });
-  if (!response.ok) {
-    throw new Error(`Unable to load typing dataset ${path} (${response.status})`);
-  }
-  const sourceTests = await response.json() as DatasetTest[];
+  const sourceParts = await Promise.all(paths.map(async (path) => {
+    const response = await fetch(path, { cache: "no-cache" });
+    if (!response.ok) {
+      throw new Error(`Unable to load typing dataset ${path} (${response.status})`);
+    }
+    return response.json() as Promise<DatasetTest[]>;
+  }));
+  const sourceTests = sourceParts.flat();
   const tests = await processDataset(sourceTests);
 
   try {
@@ -289,12 +302,15 @@ const fetchAndProcessDuration = async (durationSeconds: number): Promise<Dataset
 
 const fetchAndProcessDataset = async (): Promise<DatasetTest[]> => {
   const datasets = await Promise.all(DATASET_DURATIONS.map(async (durationSeconds) => {
-    const path = getDatasetPath(durationSeconds)!;
-    const response = await fetch(path, { cache: "no-cache" });
-    if (!response.ok) {
-      throw new Error(`Unable to load typing dataset ${path} (${response.status})`);
-    }
-    return response.json() as Promise<DatasetTest[]>;
+    const paths = getDatasetPaths(durationSeconds);
+    const parts = await Promise.all(paths.map(async (path) => {
+      const response = await fetch(path, { cache: "no-cache" });
+      if (!response.ok) {
+        throw new Error(`Unable to load typing dataset ${path} (${response.status})`);
+      }
+      return response.json() as Promise<DatasetTest[]>;
+    }));
+    return parts.flat();
   }));
   return (await Promise.all(datasets.map(processDataset))).flat();
 };

@@ -8,7 +8,9 @@ const datasetFiles = [
   'Typing_Stories_200_per_Speed_15_Minutes.json',
   'Typing_Stories_200_per_Speed_20_Minutes.json',
   'Typing_Stories_200_per_Speed_25_Minutes.json',
-  'Typing_Stories_200_per_Speed_30_Minutes.json',
+  'Typing_Stories_200_per_Speed_30_Minutes_part1.json',
+  'Typing_Stories_200_per_Speed_30_Minutes_part2.json',
+  'Typing_Stories_200_per_Speed_30_Minutes_part3.json',
 ];
 const d = datasetFiles.flatMap((file) =>
   JSON.parse(readFileSync(`./public/${file}`, 'utf8')),

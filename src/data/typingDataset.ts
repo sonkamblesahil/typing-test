@@ -10,8 +10,17 @@ interface DatasetTest extends PredefinedTest {
 
 const DATASET_CACHE_NAME = "typing-test-dataset-v1";
 const DATASET_CACHE_STORE = "datasets";
-const DATASET_CACHE_KEY = "processed-v3";
-let datasetPromise: Promise<DatasetTest[]> | undefined;
+const DATASET_CACHE_KEY = "processed-v4";
+const DATASET_DURATIONS = [60, 300, 420, 600, 900, 1200, 1500, 1800] as const;
+const datasetPromises = new Map<number, Promise<DatasetTest[]>>();
+let allDatasetPromise: Promise<DatasetTest[]> | undefined;
+
+const getDatasetPath = (durationSeconds: number): string | null => {
+  const minutes = durationSeconds / 60;
+  return Number.isInteger(minutes) && DATASET_DURATIONS.includes(durationSeconds as (typeof DATASET_DURATIONS)[number])
+    ? `/Typing_Stories_200_per_Speed_${minutes}_Minutes.json`
+    : null;
+};
 
 const splitSentences = (text: string): string[] =>
   text
@@ -205,7 +214,7 @@ const openDatasetCache = (): Promise<IDBDatabase> =>
     request.onerror = () => reject(request.error ?? new Error("Unable to open dataset cache"));
   });
 
-const readCachedDataset = async (): Promise<DatasetTest[] | null> => {
+const readCachedDataset = async (durationSeconds: number): Promise<DatasetTest[] | null> => {
   if (typeof indexedDB === "undefined") return null;
 
   const database = await openDatasetCache();
@@ -213,13 +222,13 @@ const readCachedDataset = async (): Promise<DatasetTest[] | null> => {
     const request = database
       .transaction(DATASET_CACHE_STORE, "readonly")
       .objectStore(DATASET_CACHE_STORE)
-      .get(DATASET_CACHE_KEY);
+      .get(`${DATASET_CACHE_KEY}:${durationSeconds}`);
     request.onsuccess = () => resolve((request.result as DatasetTest[] | undefined) ?? null);
     request.onerror = () => reject(request.error ?? new Error("Unable to read dataset cache"));
   });
 };
 
-const writeCachedDataset = async (tests: DatasetTest[]): Promise<void> => {
+const writeCachedDataset = async (tests: DatasetTest[], durationSeconds: number): Promise<void> => {
   if (typeof indexedDB === "undefined") return;
 
   const database = await openDatasetCache();
@@ -227,7 +236,7 @@ const writeCachedDataset = async (tests: DatasetTest[]): Promise<void> => {
     const request = database
       .transaction(DATASET_CACHE_STORE, "readwrite")
       .objectStore(DATASET_CACHE_STORE)
-      .put(tests, DATASET_CACHE_KEY);
+      .put(tests, `${DATASET_CACHE_KEY}:${durationSeconds}`);
     request.onsuccess = () => resolve();
     request.onerror = () => reject(request.error ?? new Error("Unable to write dataset cache"));
   });
@@ -254,56 +263,67 @@ const processDatasetInWorker = (rawDataset: string): Promise<DatasetTest[]> =>
     worker.postMessage(rawDataset);
   });
 
-const fetchAndProcessDataset = async (): Promise<DatasetTest[]> => {
-  const datasetPaths = [
-    "/Typing_Stories_200_per_Speed_1_Minutes.json",
-    "/Typing_Stories_200_per_Speed_5_Minutes.json",
-    "/Typing_Stories_200_per_Speed_7_Minutes.json",
-    "/Typing_Stories_200_per_Speed_10_Minutes.json",
-    "/Typing_Stories_200_per_Speed_15_Minutes.json",
-    "/Typing_Stories_200_per_Speed_20_Minutes.json",
-    "/Typing_Stories_200_per_Speed_25_Minutes.json",
-    "/Typing_Stories_200_per_Speed_30_Minutes.json",
-  ];
-  const datasets = await Promise.all(datasetPaths.map(async (path) => {
-    const response = await fetch(path, { cache: "no-cache" });
-    if (!response.ok) {
-      throw new Error(`Unable to load typing dataset ${path} (${response.status})`);
-    }
-    return response.json() as Promise<DatasetTest[]>;
-  }));
-  const rawDataset = JSON.stringify(datasets.flat());
-  const tests =
-    typeof Worker === "undefined"
-      ? processTypingDataset(JSON.parse(rawDataset) as DatasetTest[])
-      : await processDatasetInWorker(rawDataset);
+const processDataset = async (tests: DatasetTest[]): Promise<DatasetTest[]> =>
+  typeof Worker === "undefined"
+    ? processTypingDataset(tests)
+    : processDatasetInWorker(JSON.stringify(tests));
+
+const fetchAndProcessDuration = async (durationSeconds: number): Promise<DatasetTest[]> => {
+  const path = getDatasetPath(durationSeconds);
+  if (!path) return [];
+
+  const response = await fetch(path, { cache: "no-cache" });
+  if (!response.ok) {
+    throw new Error(`Unable to load typing dataset ${path} (${response.status})`);
+  }
+  const sourceTests = await response.json() as DatasetTest[];
+  const tests = await processDataset(sourceTests);
 
   try {
-    await writeCachedDataset(tests);
+    await writeCachedDataset(tests, durationSeconds);
   } catch (error) {
     console.warn("Unable to cache typing dataset locally:", error);
   }
   return tests;
 };
 
-export function loadTypingDataset(): Promise<DatasetTest[]> {
-  if (!datasetPromise) {
-    datasetPromise = (async () => {
+const fetchAndProcessDataset = async (): Promise<DatasetTest[]> => {
+  const datasets = await Promise.all(DATASET_DURATIONS.map(async (durationSeconds) => {
+    const path = getDatasetPath(durationSeconds)!;
+    const response = await fetch(path, { cache: "no-cache" });
+    if (!response.ok) {
+      throw new Error(`Unable to load typing dataset ${path} (${response.status})`);
+    }
+    return response.json() as Promise<DatasetTest[]>;
+  }));
+  return (await Promise.all(datasets.map(processDataset))).flat();
+};
+
+const loadDurationDataset = (durationSeconds: number): Promise<DatasetTest[]> => {
+  let promise = datasetPromises.get(durationSeconds);
+  if (!promise) {
+    promise = (async () => {
       try {
-        const cachedDataset = await readCachedDataset();
+        const cachedDataset = await readCachedDataset(durationSeconds);
         if (cachedDataset) return cachedDataset;
       } catch (error) {
         console.warn("Unable to read the local typing dataset cache:", error);
       }
 
-      return fetchAndProcessDataset();
+      return fetchAndProcessDuration(durationSeconds);
     })();
+    datasetPromises.set(durationSeconds, promise);
   }
+  return promise;
+};
 
-  return datasetPromise;
+export function loadTypingDataset(): Promise<DatasetTest[]> {
+  if (!allDatasetPromise) {
+    allDatasetPromise = Promise.all(DATASET_DURATIONS.map(loadDurationDataset)).then((datasets) => datasets.flat());
+  }
+  return allDatasetPromise;
 }
 
-export async function loadTestsForDuration(durationSeconds: TestDuration): Promise<PredefinedTest[]> {
-  const tests = await loadTypingDataset();
-  return tests.filter((test) => test.durationSeconds === durationSeconds);
+export function loadTestsForDuration(durationSeconds: TestDuration): Promise<PredefinedTest[]> {
+  return loadDurationDataset(durationSeconds);
 }

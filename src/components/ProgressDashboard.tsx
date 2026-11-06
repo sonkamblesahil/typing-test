@@ -673,10 +673,8 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
                   <option value="all">All durations</option>
                   <option value="60">1 min</option>
                   <option value="300">5 mins</option>
+                  <option value="420">7 mins</option>
                   <option value="600">10 mins</option>
-                  <option value="900">15 mins</option>
-                  <option value="1200">20 mins</option>
-                  <option value="1800">30 mins</option>
                 </select>
               </div>
             </div>

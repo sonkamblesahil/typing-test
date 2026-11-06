@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { CustomTest } from "../types";
+import { CustomTest, MAX_TARGET_WPM } from "../types";
 import { DURATION_OPTIONS, getDurationLabel } from "../utils/calculations";
 import {
   ArrowLeft,
@@ -71,8 +71,8 @@ export const CreateCustomTestModal: React.FC<CreateCustomTestModalProps> = ({
       setError("Please provide at least 20 characters of text to type.");
       return;
     }
-    if (targetWpm <= 0) {
-      setError("Please enter a valid target speed (WPM).");
+    if (targetWpm <= 0 || targetWpm > MAX_TARGET_WPM) {
+      setError("Please enter a target speed between 10 and 80 WPM.");
       return;
     }
 
@@ -206,7 +206,7 @@ export const CreateCustomTestModal: React.FC<CreateCustomTestModalProps> = ({
                 <input
                   type="number"
                   min="10"
-                  max="250"
+                  max={MAX_TARGET_WPM}
                   value={targetWpm}
                   onChange={(e) => setTargetWpm(Number(e.target.value))}
                   className="w-full bg-[#12151a] border border-[#30343b] focus:border-emerald-500 rounded-lg p-2 focus:outline-none font-medium text-zinc-100 text-sm"

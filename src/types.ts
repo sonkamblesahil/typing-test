@@ -1,4 +1,7 @@
-export type TestDuration = 60 | 300 | 420 | 600 | 900 | 1200 | 1500 | 1800; // in seconds: 1m, 5m, 7m, 10m, 15m, 20m, 25m, 30m
+export const MAX_TEST_DURATION_SECONDS = 600;
+export const MAX_TARGET_WPM = 80;
+
+export type TestDuration = 60 | 300 | 420 | 600; // in seconds: 1m, 5m, 7m, 10m
 
 export type ActiveSection = 'standard' | 'custom' | 'progress' | 'guide' | 'about' | 'privacy' | 'terms';
 

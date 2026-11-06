@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import { PredefinedTest, TestDuration } from "../types";
+import { MAX_TARGET_WPM, PredefinedTest, TestDuration } from "../types";
 import { DURATION_OPTIONS } from "../utils/calculations";
 import {
   loadTypingDataset,
@@ -31,7 +31,7 @@ interface TestSelectionListProps {
   onStartPredefinedTest: (test: PredefinedTest) => void;
 }
 
-type SpeedTier = "all" | "beginner" | "intermediate" | "advanced" | "expert";
+type SpeedTier = "all" | "beginner" | "intermediate" | "advanced";
 type Difficulty = "all" | "Easy" | "Medium" | "Hard" | "Expert";
 
 const TEST_PROFILE_KEY = "typing-test-user-profile-v1";
@@ -61,7 +61,7 @@ const getRecommendationProfile = (): RecommendationProfile => {
     return {
       currentWpm:
         typeof parsed.currentWpm === "number" && parsed.currentWpm > 0
-          ? Math.min(120, Math.max(10, parsed.currentWpm))
+          ? Math.min(MAX_TARGET_WPM, Math.max(10, parsed.currentWpm))
           : DEFAULT_RECOMMENDATION_PROFILE.currentWpm,
       preferredDuration:
         parsed.preferredDuration === "all" || typeof parsed.preferredDuration === "string"
@@ -107,11 +107,14 @@ const getPersistedTestSelectionState = (): Partial<PersistedTestSelectionState> 
       ...(typeof parsed.searchQuery === "string"
         ? { searchQuery: parsed.searchQuery }
         : {}),
-      ...(typeof parsed.selectedSpeedTier === "string"
+      ...(["all", "beginner", "intermediate", "advanced"].includes(
+        parsed.selectedSpeedTier as string,
+      )
         ? { selectedSpeedTier: parsed.selectedSpeedTier as SpeedTier }
         : {}),
       ...(parsed.selectedExactWpm === "all" ||
-      typeof parsed.selectedExactWpm === "number"
+      (typeof parsed.selectedExactWpm === "number" &&
+        parsed.selectedExactWpm <= MAX_TARGET_WPM)
         ? { selectedExactWpm: parsed.selectedExactWpm }
         : {}),
       ...(typeof parsed.selectedCategory === "string"
@@ -330,7 +333,6 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
           (test.targetWpm < 60 || test.targetWpm > 80)
         )
           return false;
-        if (selectedSpeedTier === "expert" && test.targetWpm < 85) return false;
       }
 
       // Category filter
@@ -624,7 +626,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
               </h1>
               <p className="text-[9px] sm:text-[10px] leading-tight text-zinc-400 mt-0.5">
                 Practice 105+ curated tests per duration — 5 unique stories for
-                every speed tier from 20 to 120 WPM.
+                every speed tier from 20 to 80 WPM.
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-medium text-zinc-400 shrink-0">
@@ -754,12 +756,12 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                   <input
                     type="number"
                     min={10}
-                    max={120}
+                    max={MAX_TARGET_WPM}
                     value={recommendationProfile.currentWpm}
                     onChange={(e) =>
                       updateRecommendationProfile({
                         currentWpm: Math.min(
-                          120,
+                          MAX_TARGET_WPM,
                           Math.max(10, Number(e.target.value) || 10),
                         ),
                       })
@@ -854,7 +856,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                   }}
                   className="w-full py-1 px-2 bg-[#1c1c1c] text-[11px] text-zinc-300 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer"
                 >
-                  <option value="all">Any Speed (20-120)</option>
+                  <option value="all">Any Speed (20-80)</option>
                   {TARGET_WPMS.map((w) => (
                     <option key={w} value={w}>
                       {w} WPM Target
@@ -888,7 +890,6 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                 { id: "beginner", label: "20-35 Beginner" },
                 { id: "intermediate", label: "40-55 Inter." },
                 { id: "advanced", label: "60-80 Adv." },
-                { id: "expert", label: "85-120 Pro" },
               ].map((tier) => (
                 <button
                   key={tier.id}

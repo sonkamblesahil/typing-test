@@ -5,10 +5,6 @@ export const DURATION_OPTIONS: { value: TestDuration; label: string }[] = [
   { value: 300, label: '5 min' },
   { value: 420, label: '7 min' },
   { value: 600, label: '10 min' },
-  { value: 900, label: '15 min' },
-  { value: 1200, label: '20 min' },
-  { value: 1500, label: '25 min' },
-  { value: 1800, label: '30 min' },
 ];
 
 /**

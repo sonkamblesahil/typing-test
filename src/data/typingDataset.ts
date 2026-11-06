@@ -1,7 +1,7 @@
-import { PredefinedTest, TestDuration } from '../types';
+import { MAX_TARGET_WPM, PredefinedTest, TestDuration } from '../types';
 
 export const TARGET_WPMS = [
-  20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120,
+  20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80,
 ];
 
 interface DatasetTest extends PredefinedTest {
@@ -11,7 +11,7 @@ interface DatasetTest extends PredefinedTest {
 const DATASET_CACHE_NAME = "typing-test-dataset-v1";
 const DATASET_CACHE_STORE = "datasets";
 const DATASET_CACHE_KEY = "processed-v5";
-const DATASET_DURATIONS = [60, 300, 420, 600, 900, 1200, 1500, 1800] as const;
+const DATASET_DURATIONS = [60, 300, 420, 600] as const;
 const datasetPromises = new Map<number, Promise<DatasetTest[]>>();
 let allDatasetPromise: Promise<DatasetTest[]> | undefined;
 
@@ -23,11 +23,6 @@ const getDatasetPath = (durationSeconds: number): string | null => {
 };
 
 const getDatasetPaths = (durationSeconds: number): string[] => {
-  if (durationSeconds === 1800) {
-    return [1, 2, 3].map(
-      (part) => `/Typing_Stories_200_per_Speed_30_Minutes_part${part}.json`,
-    );
-  }
   const path = getDatasetPath(durationSeconds);
   return path ? [path] : [];
 };
@@ -321,12 +316,17 @@ const loadDurationDataset = (durationSeconds: number): Promise<DatasetTest[]> =>
     promise = (async () => {
       try {
         const cachedDataset = await readCachedDataset(durationSeconds);
-        if (cachedDataset) return cachedDataset;
+        if (cachedDataset) {
+          return cachedDataset.filter(
+            (test) => (test.targetWpm ?? 0) <= MAX_TARGET_WPM,
+          );
+        }
       } catch (error) {
         console.warn("Unable to read the local typing dataset cache:", error);
       }
 
-      return fetchAndProcessDuration(durationSeconds);
+      const tests = await fetchAndProcessDuration(durationSeconds);
+      return tests.filter((test) => (test.targetWpm ?? 0) <= MAX_TARGET_WPM);
     })();
     datasetPromises.set(durationSeconds, promise);
   }

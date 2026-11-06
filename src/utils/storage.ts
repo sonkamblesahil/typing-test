@@ -1,4 +1,12 @@
-import { TestResult, CustomTest, TestDuration, UserSettings, TypingCertificate } from '../types';
+import {
+  MAX_TEST_DURATION_SECONDS,
+  MAX_TARGET_WPM,
+  TestResult,
+  CustomTest,
+  TestDuration,
+  UserSettings,
+  TypingCertificate,
+} from '../types';
 
 const STORAGE_KEYS = {
   HISTORY: 'typing_speed_test_history_v2',
@@ -36,7 +44,13 @@ export function getStoredSettings(): UserSettings {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
     if (!raw) return DEFAULT_SETTINGS;
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    const selectedDuration =
+      typeof parsed.selectedDuration === 'number' &&
+      parsed.selectedDuration <= MAX_TEST_DURATION_SECONDS
+        ? parsed.selectedDuration
+        : DEFAULT_SETTINGS.selectedDuration;
+    return { ...DEFAULT_SETTINGS, ...parsed, selectedDuration };
   } catch (e) {
     console.warn('Failed to load settings from localStorage:', e);
     return DEFAULT_SETTINGS;
@@ -60,7 +74,17 @@ export function getCustomTests(): CustomTest[] {
       return INITIAL_CUSTOM_TESTS;
     }
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : INITIAL_CUSTOM_TESTS;
+    if (!Array.isArray(parsed)) return INITIAL_CUSTOM_TESTS;
+
+    const filtered = parsed.filter(
+      (test) =>
+        typeof test?.targetWpm === 'number' &&
+        test.targetWpm <= MAX_TARGET_WPM,
+    );
+    if (filtered.length !== parsed.length) {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_TESTS, JSON.stringify(filtered));
+    }
+    return filtered;
   } catch (e) {
     console.warn('Failed to load custom tests from localStorage:', e);
     return INITIAL_CUSTOM_TESTS;
@@ -123,10 +147,20 @@ export function getStoredHistory(): TestResult[] {
     const seen = new Set<string>();
     const unique: TestResult[] = [];
     for (const item of parsed) {
-      if (item && item.id && !seen.has(item.id)) {
+      if (
+        item &&
+        item.id &&
+        item.durationSeconds <= MAX_TEST_DURATION_SECONDS &&
+        (item.targetWpm ?? 0) <= MAX_TARGET_WPM &&
+        item.wpm <= MAX_TARGET_WPM &&
+        !seen.has(item.id)
+      ) {
         seen.add(item.id);
         unique.push(item);
       }
+    }
+    if (unique.length !== parsed.length) {
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(unique));
     }
     return unique;
   } catch (e) {

@@ -1,0 +1,752 @@
+[
+    {
+        "id": "dur_180_wpm_20_story_1",
+        "title": "The Little Girl and the Magic Paintbrush — 3 minutes at 20 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 57,
+        "text": "In a small village, a young girl named Leela discovered a magical paintbrush in her attic. With a flick of her wrist, vibrant colors danced across the canvas. As she painted, her dreams and desires came to life. She created a beautiful garden, full of juicy fruits and sparkling streams, bringing joy to all who saw it."
+    },
+    {
+        "id": "dur_180_wpm_20_story_2",
+        "title": "A Tiny Treasure — 3 minutes at 20 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 61,
+        "text": "In a small village, a young girl named Emily found a tiny, shiny key hidden behind a old book in the local library. She wondered what it might unlock. With curiosity, she decided to visit the village's oldest mansion, rumored to be locked for decades. Inside, the key opened a small door to a hidden garden filled with sweet, golden flowers."
+    },
+    {
+        "id": "dur_180_wpm_20_story_3",
+        "title": "Nature's Solace — 3 minutes at 20 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 66,
+        "text": "As the sun shone brightly in the clear blue sky, Sarah sat in the garden, surrounded by vibrant flowers. She took a deep breath, feeling the cool breeze fill her lungs, and watched as a gentle bee buzzed from bloom to bloom. In this peaceful moment, all her worries seemed to fade away. The world outside seemed to slow down, and time stood still for her."
+    },
+    {
+        "id": "dur_180_wpm_20_story_4",
+        "title": "The Unifier of India — 3 minutes at 20 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 66,
+        "text": "The Great Emperor Chandragupta Maurya ruled India with wisdom and strength. He unified the country after centuries of war and established a powerful empire. Chandragupta's wise decisions brought peace and prosperity to his people. His legacy lived on for centuries, inspiring future generations of Indian leaders. The emperor's strategic alliances and military victories solidified his empire's borders, protecting his people from external threats and internal strife."
+    },
+    {
+        "id": "dur_180_wpm_20_story_5",
+        "title": "India's Diverse Landscapes — 3 minutes at 20 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 63,
+        "text": "The Himalayas stretch across India, covering parts of eight states. The highest peak, Mount Kanchenjunga, stands at 8,586 meters. In the plains, the Ganges River flows gently, nourishing crops and cities. The Western Ghats mountain range runs along the western coast, supporting a variety of flora and fauna. The Thar Desert covers much of northwestern India, with its unique sand dunes and wildlife."
+    },
+    {
+        "id": "dur_180_wpm_20_story_6",
+        "title": "Typing Practice Story: A Morning in the Village — 3 minutes at 20 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 64,
+        "text": "Ramesh woke up before dawn in his small village home. He put on his traditional kurta and headcloth, and headed out to help his mother with the morning chores. They fed the chickens and tended to the vegetable garden, preparing for the day's markets. The warm sunlight and gentle breeze filled the air as they worked, a new day beginning in the peaceful village."
+    },
+    {
+        "id": "dur_180_wpm_20_story_7",
+        "title": "Unveiling the Hidden World — 3 minutes at 20 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 59,
+        "text": "Dr. Maria Hernandez had always been fascinated by the unknown planet on the edge of the galaxy. She spent years studying its peculiar atmosphere and unique composition. Her team made a groundbreaking discovery - a hidden ocean beneath the icy surface. As they explored the ocean, they found evidence of an ancient civilization that thrived in the harsh conditions."
+    },
+    {
+        "id": "dur_180_wpm_20_story_8",
+        "title": "Wild Woods Adventure — 3 minutes at 20 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 62,
+        "text": "A gentle breeze rustled the leaves of the ancient trees in the forest. A curious squirrel scampered up a towering oak, its bushy tail flicking back and forth. The warm sunlight filtering through the canopy above cast dappled shadows on the forest floor. A soft chirping sound filled the air as a bird flitted between the branches of a nearby beech tree."
+    },
+    {
+        "id": "dur_180_wpm_20_story_9",
+        "title": "Morning Stroll in India — 3 minutes at 20 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 60,
+        "text": "Raj walked down the street, the aroma of fresh waffles from the street vendor wafted through the air. People bustled past him, laughing and chatting with friends. He passed by the colorful street art, admiring the vibrant hues of the murals. The sounds of the city filled his ears as he continued his daily walk, passing by the ancient mosque."
+    },
+    {
+        "id": "dur_180_wpm_20_story_10",
+        "title": "The Little Shepherd's Gift — 3 minutes at 20 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 54,
+        "text": "In a small Indian village, a young shepherd named Kishan found a rare and beautiful flower. He took it to his wise old guru, who taught him about its healing powers. Kishan used the flower's medicine to help his ailing mother, and she soon recovered. The villagers were grateful for Kishan's kindness and humility."
+    },
+    {
+        "id": "dur_180_wpm_20_story_11",
+        "title": "A Forest Encounter — 3 minutes at 20 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 63,
+        "text": "As she wandered through the forest, a young girl stumbled upon a hidden clearing. A gentle rabbit hopped before her, its big brown eyes full of kindness. The girl reached out a hand, and the rabbit nuzzled her palm. Together, they sat beneath the trees, watching the sunset. The sky turned pink and orange, and the girl felt a deep sense of peace."
+    },
+    {
+        "id": "dur_180_wpm_20_story_12",
+        "title": "A World of Words — 3 minutes at 20 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 57,
+        "text": "In the old library, books towered above, their pages whispering secrets to each other. A young girl sat at a wooden desk, her eyes fixed on a worn leather book. The air was thick with the scent of aged paper and forgotten knowledge. As she read, the world outside faded away, and time seemed to stand still."
+    },
+    {
+        "id": "dur_180_wpm_20_story_13",
+        "title": "Ancient India's Marvels — 3 minutes at 20 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 63,
+        "text": "The Indus Valley Civilization was a thriving culture that flourished over 4,500 years ago. Its advanced irrigation systems supported agriculture, allowing for a bountiful harvest. The people of this civilization were skilled traders and craftsmen. They built magnificent cities, including Mohenjo-Daro and Harappa, with sophisticated architecture and elegant art. The civilization's legacy continues to inspire wonder and curiosity about its people and achievements."
+    },
+    {
+        "id": "dur_180_wpm_20_story_14",
+        "title": "Himalayan Wonders — 3 minutes at 20 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 64,
+        "text": "The majestic Himalayas stretch across India, forming a breathtaking mountain range. From the snow-capped peaks of Ladakh to the lush green valleys of Uttarakhand, the Himalayas are a treasure trove of geographical wonders. The mighty Ganges River flows through the mountains, nourishing the land and its people. As the sun rises, the valleys come alive with vibrant cultures and traditions, showcasing India's rich heritage."
+    },
+    {
+        "id": "dur_180_wpm_20_story_15",
+        "title": "Morning in Old Delhi — 3 minutes at 20 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 180,
+        "wordCount": 60,
+        "text": "The sun rises over the narrow streets of Old Delhi, casting a warm glow over the bustling markets. People hurry to their daily tasks, carrying colorful fabrics and spices. The air is filled with the sweet scent of jalebi and the sound of chimes from the nearby mosque. A young girl sells flowers from her cart, smiling at the passersby."
+    },
+    {
+        "id": "dur_180_wpm_30_story_1",
+        "title": "The Little Monk's Big Wish — 3 minutes at 30 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 93,
+        "text": "In a small village nestled in the Himalayas, a young monk named Tenzin lived a simple life in a monastery. He spent his days meditating and learning about the ancient arts of yoga and astrology. Tenzin's greatest desire was to become a great yogi like his idol, the revered Guru Rinpoche. One day, Tenzin's wish came true when Guru Rinpoche visited the monastery and took him under his wing, teaching him the secrets of the yogi's art. Tenzin's life was forever changed, and he went on to become a wise and powerful yogi."
+    },
+    {
+        "id": "dur_180_wpm_30_story_2",
+        "title": "The Lost Child — 3 minutes at 30 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 93,
+        "text": "Once upon a time, in a small village, a young girl named Lily wandered away from her family's farm. She chased after a butterfly, laughing with joy, until she became lost in the dense forest. As night began to fall, Lily stumbled upon a clearing and found an old, worn-out key buried beneath a bush. Curious, she picked it up and unlocked a small door hidden behind a tree. Inside, she discovered a cozy room filled with books and a note that read, 'Welcome, little one, you are not lost, you are found.'"
+    },
+    {
+        "id": "dur_180_wpm_30_story_3",
+        "title": "Typing Practice Story — 3 minutes at 30 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 87,
+        "text": "The old, wooden door creaked as Emily pushed it open, revealing a dimly lit room filled with dusty tomes and flickering candles. She had always been fascinated by the mysterious library, hidden away in the attic of her family's centuries-old mansion. As she delved deeper into the stacks, the scent of old parchment and leather wafted through the air, transporting her to a world of wonder and discovery. With each turn of the page, Emily felt her imagination come alive, filling the room with enchantment and magic."
+    },
+    {
+        "id": "dur_180_wpm_30_story_4",
+        "title": "The Mauryan Empire's Golden Age — 3 minutes at 30 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 83,
+        "text": "In the land of the Indus River, a great empire was born. The Mauryan Emperor Ashoka expanded its borders, spreading Buddhism and tolerance throughout the land. He built magnificent cities like Pataliputra and Taxila, connecting the empire from the mountains to the sea. The empire's prosperity flourished, and its people enjoyed peace and stability under Ashoka's wise leadership, as they practiced agriculture, trade, and the arts. Ashoka also promoted the welfare of all citizens, establishing hospitals and roads that connected the entire empire."
+    },
+    {
+        "id": "dur_180_wpm_30_story_5",
+        "title": "Exploring the Ancient Land of the Himalayas — 3 minutes at 30 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 84,
+        "text": "As I trekked through the Himalayas, the majestic peaks of Mount Everest and Kanchenjunga rose high into the sky, their rugged beauty a sight to behold. The serene banks of the Brahmaputra River offered a tranquil escape from the mountain trails. I marveled at the ancient monasteries and temples that dotted the landscape, their intricate carvings and vibrant colors a testament to the rich cultural heritage of the region. The Himalayas were a treasure trove of natural wonders, waiting to be explored and discovered."
+    },
+    {
+        "id": "dur_180_wpm_30_story_6",
+        "title": "A Simple Life — 3 minutes at 30 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 96,
+        "text": "Ramesh woke up early, before the sun rose, to start his day as a street food vendor. He expertly cooked the perfect dosa, a traditional Indian fermented crepe, on his portable stove. The aroma of sizzling onions and spices filled the air, enticing passersby to try his delicious dishes. As the morning rush subsided, Ramesh took a break, sitting on a stool, watching the bustling street life with a warm smile, feeling grateful for his simple yet fulfilling life. He enjoyed the company of his regular customers, who would often share stories and laughter with him."
+    },
+    {
+        "id": "dur_180_wpm_30_story_7",
+        "title": "Microscopic Marvel — 3 minutes at 30 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 94,
+        "text": "Dr. Maria Hernandez carefully placed the lens of her microscope and peered through the clear glass. She was studying a microscopic sample of a newly discovered plant species. The cells were unlike anything she had seen before, with intricate patterns and shapes that seemed almost magical. As she observed, she noticed a small, shimmering particle that seemed to be moving on its own. The particle began to orbit the cell, leaving a trail of glittering dust in its wake. Dr. Hernandez felt a thrill of excitement as she realized the significance of her discovery."
+    },
+    {
+        "id": "dur_180_wpm_30_story_8",
+        "title": "A Forest Sanctuary — 3 minutes at 30 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 99,
+        "text": "A young girl named Lily wandered into the forest, admiring the tall trees and colorful flowers. She spotted a family of deer grazing peacefully in a clearing. Lily carefully observed the deer, taking note of their gentle movements and soft fur. As she watched, a bird perched on a nearby branch, singing a sweet melody that filled the air with joy. The sun shone down on Lily, warming her face as she sat quietly, taking in the beauty of the forest. The deer, sensing her presence, slowly began to move away, their large eyes watching Lily as they departed."
+    },
+    {
+        "id": "dur_180_wpm_30_story_9",
+        "title": "A Mumbai Morning — 3 minutes at 30 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 90,
+        "text": "Rahul woke up early in his small Mumbai apartment, feeling the warmth of the sun peeking through the windows. He got dressed and headed downstairs to his family's kitchen, where his mother had already prepared a simple breakfast of parathas and chana masala. After eating, Rahul grabbed his bag and headed to school, where he met his friends and started his day. He spent the day learning and playing, and when he got home, he helped his mother with the household chores, including washing the laundry and sweeping the floor."
+    },
+    {
+        "id": "dur_180_wpm_30_story_10",
+        "title": "The Rabbit's Gift of Light — 3 minutes at 30 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 95,
+        "text": "In a lush meadow, a little rabbit named Renu lived a simple life. She spent her days playing with her friends and helping her mother with household chores. One day, while gathering herbs, Renu stumbled upon a hidden cave. Inside, she found a small, shimmering crystal that glowed with an otherworldly light. Renu took the crystal back to her burrow and shared it with her family. The crystal's gentle warmth filled their home, and their lives were forever changed. From that day on, Renu's family prospered, and their home was filled with love and light."
+    },
+    {
+        "id": "dur_180_wpm_30_story_11",
+        "title": "The Little Shop — 3 minutes at 30 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 89,
+        "text": "In a small village, a young girl named Lily lived with her ailing mother. Lily's mother was a skilled healer who spent her days tending to the village's sick. One day, a wealthy merchant arrived with a rare herb that could cure any ailment. Lily's mother used the herb to heal the village, and the merchant offered to pay her a handsome sum. With the money, Lily was able to buy a small shop and become the village's new healer, bringing joy and health to all who needed it."
+    },
+    {
+        "id": "dur_180_wpm_30_story_12",
+        "title": "A Calming Rain — 3 minutes at 30 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 85,
+        "text": "As I stood at the window, raindrops slid down the pane, casting tiny rivers of water. The world outside was veiled in a misty grey, a perfect backdrop for my thoughts. I thought about the past, about laughter and tears, about moments that shaped me. The rain seemed to wash away my worries, leaving me with a sense of peace, a feeling that all would be alright. The calmness of the moment was a balm to my soul, soothing my heart and quieting my mind."
+    },
+    {
+        "id": "dur_180_wpm_30_story_13",
+        "title": "The Rise of Chandragupta Maurya — 3 minutes at 30 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 98,
+        "text": "In ancient India, Chandragupta Maurya was a legendary king who ruled over a vast empire. He was a skilled warrior and a brilliant strategist. Chandragupta defeated the powerful Nanda dynasty and became the ruler of India. He united the warring kingdoms of the north and expanded his empire through strategic alliances and military victories. With his wise leadership, he established a strong and prosperous empire that lasted for centuries. He is remembered as one of the greatest emperors in Indian history, known for his bravery and integrity. His legacy endured for generations, shaping the course of Indian history."
+    },
+    {
+        "id": "dur_180_wpm_30_story_14",
+        "title": "India's Geographic Tapestry — 3 minutes at 30 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 82,
+        "text": "The Himalayas stretch across India's northern border, meeting Nepal and China. The Ganges River, considered sacred, flows through the heart of the country. In the southern tip, fishermen cast their nets in the Arabian Sea. The Western Ghats mountain range runs along the western edge, supporting lush forests and wildlife reserves. India's diverse geography supports a wide range of flora and fauna, from tropical south to temperate north, creating a rich tapestry of ecosystems, with each region unique and full of life."
+    },
+    {
+        "id": "dur_180_wpm_30_story_15",
+        "title": "Dusk in Old Delhi — 3 minutes at 30 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 180,
+        "wordCount": 81,
+        "text": "As the sun set over the ancient city, the streets of Old Delhi came alive with the vibrant colors of the markets. The scent of spices and freshly brewed chai wafted through the air, enticing passersby to explore the narrow alleys. In a small shop, a young artisan carefully crafted intricate patterns on a vibrant sari, her hands moving with precision and skill. The sound of traditional music filled the air, adding to the enchanting atmosphere of the city at dusk."
+    },
+    {
+        "id": "dur_180_wpm_35_story_1",
+        "title": "The Whispering Spring — 3 minutes at 35 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 107,
+        "text": "In a dense forest, where the trees whispered secrets to the wind, a young girl named Leela lived with her wise grandmother. One day, while gathering herbs, Leela stumbled upon a magical spring. As she dipped her hands into the water, she wished for wealth and fame. Suddenly, a radiant light enveloped her, and she felt an extraordinary energy coursing through her veins. Leela's wish was granted, but she soon realized that wealth and fame brought her only sorrow and loneliness. She began to miss her grandmother's gentle guidance and the simple life they shared. Leela returned to her grandmother, seeking wisdom in the forest's ancient magic."
+    },
+    {
+        "id": "dur_180_wpm_35_story_2",
+        "title": "A Village's Resilience — 3 minutes at 35 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 105,
+        "text": "In a small village nestled in the rolling hills of the countryside, a young girl named Emily lived with her wise and kind grandmother. She spent her days helping with the household chores and learning the art of traditional cooking from her grandmother. One day, a strong wind swept through the village, knocking over trees and damaging the thatched roofs of the villagers' homes. Emily's grandmother helped her gather the scattered materials and repair the damage, working alongside the other villagers to fix the broken fences and repair the damaged crops. As the sun began to set, the village was safe and secure once more."
+    },
+    {
+        "id": "dur_180_wpm_35_story_3",
+        "title": "A Peaceful Afternoon — 3 minutes at 35 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 106,
+        "text": "As the sun shone brightly in the clear blue sky, Emily decided to take a walk in the park. She strolled along the winding path, admiring the vibrant flowers that bloomed in every color of the rainbow. The gentle breeze rustled the leaves of the trees, creating a soothing melody that accompanied her every step. As she walked, Emily felt her worries fade away, replaced by a sense of peace and tranquility. She sat down on a bench, watching as children played happily in the distance, their laughter and shouts filling the air. The sound of children's laughter was contagious, and Emily couldn't help but smile."
+    },
+    {
+        "id": "dur_180_wpm_35_story_4",
+        "title": "Aurangzeb's Visit to the Taj — 3 minutes at 35 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 112,
+        "text": "The Mughal Emperor, Aurangzeb, arrived at the Taj Mahal in Agra, greeted by the royal guards in their finest uniforms. He was fascinated by the beauty of the monument, built by his ancestor, Shah Jahan, and walked through the gardens admiring the intricate designs on the marble. The emperor's visit was a grand affair, with music, dance, and feasting, as he showed his appreciation for the monument's grandeur. The people of Agra were thrilled to see the emperor, known for his wisdom and justice, who had a reputation for being a fair ruler. Aurangzeb spent several days at the Taj, enjoying the beauty of the monument and the hospitality of the locals."
+    },
+    {
+        "id": "dur_180_wpm_35_story_5",
+        "title": "Exploring the Natural Beauty of Himachal Pradesh — 3 minutes at 35 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 111,
+        "text": "The majestic Himalayas towered above the lush green valleys of northern India. In the state of Himachal Pradesh, the scenic hill station of Manali beckoned tourists from around the world. The crystal-clear rivers of the Beas and Parmananthnath flows nourished the rich soil, supporting an array of flora and fauna. As the sun set, the sky transformed into a kaleidoscope of hues, painting a breathtaking picture of nature's beauty. The snow-capped peaks of Dhaulagiri and Pir Panjal mountains stretched as far as the eye could see, creating a sense of awe and wonder. The gentle breeze carried the sweet scent of rhododendron flowers, adding to the natural charm of the place."
+    },
+    {
+        "id": "dur_180_wpm_35_story_6",
+        "title": "A Hindu Festival — 3 minutes at 35 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 96,
+        "text": "The sun was setting over the small village, casting a warm orange glow over the colorful stalls set up for the festival. Children were laughing and playing with their friends, chasing each other around the vibrant displays of traditional clothing and handicrafts. The air was filled with the sweet scent of incense and the sound of traditional Indian music. An elderly woman sat cross-legged on the ground, her eyes closed in meditation, surrounded by a circle of candles and flowers. The festival was a time for celebration and renewal, a chance to connect with the divine."
+    },
+    {
+        "id": "dur_180_wpm_35_story_7",
+        "title": "The Celestial Breakthrough — 3 minutes at 35 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 107,
+        "text": "Dr. Maria Hernandez stared up at the starry sky, her eyes fixed on a peculiar constellation. She had spent years studying the patterns of the stars, but this one was unlike any she had seen before. As she watched, a shooting star streaked across the sky, illuminating the stars around it. The brilliant light from the star filled the air, and Dr. Hernandez felt a strange energy emanating from the stars. She knew she had made a groundbreaking discovery, one that could change the course of human understanding forever. The data on her tablet began to flash, revealing the star's unique properties and the secrets it held."
+    },
+    {
+        "id": "dur_180_wpm_35_story_8",
+        "title": "A Forest Oasis — 3 minutes at 35 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 106,
+        "text": "As I stepped into the forest, the warm sunlight filtering through the trees cast dappled shadows on the forest floor. A gentle breeze rustled the leaves, causing the trees to sway softly. The air was filled with the sweet scent of blooming wildflowers. A small rabbit darted across the path, its fluffy tail twitching with excitement. The sound of a babbling brook grew louder, and I followed its gentle voice to a tranquil clearing surrounded by tall trees, their leaves rustling in the soft breeze. In the center of the clearing, a small pond reflected the dappled sunlight, its surface adorned with a delicate lily pad."
+    },
+    {
+        "id": "dur_180_wpm_35_story_9",
+        "title": "A New Day in Mumbai — 3 minutes at 35 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 104,
+        "text": "In the bustling streets of Mumbai, the sun had just begun to rise, casting a warm glow over the crowded sidewalks. The smell of freshly brewed chai wafted through the air, enticing passersby to stop and sample a cup. A young woman, Rohini, hurried to work, her bright pink scarf fluttering behind her. She was on her way to teach at a local school, where she would share her passion for mathematics with students of all ages. People of all ages hurried to and fro, each with their own purpose, yet all sharing a common goal: to begin another day in this vibrant city."
+    },
+    {
+        "id": "dur_180_wpm_35_story_10",
+        "title": "Max and the Enchanted Bouquet — 3 minutes at 35 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 101,
+        "text": "In a lush forest, a mischievous monkey named Max loved to play tricks on his friends. One day, while exploring, he stumbled upon a hidden clearing filled with beautiful flowers. Max was so enchanted by the sight that he decided to make a gift for his best friend, a rabbit named Remy. He carefully plucked the most vibrant blooms and arranged them in a delicate bouquet. Remy was overjoyed with the thoughtful gesture, and from that day on, the two friends shared many more delightful moments together. Max's kindness had brought them even closer, strengthening their bond of friendship and loyalty."
+    },
+    {
+        "id": "dur_180_wpm_35_story_11",
+        "title": "The Little Girl and the Magic Tree — 3 minutes at 35 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 98,
+        "text": "In a small village, a young girl named Lily lived in a tiny cottage with her wise old grandmother. One sunny afternoon, Lily decided to explore the nearby forest, where she stumbled upon a majestic tree with glittering leaves. As she approached the tree, it spoke to her in a gentle voice, saying, 'Lily, you have a kind heart and a curious mind. Make a wish, and I will grant it to you.' Lily wished for the ability to heal any hurt animal, and to her surprise, the tree's magic spread throughout the forest, helping creatures in need."
+    },
+    {
+        "id": "dur_180_wpm_35_story_12",
+        "title": "A Sunny Afternoon — 3 minutes at 35 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 100,
+        "text": "It was a beautiful, sunny afternoon in the small town of Willow Creek. The warm rays of the sun shone brightly in the sky, casting a golden glow over the quaint streets. Children played happily in the park, their laughter and shouts of joy echoing through the air. The smell of freshly baked cookies wafted from the nearby bakery, enticing passersby to stop and sample a treat. As the day drew to a close, the townspeople gathered in the town square, smiling and chatting with one another. The atmosphere was peaceful and serene, a perfect ending to a lovely day."
+    },
+    {
+        "id": "dur_180_wpm_35_story_13",
+        "title": "The Indus Valley Civilization's Marvels — 3 minutes at 35 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 107,
+        "text": "In ancient India, the Indus Valley Civilization thrived over 4,000 years ago. The people of this civilization built sophisticated cities with advanced plumbing systems, a testament to their ingenuity. The city of Mohenjo-Daro was one of the largest and most well-planned cities in the ancient world. Its people lived in mud-brick houses with intricate carvings and frescoes on the walls, showcasing their artistic prowess. The Indus Valley Civilization was known for its beautiful pottery and intricate jewelry. Their skilled artisans created beautiful works of art that still inspire us today. The civilization's achievements are a wonder to behold, a reminder of the great accomplishments of our ancestors."
+    },
+    {
+        "id": "dur_180_wpm_35_story_14",
+        "title": "The Ganges River's Journey — 3 minutes at 35 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 101,
+        "text": "The Ganges River flows through the heart of India, carving its path through the lush green landscape. The river originates in the Himalayas and flows gently through the Indian plains. As it winds its way through the country, the Ganges passes through some of India's most beautiful cities, including Varanasi and Allahabad. The river's banks are lined with ancient temples and bustling markets, where locals sell their wares and pray to the gods. Along its banks, the Ganges supports a rich ecosystem, home to a wide variety of plants and animals, from tigers to birds, and even rare species of fish."
+    },
+    {
+        "id": "dur_180_wpm_35_story_15",
+        "title": "A Day in Old Delhi — 3 minutes at 35 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 180,
+        "wordCount": 97,
+        "text": "The sun was setting over the bustling streets of Old Delhi. People in traditional clothing walked quickly, carrying colorful baskets and bundles. In the distance, the sound of a tabla drumbeat echoed through the air. An old man sat on the sidewalk, playing a melancholy tune on his instrument. The sweet scent of cardamom wafted from a nearby vendor, enticing passersby to try some of his fragrant spices. As night began to fall, the streets grew darker, but the music and the aromas lingered, a reminder of the vibrant culture that still thrived in this ancient city."
+    },
+    {
+        "id": "dur_180_wpm_40_story_1",
+        "title": "The Tale of the Golden Goose — 3 minutes at 40 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 110,
+        "text": "In a small village nestled in the Himalayas, a young boy named Rohan lived with his wise and aged grandmother. One day, while out gathering firewood, Rohan stumbled upon a hidden path he had never seen before. Curiosity getting the better of him, he decided to explore the path, which led him to a beautiful garden filled with exotic birds and flowers. In the center of the garden, a majestic golden goose sat on a pedestal, its eyes gleaming with an inner light. Rohan was both fascinated and terrified by the sight, but his grandmother's words of wisdom echoed in his mind, urging him to approach the goose with caution."
+    },
+    {
+        "id": "dur_180_wpm_40_story_2",
+        "title": "A Stranger in the Village — 3 minutes at 40 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 125,
+        "text": "In the rolling hills of the countryside, a small village was surrounded by dense forests and winding streams. The villagers lived simple lives, tending to their gardens and livestock. One day, a stranger arrived, seeking refuge from the city's noise and chaos. The villagers, wary at first, welcomed the stranger with open arms and offered him food and shelter. As the days passed, the stranger proved to be a hard worker, helping the villagers with their daily chores and fixing broken fences. The villagers grew to trust him, and he became an integral part of their community. The village prospered under his care, and the stranger found a place to call home, where he could tend to his own garden and live a simple life."
+    },
+    {
+        "id": "dur_180_wpm_40_story_3",
+        "title": "The Lost Tomes — 3 minutes at 40 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 124,
+        "text": "As I wandered through the musty aisles of the old library, the whispers of forgotten knowledge seemed to echo through the shelves. Dust coated the ancient tomes, and the flickering candles cast eerie shadows on the walls. I stumbled upon a hidden section, tucked away from prying eyes, where the most rare and mysterious books resided. The air was thick with the scent of aged parchment and forgotten dreams. As I delved deeper into the stacks, the whispers grew louder, guiding me toward a secret that had been hidden for centuries, waiting to be uncovered by an inquisitive mind like mine. With each step, the silence began to lift, and the shadows receded, revealing a hidden room filled with ancient texts and mysterious artifacts."
+    },
+    {
+        "id": "dur_180_wpm_40_story_4",
+        "title": "Muhammad bin Tughlaq's Reforms — 3 minutes at 40 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 120,
+        "text": "Akbar's grandson, Muhammad bin Tughlaq, ascended to the throne in 1325, determined to reform the kingdom. He implemented a new currency system, demonetizing the copper coin and replacing it with a new silver-based currency. Many people were forced to exchange their copper coins for the new ones, which they did not trust. Chaos erupted as the economy struggled to adapt. To make matters worse, Muhammad bin Tughlaq ordered the capital city to be moved from Delhi to Daulatabad, over 1,000 kilometers to the south. The people were outraged, and the move was seen as a catastrophic decision that would have far-reaching consequences for the kingdom. This move led to a significant decline in trade and commerce, further weakening the economy."
+    },
+    {
+        "id": "dur_180_wpm_40_story_5",
+        "title": "Western Ghats — 3 minutes at 40 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 119,
+        "text": "The Western Ghats, a mountain range in India, stretches from the southern tip of Gujarat to the southernmost point of India, where it meets the Indian Ocean. The Ghats are a biodiversity hotspot, home to numerous species of flora and fauna found nowhere else on Earth. From the tropical rainforests of Kerala to the dry deciduous forests of Maharashtra, the range's varied ecosystems support an incredible array of wildlife. The Ghats also supply water to major cities, including Mumbai and Bangalore. The range is dotted with sacred sites, such as the ancient temple of Gokarna in Karnataka, which attract pilgrims and tourists alike. Along the ghats' winding roads, one can find bustling markets selling local handicrafts and fresh produce."
+    },
+    {
+        "id": "dur_180_wpm_40_story_6",
+        "title": "Festival of Lights Unites — 3 minutes at 40 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 132,
+        "text": "The aroma of freshly made sweets wafted through the streets of Mumbai as families prepared for Diwali, the festival of lights. Children excitedly decorated their homes with vibrant rangoli designs and strings of diyas. In a small temple, devotees gathered to worship Goddess Lakshmi, the embodiment of prosperity. The sound of crackers and fireworks filled the air as the night of Diwali began. As the evening progressed, people from all walks of life came together to celebrate the triumph of light over darkness, sharing stories and laughter. The joyous atmosphere was filled with a sense of community and togetherness, as families and friends celebrated this sacred festival together. The city's streets were aglow with twinkling lights and festive colors, a true reflection of the joy that filled the hearts of its people."
+    },
+    {
+        "id": "dur_180_wpm_40_story_7",
+        "title": "The Aurora Expedition — 3 minutes at 40 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 115,
+        "text": "Dr. Maria Rodriguez and her team had been studying the aurora borealis in the Arctic Circle for weeks. Their research focused on the electromagnetic effects of the phenomenon on the Earth's magnetic field. One clear night, they set up their equipment near a frozen lake, waiting for the aurora to reach its peak intensity. The lights danced above, a mesmerizing display of green and blue hues. As the team collected data, Maria noticed a peculiar reading on her instruments - a significant fluctuation in the magnetic field that didn't match any known pattern. She made a mental note to investigate this anomaly further, sensing that it might hold the key to understanding the aurora's secrets."
+    },
+    {
+        "id": "dur_180_wpm_40_story_8",
+        "title": "Rainforest Sanctuary — 3 minutes at 40 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 108,
+        "text": "In the heart of the Amazon, a lush rainforest sanctuary thrived. Towering trees, their trunks thick and gnarled with age, stretched towards the sky. A gentle stream babbled its way through the underbrush, providing a soothing melody to the forest's inhabitants. A family of capuchin monkeys swung effortlessly through the canopy above, their chattering calls echoing through the air. As the sun began to set, a magnificent jaguar emerged from the shadows, its tawny coat blending seamlessly into the dappled light. The forest's creatures settled in for the night, the sanctuary's tranquility unbroken, a haven of life and beauty in the midst of the vibrant, yet fragile, ecosystem."
+    },
+    {
+        "id": "dur_180_wpm_40_story_9",
+        "title": "Morning Chai in Old Delhi — 3 minutes at 40 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 121,
+        "text": "The sun had barely risen over the bustling streets of Old Delhi when the aroma of freshly brewed chai wafted from the dhaba. Kavita, a young entrepreneur, busied herself preparing for the day's customers. She expertly juggled the task of serving steaming hot parathas alongside a steaming cup of masala chai. The sound of sizzling vegetables and the chatter of early risers created a lively atmosphere. As the doors swung open, a long line of hungry patrons eagerly awaited their turn to be served. Kavita's warm smile and efficient service made every customer feel welcome, even on the busiest of mornings. The scent of cardamom and cinnamon filled the air, mingling with the smell of spices from the nearby street vendors."
+    },
+    {
+        "id": "dur_180_wpm_40_story_10",
+        "title": "The Lonely Monk — 3 minutes at 40 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 109,
+        "text": "In the misty mountains of Tibet, a young monk named Kaito lived a life of solitude. He spent his days meditating and practicing yoga, seeking enlightenment. The villagers would often visit him, but Kaito's silence was a barrier to friendship. One winter, a fierce storm swept through the mountains, and Kaito's monastery was isolated. As the snow piled up, Kaito ventured out to help the villagers, who were struggling to clear their homes. He worked tirelessly, his movements swift and sure, and his kindness earned him a place in their hearts. From that day on, Kaito's silence was replaced by the sound of laughter and warmth in the village."
+    },
+    {
+        "id": "dur_180_wpm_40_story_11",
+        "title": "The Midnight Visitor — 3 minutes at 40 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 124,
+        "text": "It was a dark and stormy night, the kind that made people huddle indoors and forget about the world outside. But not for Emily, who had a habit of walking alone in the woods whenever the moon was full. She had always felt a deep connection to the night, and the rustling of leaves and snapping of twigs beneath her feet was music to her ears. As she wandered deeper into the forest, the wind howling around her, she heard a faint rustling in the underbrush. She stopped and listened, her heart beating faster, and that's when she saw it: a pair of glowing eyes staring back at her. For a moment, they locked gazes, and Emily felt a shiver run down her spine."
+    },
+    {
+        "id": "dur_180_wpm_40_story_12",
+        "title": "Lost City Ruins — 3 minutes at 40 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 113,
+        "text": "Deep within the dense jungle, an ancient city lay hidden for centuries. Forgotten by the world, the crumbling structures stood silently amidst the lush greenery. Dr. Rodriguez, an archaeologist, had spent years searching for this lost metropolis. Her team had finally pinpointed its location, and they were eager to uncover its secrets. As they made their way through the undergrowth, the sounds of the jungle grew louder, and the air thickened with anticipation. The team's excitement was palpable as they pushed aside the tangled vines and stepped into the ruins, their footsteps echoing off the weathered stones. The site was a treasure trove of artifacts and relics, waiting to be unearthed and studied."
+    },
+    {
+        "id": "dur_180_wpm_40_story_13",
+        "title": "Akbar's Empire — 3 minutes at 40 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 126,
+        "text": "Akbar the Great, a just and fair ruler, had conquered vast territories of India, establishing a strong and prosperous empire. His military victories had expanded the Mughal Empire's borders, earning him a reputation as a brilliant strategist and commander. Akbar's tolerance for different cultures and religions had created a harmonious society, where Hindus and Muslims coexisted peacefully. He had also encouraged learning and arts, establishing the city of Fatehpur Sikri as his capital, where artisans and scholars from all over the world came to study and work. Akbar's legacy continued to shape Indian history, inspiring future generations to strive for greatness. His reign was marked by peace, prosperity, and progress, leaving a lasting impact on the nation, and his name became synonymous with wisdom and justice."
+    },
+    {
+        "id": "dur_180_wpm_40_story_14",
+        "title": "The Long Journey Along the Ganges — 3 minutes at 40 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 125,
+        "text": "The sun was setting over the vast expanse of the Ganges, its gentle currents glistening like a sheet of molten gold. I stood on the banks of this sacred river, tracing the route of my ancestors who had traveled upstream to the foothills of the Himalayas. The river's tranquil surface belied the turbulent history it had witnessed over the centuries, from ancient civilizations to colonial powers. As I followed the Ganges, I passed through the lush plains of Uttar Pradesh, where the scent of freshly harvested crops filled the air. The river's voice was a soothing melody, echoing through the ages as it flowed eastward, towards the delta's fertile wetlands and the sea. Its majestic flow was a testament to the land's rich cultural heritage."
+    },
+    {
+        "id": "dur_180_wpm_45_story_01",
+        "title": "Ashoka the Great — 3 minutes at 45 WPM Practice 01",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Ashoka the Great was one of the most influential rulers in ancient Indian history. He belonged to the Maurya dynasty and ruled a vast empire that stretched across much of the Indian subcontinent. Initially, Ashoka was known for his military ambitions and determination to expand his kingdom. However, everything changed after the devastating Kalinga War. The enormous loss of life deeply affected him, making him question the purpose of violence and conquest. He embraced Buddhism and dedicated his remaining years to promoting peace, compassion, and religious tolerance. Ashoka established hospitals, planted trees, constructed roads, and encouraged people to follow moral values. His messages were engraved on stone pillars and rocks throughout his empire. These inscriptions continue to provide valuable information about ancient India. Today, Ashoka is remembered for transforming himself from a powerful conqueror into a compassionate leader."
+    },
+    {
+        "id": "dur_180_wpm_45_story_02",
+        "title": "Rani Lakshmibai — 3 minutes at 45 WPM Practice 02",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Rani Lakshmibai was one of the bravest leaders of India's First War of Independence in 1857. Born as Manikarnika Tambe, she grew up learning horse riding, sword fighting, and other martial skills. After marrying the king of Jhansi, she became its queen. When the British East India Company refused to recognize her adopted son as the rightful successor, tensions increased. The British attempted to annex Jhansi through their controversial Doctrine of Lapse. Lakshmibai refused to surrender her kingdom and joined the rebellion against British authority. She organized soldiers, strengthened the fort, and fought fearlessly against enemy forces. Even when surrounded by powerful opponents, she continued defending her people. Her courage became a symbol of resistance and national pride. Although she died during the rebellion in 1858, her bravery continues to inspire generations of Indians."
+    },
+    {
+        "id": "dur_180_wpm_45_story_03",
+        "title": "Chhatrapati Shivaji Maharaj — 3 minutes at 45 WPM Practice 03",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Chhatrapati Shivaji Maharaj was a remarkable warrior and visionary ruler who established the Maratha Empire. Born in 1630 at Shivneri Fort, he was deeply influenced by his mother Jijabai and the teachings she shared during his childhood. From an early age, Shivaji developed strong leadership qualities and dreamed of establishing Swarajya, meaning self-rule. He captured several strategically important forts and developed innovative military techniques, including guerrilla warfare. His knowledge of the Sahyadri mountains helped his soldiers defeat larger enemy armies. Shivaji also established a powerful naval force to protect India's western coastline from foreign threats. In 1674, he was formally crowned at Raigad Fort as Chhatrapati. His administration emphasized justice, discipline, and efficient governance. He respected different communities and encouraged capable individuals to serve his kingdom. Today, Shivaji Maharaj remains an enduring symbol of courage, independence, and excellent leadership."
+    },
+    {
+        "id": "dur_180_wpm_45_story_04",
+        "title": "Mahatma Gandhi — 3 minutes at 45 WPM Practice 04",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Mahatma Gandhi played a significant role in India's struggle for independence through his philosophy of truth and nonviolence. Born in Gujarat in 1869, he studied law in London before traveling to South Africa. There, he experienced racial discrimination and began organizing peaceful movements against injustice. After returning to India in 1915, Gandhi became an important leader of the national freedom movement. He encouraged ordinary citizens to participate in protests against British policies. His famous Salt March in 1930 challenged the British monopoly on salt production and taxation. Gandhi believed that peaceful resistance could create powerful social and political change. He promoted simplicity, self-reliance, religious harmony, and the use of locally produced goods. His leadership inspired millions of Indians to unite against colonial rule. India finally achieved independence on August 15, 1947. Gandhi's principles continue to influence movements for justice and human rights worldwide."
+    },
+    {
+        "id": "dur_180_wpm_45_story_05",
+        "title": "The Mughal Emperor Akbar — 3 minutes at 45 WPM Practice 05",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Akbar the Great was one of the most successful emperors of the Mughal dynasty. He became emperor in 1556 at a very young age and gradually expanded his kingdom through military campaigns and diplomatic relationships. His empire eventually covered large parts of northern and central India. Akbar understood that a successful kingdom required more than military strength. He introduced administrative reforms, improved revenue collection, and appointed talented individuals regardless of their religious backgrounds. His court welcomed scholars, artists, musicians, and philosophers from different traditions. Akbar encouraged discussions about religion and established a policy of religious tolerance. He also developed Fatehpur Sikri as an impressive imperial capital. His administration strengthened the Mughal Empire and created a foundation for future rulers. Although his methods were sometimes controversial, his political vision and organizational abilities made him an important figure in Indian history. His reign remains widely studied today."
+    },
+    {
+        "id": "dur_180_wpm_45_story_06",
+        "title": "The Ancient Nalanda University — 3 minutes at 45 WPM Practice 06",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Nalanda University was one of the greatest centers of learning in the ancient world. Located in present-day Bihar, it attracted students and scholars from distant countries, including China, Korea, Tibet, and Southeast Asia. The institution developed into a major center of Buddhist philosophy, mathematics, medicine, astronomy, and literature. Students received education from respected teachers and participated in intellectual discussions. The university had impressive libraries containing thousands of manuscripts covering different subjects. Its residential facilities allowed students and teachers to live and study together. Chinese traveler Xuanzang visited Nalanda during the seventh century and described its academic excellence. The institution received support from several Indian rulers who recognized the importance of education. Unfortunately, Nalanda eventually suffered destruction during medieval invasions. Despite its decline, its intellectual legacy survived through historical records and archaeological discoveries. Today, Nalanda represents India's remarkable contribution to education and international academic exchange."
+    },
+    {
+        "id": "dur_180_wpm_45_story_07",
+        "title": "The Indian Freedom Struggle — 3 minutes at 45 WPM Practice 07",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "India's struggle for independence was a long journey involving countless individuals from different regions and communities. British colonial rule affected Indian industries, agriculture, trade, and political institutions. Over time, growing dissatisfaction encouraged people to demand greater political rights. The Indian National Congress was established in 1885 and became an important platform for discussing national issues. Early leaders promoted constitutional reforms, while later revolutionaries and mass movements adopted stronger methods of resistance. Mahatma Gandhi introduced nonviolent campaigns that brought millions of ordinary citizens into the freedom movement. Leaders such as Jawaharlal Nehru, Subhas Chandra Bose, Sardar Vallabhbhai Patel, and many others contributed through different approaches. Women also played important roles in organizing protests and supporting revolutionary activities. The Quit India Movement of 1942 intensified pressure on British authorities. Finally, India gained independence in 1947 after decades of sacrifice, determination, and political struggle."
+    },
+    {
+        "id": "dur_180_wpm_45_story_08",
+        "title": "Sardar Vallabhbhai Patel — 3 minutes at 45 WPM Practice 08",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Sardar Vallabhbhai Patel was a prominent leader who played a crucial role in building independent India. Born in Gujarat in 1875, he initially studied law and became a successful lawyer. However, his interest in public service gradually led him toward the freedom movement. Patel worked closely with Mahatma Gandhi and gained recognition through his leadership during the Bardoli Satyagraha in 1928. His successful efforts earned him the title Sardar, meaning leader. After independence in 1947, Patel became India's first Deputy Prime Minister and Home Minister. His greatest achievement was helping integrate more than five hundred princely states into the Indian Union. Through negotiations, diplomacy, and firm leadership, he prevented the country from becoming politically fragmented. His administrative abilities helped establish a stable foundation for the new nation. Patel is remembered as the Iron Man of India because of his determination, practical thinking, and commitment to national unity."
+    },
+    {
+        "id": "dur_180_wpm_45_story_09",
+        "title": "Subhas Chandra Bose — 3 minutes at 45 WPM Practice 09",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Subhas Chandra Bose was a prominent revolutionary leader who believed that India needed determined action to achieve independence. Born in Cuttack in 1897, he was an intelligent student who later passed the Indian Civil Services examination. However, he resigned from the prestigious service because he wanted to dedicate his life to India's freedom. Bose became an influential leader within the Indian National Congress but eventually developed differences with other senior leaders over political strategy. During the Second World War, he sought international support for India's independence. He reorganized the Indian National Army and encouraged soldiers to fight against British colonial rule. His famous slogan, Give me blood, and I will give you freedom, inspired many supporters. He also promoted women's participation in the independence struggle through the Rani of Jhansi Regiment. Although his final days remain historically debated, his courage and determination continue to inspire Indians."
+    },
+    {
+        "id": "dur_180_wpm_45_story_10",
+        "title": "The Great Indus Valley Civilization — 3 minutes at 45 WPM Practice 10",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "The Indus Valley Civilization was one of the earliest urban civilizations in human history. It developed thousands of years ago across regions that include present-day Pakistan and northwestern India. Important cities such as Harappa and Mohenjo-daro demonstrated remarkable planning and engineering abilities. Their streets followed organized layouts, while houses were constructed using standardized bricks. Many buildings had access to drainage systems, showing that sanitation was an important part of urban life. Archaeologists have discovered public baths, storage facilities, pottery, ornaments, and trading goods at different excavation sites. The people participated in agriculture, craft production, and long-distance trade with neighboring regions. Their writing system, however, remains undeciphered, leaving several questions about their language and political organization unanswered. Over time, many settlements declined due to environmental and economic changes. The civilization remains an important example of early urban development and technological achievement in South Asian history."
+    },
+    {
+        "id": "dur_180_wpm_45_story_11",
+        "title": "Raja Raja Chola I — 3 minutes at 45 WPM Practice 11",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Raja Raja Chola I was one of the most powerful rulers of the Chola dynasty in southern India. He became king in 985 and transformed the kingdom into a major regional and maritime power. Through successful military campaigns, he expanded Chola influence across southern India and parts of Sri Lanka. His naval strength also helped establish connections with important trading regions across the Indian Ocean. Raja Raja Chola was equally interested in architecture, administration, and cultural development. One of his greatest achievements was the construction of the magnificent Brihadeeswarar Temple at Thanjavur. This enormous stone temple demonstrated the engineering skills and artistic excellence of Chola craftsmen. He also improved administrative systems and maintained detailed records of land ownership and taxation. His reign strengthened trade, agriculture, and temple institutions. Today, Raja Raja Chola is remembered for his military achievements, effective governance, and lasting contribution to South Indian architecture."
+    },
+    {
+        "id": "dur_180_wpm_45_story_12",
+        "title": "The Revolt of 1857 — 3 minutes at 45 WPM Practice 12",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "The Revolt of 1857 was a major uprising against the rule of the British East India Company. It began among Indian soldiers known as sepoys and quickly developed into a wider rebellion across several regions. Many factors contributed to the uprising, including political annexations, economic exploitation, military discrimination, and religious concerns. The immediate trigger involved rifle cartridges that were rumored to be greased with cow and pig fat, offending the religious beliefs of Hindu and Muslim soldiers. Important leaders included Rani Lakshmibai, Nana Sahib, Tantia Tope, and Bahadur Shah Zafar. Rebels captured several important cities and challenged British authority. However, differences in leadership, limited resources, and a lack of coordination weakened their efforts. The British eventually suppressed the rebellion. Its consequences were significant because the East India Company's rule ended in 1858, and the British Crown assumed direct control over India."
+    },
+    {
+        "id": "dur_180_wpm_45_story_13",
+        "title": "Dr. B. R. Ambedkar — 3 minutes at 45 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "Dr. Bhimrao Ramji Ambedkar was a remarkable social reformer, economist, and political leader who dedicated his life to equality and justice. Born in 1891, he experienced discrimination during his childhood because of the caste system. Despite facing serious social obstacles, he pursued higher education and studied at prestigious institutions in India and abroad. Ambedkar strongly believed that education was essential for social progress. He organized movements against untouchability and demanded equal rights for marginalized communities. After independence, he became the chairman of the Constitution Drafting Committee and played a leading role in preparing India's Constitution. His work helped establish principles of equality, liberty, justice, and fundamental rights. He also advocated educational opportunities and political representation for disadvantaged groups. In 1956, he embraced Buddhism along with many followers. Today, Ambedkar is remembered as a central architect of modern India and an enduring champion of human dignity."
+    },
+    {
+        "id": "dur_180_wpm_45_story_14",
+        "title": "The Golden Age of the Gupta Empire — 3 minutes at 45 WPM Practice 14",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "The Gupta Empire is often associated with a remarkable period of cultural, scientific, and intellectual development in ancient India. It emerged during the fourth century and became powerful under rulers such as Chandragupta I, Samudragupta, and Chandragupta II. During this period, mathematics, astronomy, literature, medicine, and artistic traditions experienced significant growth. The mathematician and astronomer Aryabhata made important contributions to mathematical calculations and astronomical understanding. Sanskrit literature flourished, with the celebrated poet and dramatist Kalidasa producing influential works. Artists created beautiful sculptures, paintings, and architectural structures that reflected advanced craftsmanship. Trade and agricultural production supported economic activity across many regions. The Gupta rulers also encouraged learning and supported religious institutions. However, the empire eventually weakened because of political instability, regional conflicts, and external invasions. Despite its decline, the Gupta period remains an important chapter in Indian history because of its lasting intellectual and cultural contributions."
+    },
+    {
+        "id": "dur_180_wpm_45_story_15",
+        "title": "The Dandi March — 3 minutes at 45 WPM Practice 15",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 180,
+        "wordCount": 135,
+        "text": "The Dandi March was one of the most memorable events in India's struggle for independence. In March 1930, Mahatma Gandhi began a peaceful march from Sabarmati Ashram in Gujarat toward the coastal village of Dandi. His objective was to challenge the British government's salt laws, which prevented Indians from producing salt freely and imposed taxes on this essential commodity. Gandhi walked with a group of followers and attracted widespread public attention along the route. After traveling approximately 390 kilometers, he reached Dandi on April 6, 1930. There, he broke the salt law by collecting natural salt from the seashore. This simple act inspired thousands of Indians to participate in civil disobedience movements across the country. People protested peacefully, boycotted British goods, and challenged colonial regulations. The march attracted international attention and increased pressure on British authorities. It became a powerful symbol of nonviolent resistance and collective determination."
+    },
+    {
+        "id": "dur_180_wpm_40_story_15",
+        "title": "Diyas and Delights — 3 minutes at 40 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 180,
+        "wordCount": 131,
+        "text": "The air was filled with the sweet scent of diyas as the residents of a small Indian village prepared for Diwali, the festival of lights. Rukmini, a young girl, helped her mother light the row of earthen lamps that lined the verandah. As the lights flickered to life, the family gathered around to share stories and exchange gifts. The sound of firecrackers and laughter filled the night air, and Rukmini couldn't wait to join the festivities. She carefully wrapped a packet of homemade gulab jamun for her grandmother and set out to distribute them to the neighbors, spreading joy and cheer throughout the village. The aroma of sizzling samosas wafted from the kitchen, making everyone's mouth water. Rukmini's grandmother smiled warmly as she received the gift, her eyes twinkling with love."
+    }
+]

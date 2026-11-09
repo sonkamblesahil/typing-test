@@ -1,25 +1,24 @@
 import { MAX_TARGET_WPM, PredefinedTest, TestDuration } from '../types';
 
-export const TARGET_WPMS = [
-  20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80,
-];
-
 interface DatasetTest extends PredefinedTest {
   wordCount?: number;
 }
 
 const DATASET_CACHE_NAME = "typing-test-dataset-v1";
 const DATASET_CACHE_STORE = "datasets";
-const DATASET_CACHE_KEY = "processed-v5";
-const DATASET_DURATIONS = [60, 300, 420, 600] as const;
+const DATASET_CACHE_KEY = "processed-v6";
+const DATASET_PATHS: Record<TestDuration, string> = {
+  60: "/Typing_Stories_1_Minutes.json",
+  180: "/Typing_Stories_3_Minutes.json",
+  300: "/Typing_Stories_5_Minutes.json",
+  420: "/Typing_Stories_7_Minutes.json",
+};
+const DATASET_DURATIONS = Object.keys(DATASET_PATHS).map(Number) as TestDuration[];
 const datasetPromises = new Map<number, Promise<DatasetTest[]>>();
 let allDatasetPromise: Promise<DatasetTest[]> | undefined;
 
 const getDatasetPath = (durationSeconds: number): string | null => {
-  const minutes = durationSeconds / 60;
-  return Number.isInteger(minutes) && DATASET_DURATIONS.includes(durationSeconds as (typeof DATASET_DURATIONS)[number])
-    ? `/Typing_Stories_200_per_Speed_${minutes}_Minutes.json`
-    : null;
+  return DATASET_PATHS[durationSeconds as TestDuration] ?? null;
 };
 
 const getDatasetPaths = (durationSeconds: number): string[] => {

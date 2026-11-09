@@ -2,10 +2,14 @@ import { TestDuration } from '../types';
 
 export const DURATION_OPTIONS: { value: TestDuration; label: string }[] = [
   { value: 60, label: '1 min' },
+  { value: 180, label: '3 min' },
   { value: 300, label: '5 min' },
   { value: 420, label: '7 min' },
-  { value: 600, label: '10 min' },
 ];
+
+export const isTestDuration = (value: unknown): value is TestDuration =>
+  typeof value === 'number' &&
+  DURATION_OPTIONS.some((option) => option.value === value);
 
 /**
  * Calculates 1/3 extra bonus time so practice and tests are not strictly cut off.

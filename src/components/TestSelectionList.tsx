@@ -1,10 +1,9 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { MAX_TARGET_WPM, PredefinedTest, TestDuration } from "../types";
-import { DURATION_OPTIONS } from "../utils/calculations";
+import { DURATION_OPTIONS, isTestDuration } from "../utils/calculations";
 import {
   loadTypingDataset,
   loadTestsForDuration,
-  TARGET_WPMS,
 } from "../data/typingDataset";
 import {
   Clock,
@@ -33,6 +32,28 @@ interface TestSelectionListProps {
 
 type SpeedTier = "all" | "beginner" | "intermediate" | "advanced";
 type Difficulty = "all" | "Easy" | "Medium" | "Hard" | "Expert";
+
+const getSpeedTierOptions = (wpms: number[]) => {
+  const tiers: { id: SpeedTier; label: string; speeds: number[] }[] = [
+    { id: "beginner", label: "Beginner", speeds: wpms.filter((wpm) => wpm <= 35) },
+    {
+      id: "intermediate",
+      label: "Inter.",
+      speeds: wpms.filter((wpm) => wpm > 35 && wpm <= 55),
+    },
+    { id: "advanced", label: "Adv.", speeds: wpms.filter((wpm) => wpm > 55) },
+  ];
+
+  return [
+    { id: "all" as const, label: "All Speeds" },
+    ...tiers
+      .filter((tier) => tier.speeds.length > 0)
+      .map((tier) => ({
+        id: tier.id,
+        label: `${tier.speeds[0]}-${tier.speeds[tier.speeds.length - 1]} ${tier.label}`,
+      })),
+  ];
+};
 
 const TEST_PROFILE_KEY = "typing-test-user-profile-v1";
 
@@ -127,7 +148,7 @@ const getPersistedTestSelectionState = (): Partial<PersistedTestSelectionState> 
       [0, 10, 15, 25, 50].includes(parsed.pageSize)
         ? { pageSize: parsed.pageSize }
         : {}),
-      ...(parsed.durationFilter === null || typeof parsed.durationFilter === "string"
+      ...(parsed.durationFilter === null || isTestDuration(parsed.durationFilter)
         ? { durationFilter: parsed.durationFilter as TestDuration | null }
         : {}),
       ...(typeof parsed.showRecommendedOnly === "boolean"
@@ -274,6 +295,43 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
     return Array.from(set);
   }, [allTests]);
 
+  const availableTargetWpms = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          allTests
+            .map((test) => test.targetWpm)
+            .filter((wpm): wpm is number => typeof wpm === "number"),
+        ),
+      ).sort((a, b) => a - b),
+    [allTests],
+  );
+  const speedTierOptions = useMemo(
+    () => getSpeedTierOptions(availableTargetWpms),
+    [availableTargetWpms],
+  );
+
+  useEffect(() => {
+    if (
+      selectedExactWpm !== "all" &&
+      !availableTargetWpms.includes(selectedExactWpm)
+    ) {
+      setSelectedExactWpm("all");
+    }
+
+    if (
+      selectedSpeedTier !== "all" &&
+      !speedTierOptions.some((tier) => tier.id === selectedSpeedTier)
+    ) {
+      setSelectedSpeedTier("all");
+    }
+  }, [
+    availableTargetWpms,
+    selectedExactWpm,
+    selectedSpeedTier,
+    speedTierOptions,
+  ]);
+
   // Reset to page 1 whenever any filter or duration changes, but keep the
   // persisted page on the first render when returning from a completed test.
   useEffect(() => {
@@ -325,12 +383,12 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
           return false;
         if (
           selectedSpeedTier === "intermediate" &&
-          (test.targetWpm < 40 || test.targetWpm > 55)
+          (test.targetWpm <= 35 || test.targetWpm > 55)
         )
           return false;
         if (
           selectedSpeedTier === "advanced" &&
-          (test.targetWpm < 60 || test.targetWpm > 80)
+          test.targetWpm <= 55
         )
           return false;
       }
@@ -856,8 +914,12 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
                   }}
                   className="w-full py-1 px-2 bg-[#1c1c1c] text-[11px] text-zinc-300 rounded-md border border-zinc-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer"
                 >
-                  <option value="all">Any Speed (20-80)</option>
-                  {TARGET_WPMS.map((w) => (
+                  <option value="all">
+                    {availableTargetWpms.length > 0
+                      ? `Any Speed (${availableTargetWpms[0]}-${availableTargetWpms[availableTargetWpms.length - 1]})`
+                      : "Any Speed"}
+                  </option>
+                  {availableTargetWpms.map((w) => (
                     <option key={w} value={w}>
                       {w} WPM Target
                     </option>
@@ -885,12 +947,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
               <span className="text-[10px] uppercase font-bold text-zinc-400 shrink-0 mr-1 flex items-center gap-1">
                 <Filter className="w-3 h-3 text-emerald-400" /> Tier:
               </span>
-              {[
-                { id: "all", label: "All Speeds" },
-                { id: "beginner", label: "20-35 Beginner" },
-                { id: "intermediate", label: "40-55 Inter." },
-                { id: "advanced", label: "60-80 Adv." },
-              ].map((tier) => (
+              {speedTierOptions.map((tier) => (
                 <button
                   key={tier.id}
                   onClick={() => {

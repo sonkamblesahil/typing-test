@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { TestResult, DifficultyLevel } from "../types";
 import { getStoredHistory, clearAllTypingData } from "../utils/storage";
+import { DURATION_OPTIONS } from "../utils/calculations";
 import {
   Trophy,
   Zap,
@@ -671,10 +672,11 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
                   className="h-8 rounded-md border border-[#2e2e2e] bg-[#131313] px-2 text-xs text-[#c6c6c6] outline-none focus:border-[#ffa116]"
                 >
                   <option value="all">All durations</option>
-                  <option value="60">1 min</option>
-                  <option value="300">5 mins</option>
-                  <option value="420">7 mins</option>
-                  <option value="600">10 mins</option>
+                  {DURATION_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>

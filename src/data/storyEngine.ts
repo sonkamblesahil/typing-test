@@ -13,7 +13,7 @@ export interface StoryBlueprint {
   microStories?: Record<number, string>;
   // Sequential narrative acts: Exposition, Inciting Incident, Setting, Journey, Dialogue, Trial, Climax, Resolution, Legacy
   acts: string[];
-  // Extended narrative expansions for longer durations (5 min and 10 min)
+  // Extended narrative expansions for longer durations.
   expansions?: string[];
 }
 

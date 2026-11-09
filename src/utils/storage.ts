@@ -7,6 +7,7 @@ import {
   UserSettings,
   TypingCertificate,
 } from '../types';
+import { isTestDuration } from './calculations';
 
 const STORAGE_KEYS = {
   HISTORY: 'typing_speed_test_history_v2',
@@ -21,7 +22,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   theme: 'dark',
   soundEnabled: false,
   fontSize: 'medium',
-  selectedDuration: 300, // 5 min default or 1 min
+  selectedDuration: 300, // 5 min default
   bonusTimeEnabled: true,
 };
 
@@ -46,7 +47,7 @@ export function getStoredSettings(): UserSettings {
     if (!raw) return DEFAULT_SETTINGS;
     const parsed = JSON.parse(raw);
     const selectedDuration =
-      typeof parsed.selectedDuration === 'number' &&
+      isTestDuration(parsed.selectedDuration) &&
       parsed.selectedDuration <= MAX_TEST_DURATION_SECONDS
         ? parsed.selectedDuration
         : DEFAULT_SETTINGS.selectedDuration;

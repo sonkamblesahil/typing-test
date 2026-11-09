@@ -1,0 +1,1502 @@
+[
+    {
+        "id": "dur_60_wpm_20_story_1",
+        "title": "The Monkey's Gift — 1 minutes at 20 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 21,
+        "text": "Rama, a poor farmer, received a bag of gold from a mischievous monkey who had found it in the nearby forest."
+    },
+    {
+        "id": "dur_60_wpm_20_story_2",
+        "title": "The Lost Key — 1 minutes at 20 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 21,
+        "text": "As she rummaged through the old trunk, Emily stumbled upon a rusty key with a faded label that read 'Garden Door'."
+    },
+    {
+        "id": "dur_60_wpm_20_story_3",
+        "title": "The Old Village — 1 minutes at 20 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 20,
+        "text": "The old village nestled in the rolling hills of the countryside, its stone houses weathered by time and gentle rain."
+    },
+    {
+        "id": "dur_60_wpm_20_story_4",
+        "title": "The Tiger of Mysore — 1 minutes at 20 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 22,
+        "text": "The brave Tipu Sultan led his army to victory against the British East India Company at the Battle of Pollilur in 1781."
+    },
+    {
+        "id": "dur_60_wpm_20_story_5",
+        "title": "Exploring the Himalayas — 1 minutes at 20 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 18,
+        "text": "The majestic Himalayas stretch across northern India, from Jammu and Kashmir to West Bengal, a majestic mountain range."
+    },
+    {
+        "id": "dur_60_wpm_20_story_6",
+        "title": "Indian Diwali — 1 minutes at 20 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 22,
+        "text": "In India, the festival of Diwali is a time for family and friends to come together and celebrate with fireworks and sweets."
+    },
+    {
+        "id": "dur_60_wpm_20_story_7",
+        "title": "Astronaut's First Glimpse — 1 minutes at 20 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 22,
+        "text": "The astronaut stepped out of the spacecraft and onto the moon's surface for the first time, gazing at the vast, barren landscape."
+    },
+    {
+        "id": "dur_60_wpm_20_story_8",
+        "title": "Sunset on the Riverbank — 1 minutes at 20 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 20,
+        "text": "The warm sunlight faded slowly over the calm river, casting a golden glow on the surrounding trees and lush greenery."
+    },
+    {
+        "id": "dur_60_wpm_20_story_9",
+        "title": "Morning Tea in Mumbai — 1 minutes at 20 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 21,
+        "text": "Rahul walked to the street vendor and ordered a hot cup of masala chai to begin his busy day in Mumbai."
+    },
+    {
+        "id": "dur_60_wpm_20_story_10",
+        "title": "Raj's Journey — 1 minutes at 20 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 18,
+        "text": "In the village of Udaipur, Raj's camel stood patiently by the desert gate, ready for the journey home."
+    },
+    {
+        "id": "dur_60_wpm_20_story_11",
+        "title": "The Happy Village — 1 minutes at 20 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 20,
+        "text": "The villagers of Willowdale lived simple lives, surrounded by green hills and a gentle river that sparkled in the sunlight."
+    },
+    {
+        "id": "dur_60_wpm_20_story_12",
+        "title": "A Peaceful Morning — 1 minutes at 20 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 21,
+        "text": "The warm sun rose over the calm lake, casting a gentle glow on the sleeping town, and the birds sang softly."
+    },
+    {
+        "id": "dur_60_wpm_20_story_13",
+        "title": "Akbar's Visit — 1 minutes at 20 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 18,
+        "text": "Akbar, the Mughal emperor, visited the Red Fort in Agra during his royal tour of India in 1565."
+    },
+    {
+        "id": "dur_60_wpm_20_story_14",
+        "title": "Indian Landmarks — 1 minutes at 20 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 22,
+        "text": "The Taj Mahal stood proudly in Agra, while the Red Fort loomed over Delhi, a symbol of India's rich history and culture."
+    },
+    {
+        "id": "dur_60_wpm_20_story_15",
+        "title": "Diwali Celebrations — 1 minutes at 20 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 18,
+        "text": "The family lit diyas and candles to welcome the festival of lights, Diwali, in their small Indian village."
+    },
+    {
+        "id": "dur_60_wpm_20_story_16",
+        "title": "Marine Scientists Discover New Species — 1 minutes at 20 WPM Practice 16",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 21,
+        "text": "Marine scientists on a research vessel discover a new species of coral in the warm waters of the Pacific Ocean today."
+    },
+    {
+        "id": "dur_60_wpm_20_story_17",
+        "title": "A Walk in the Woods — 1 minutes at 20 WPM Practice 17",
+        "category": "Nature and Wildlife",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 21,
+        "text": "A gentle breeze rustles the leaves of the tall trees as a squirrel scampered up the trunk of an ancient oak."
+    },
+    {
+        "id": "dur_60_wpm_20_story_18",
+        "title": "Morning Market Visit — 1 minutes at 20 WPM Practice 18",
+        "category": "Daily Life in India",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 20,
+        "text": "Ramesh walked to the local market, greeting vendors as he picked up fresh fruits and vegetables for his family's breakfast."
+    },
+    {
+        "id": "dur_60_wpm_20_story_19",
+        "title": "Munjaji's Gift — 1 minutes at 20 WPM Practice 19",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 19,
+        "text": "Munjaji, a wise old man, gave his granddaughter a small, shiny locket with a note to care for it."
+    },
+    {
+        "id": "dur_60_wpm_20_story_20",
+        "title": "The Little Goat's Adventure — 1 minutes at 20 WPM Practice 20",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 22,
+        "text": "In a green meadow, a little goat named Lily ran quickly to the top of a hill to see the village below."
+    },
+    {
+        "id": "dur_60_wpm_20_story_21",
+        "title": "A Quiet Morning — 1 minutes at 20 WPM Practice 21",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 20,
+        "text": "The sun rose slowly over the calm lake, casting a golden glow over the sleepy village. Birds sang sweet melodies."
+    },
+    {
+        "id": "dur_60_wpm_20_story_22",
+        "title": "The Taj Mahal's Beauty — 1 minutes at 20 WPM Practice 22",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 21,
+        "text": "The Taj Mahal in Agra was built by Mughal Emperor Shah Jahan in memory of his wife Mumtaz Mahal in 1653."
+    },
+    {
+        "id": "dur_60_wpm_20_story_23",
+        "title": "Tigers in the Sundarbans — 1 minutes at 20 WPM Practice 23",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 20,
+        "text": "The Sundarbans, a mangrove forest in eastern India, is home to many Bengal tigers that roam freely along the coast."
+    },
+    {
+        "id": "dur_60_wpm_20_story_24",
+        "title": "Diwali Night — 1 minutes at 20 WPM Practice 24",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 22,
+        "text": "The smell of fireworks fills the air as families gather to celebrate the festival of lights, a time for joy and togetherness."
+    },
+    {
+        "id": "dur_60_wpm_20_story_25",
+        "title": "Astronaut's New Discovery — 1 minutes at 20 WPM Practice 25",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 20,
+        "durationSeconds": 60,
+        "wordCount": 18,
+        "text": "Astronaut Rachel Chen made a groundbreaking find on Mars while studying the planet's unique geology and water sources."
+    },
+    {
+        "id": "dur_60_wpm_30_story_1",
+        "title": "The Monkey and the Mango Tree — 1 minutes at 30 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "In a small village, a mischievous monkey loved to climb a tall mango tree. One day, he ate all the ripe mangoes, causing the tree to wither away."
+    },
+    {
+        "id": "dur_60_wpm_30_story_2",
+        "title": "A Quiet Morning — 1 minutes at 30 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 31,
+        "text": "The sun was shining brightly in the clear blue sky on a quiet morning in late summer. Birds sang sweet melodies in the trees. Children played happily in the park nearby."
+    },
+    {
+        "id": "dur_60_wpm_30_story_3",
+        "title": "The Old Bookshop — 1 minutes at 30 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 30,
+        "text": "The old bookshop stood on the corner, its wooden sign creaking gently in the morning breeze, as the owner carefully arranged new novels on the shelves for the day's customers."
+    },
+    {
+        "id": "dur_60_wpm_30_story_4",
+        "title": "Mughal Emperor — 1 minutes at 30 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 30,
+        "text": "Akbar the Great, a renowned Mughal emperor, ruled India from 1556 to 1605. He was a just and wise leader, loved by his people. His legacy endures to this day."
+    },
+    {
+        "id": "dur_60_wpm_30_story_5",
+        "title": "Taj Mahal Riverbank Walk — 1 minutes at 30 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "The Ganges River flows gently along the outskirts of Varanasi, where visitors enjoy a leisurely walk along its tranquil riverbank, taking in the ancient city's sights and sounds."
+    },
+    {
+        "id": "dur_60_wpm_30_story_6",
+        "title": "Diwali Celebrations — 1 minutes at 30 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 29,
+        "text": "The aroma of delicious Indian sweets wafts through the air as families gather to celebrate Diwali, the festival of lights, with love, laughter, and joyful fireworks in the evening."
+    },
+    {
+        "id": "dur_60_wpm_30_story_7",
+        "title": "Space Expedition — 1 minutes at 30 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 30,
+        "text": "Astronauts on a space expedition discovered a new planet with a breathable atmosphere, paving the way for future human settlements in the distant galaxy, a major breakthrough in space exploration."
+    },
+    {
+        "id": "dur_60_wpm_30_story_8",
+        "title": "Wildlife Haven — 1 minutes at 30 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "A family of rabbits hopped across a sunny meadow, searching for fresh berries. Nearby, a blue jay sang a sweet melody, its wings flapping gently in the breeze."
+    },
+    {
+        "id": "dur_60_wpm_30_story_9",
+        "title": "Morning Routine in Mumbai — 1 minutes at 30 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 30,
+        "text": "Rahul wakes up early, brushes his teeth, and takes a refreshing shower. He then eats a simple breakfast and heads out to catch the local train to work in Mumbai."
+    },
+    {
+        "id": "dur_60_wpm_30_story_10",
+        "title": "The Wise Sage of the Jungle — 1 minutes at 30 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 30,
+        "text": "In the heart of the jungle, a wise sage named Rama lived, surrounded by trees, rivers, and exotic birds, where he shared his wisdom with all creatures who sought it."
+    },
+    {
+        "id": "dur_60_wpm_30_story_11",
+        "title": "The Little Rabbit's Gift — 1 minutes at 30 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "In a sunny meadow, a little rabbit found a beautiful, shiny stone. She picked it up and decided to give it to her best friend, a happy squirrel."
+    },
+    {
+        "id": "dur_60_wpm_30_story_12",
+        "title": "Morning Walk — 1 minutes at 30 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 30,
+        "text": "Sarah enjoyed her daily morning walk through the park, feeling the warm sunshine on her face and the gentle breeze in her hair as she strolled along the winding path."
+    },
+    {
+        "id": "dur_60_wpm_30_story_13",
+        "title": "The Mughal Era — 1 minutes at 30 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "Akbar the Great, a wise and just ruler, built the Red Fort in Delhi in 1648. His architectural legacy still stands today, a testament to his great reign."
+    },
+    {
+        "id": "dur_60_wpm_30_story_14",
+        "title": "Taj Mahal's Reflections — 1 minutes at 30 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "The Taj Mahal's white marble reflects the serene Yamuna River in Agra, a popular tourist destination in the northern Indian state of Uttar Pradesh, India's rich cultural heritage."
+    },
+    {
+        "id": "dur_60_wpm_30_story_15",
+        "title": "Diwali Celebrations — 1 minutes at 30 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 31,
+        "text": "The children eagerly waited for Diwali, the festival of lights, to decorate their home with diyas and rangoli. They helped their mother prepare delicious sweets and savories for the family gathering."
+    },
+    {
+        "id": "dur_60_wpm_30_story_16",
+        "title": "Astronaut's Journey Begins — 1 minutes at 30 WPM Practice 16",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 32,
+        "text": "The astronaut's spaceship soared into the sky, carrying a crew of three to the International Space Station for a six-month research mission to study the effects of zero gravity on plant growth."
+    },
+    {
+        "id": "dur_60_wpm_30_story_17",
+        "title": "Bald Eagles Soar — 1 minutes at 30 WPM Practice 17",
+        "category": "Nature and Wildlife",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 30,
+        "text": "In misty mountains, bald eagles soar through the sky, their wings outstretched, as they scan the river below for fish to catch and eat. They glide effortlessly on the wind."
+    },
+    {
+        "id": "dur_60_wpm_30_story_18",
+        "title": "Morning Chai Routine — 1 minutes at 30 WPM Practice 18",
+        "category": "Daily Life in India",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "Rajendra carefully poured hot water over the tea leaves in his ancient copper kettle, filling the air with the aroma of freshly brewed chai, his daily morning ritual."
+    },
+    {
+        "id": "dur_60_wpm_30_story_19",
+        "title": "The Monkey's Gift — 1 minutes at 30 WPM Practice 19",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "In a forest, a monkey found a rare gemstone. He decided to give it to the wise old owl, who used it to heal the forest's ailing trees."
+    },
+    {
+        "id": "dur_60_wpm_30_story_20",
+        "title": "The Little Girl's Lost Puppy — 1 minutes at 30 WPM Practice 20",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 31,
+        "text": "Once upon a time, in a small village, a little girl named Lily found a lost puppy. She took him home and cared for him. The puppy loved Lily very much."
+    },
+    {
+        "id": "dur_60_wpm_30_story_21",
+        "title": "The Quiet Morning — 1 minutes at 30 WPM Practice 21",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 31,
+        "text": "The sun rose slowly over the calm lake, casting a warm glow over the peaceful surroundings, a gentle bird sang its morning song, and a fish swam quietly beneath the surface."
+    },
+    {
+        "id": "dur_60_wpm_30_story_22",
+        "title": "India's Great Leader — 1 minutes at 30 WPM Practice 22",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 32,
+        "text": "The Taj Mahal in Agra was built by Mughal Emperor Shah Jahan as a tribute to his beloved wife Mumtaz Mahal who died during the birth of their 14th child in 1631."
+    },
+    {
+        "id": "dur_60_wpm_30_story_23",
+        "title": "Discovering the Himalayas — 1 minutes at 30 WPM Practice 23",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "The majestic Himalayas stretch across northern India, with Mount Everest, the world's highest peak, located in the state of Uttarakhand. The mighty Indus River originates in these mountains."
+    },
+    {
+        "id": "dur_60_wpm_30_story_24",
+        "title": "Indian Festival — 1 minutes at 30 WPM Practice 24",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "In India, the festival of Holi is celebrated with great joy. People wear colourful clothes and throw colours at each other. It's a time for fun and happiness."
+    },
+    {
+        "id": "dur_60_wpm_30_story_25",
+        "title": "Galactic Expedition — 1 minutes at 30 WPM Practice 25",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 30,
+        "durationSeconds": 60,
+        "wordCount": 28,
+        "text": "Astronomers embarked on a mission to explore a distant galaxy, collecting valuable data on its stars and planets, and making groundbreaking discoveries along the way every single day."
+    },
+    {
+        "id": "dur_60_wpm_35_story_1",
+        "title": "The Monkey's Gift — 1 minutes at 35 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 37,
+        "text": "In ancient India, a kind monkey named Mango lived in a forest. He loved to pick fresh mangoes for the poor villagers. One day, he picked the biggest and juiciest mango for the village elder's daughter, Leela."
+    },
+    {
+        "id": "dur_60_wpm_35_story_2",
+        "title": "The Happy Farmer — 1 minutes at 35 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 34,
+        "text": "The sun shone brightly on John's farm as he worked in the fields. He was a happy farmer, surrounded by his animals and crops. His wife, Mary, brought him a fresh basket of fruit."
+    },
+    {
+        "id": "dur_60_wpm_35_story_3",
+        "title": "The Quiet Village — 1 minutes at 35 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 35,
+        "text": "The quiet village of Willowdale lay nestled in a green valley surrounded by rolling hills and a sparkling river that flowed gently through the centre of the village, creating a soothing atmosphere for its residents."
+    },
+    {
+        "id": "dur_60_wpm_35_story_4",
+        "title": "The Taj Mahal's Beauty — 1 minutes at 35 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 37,
+        "text": "The Taj Mahal, a stunning white marble mausoleum, was built by Mughal Emperor Shah Jahan in memory of his beloved wife Mumtaz Mahal, who died in 1631 during childbirth in Agra, India, a testament to eternal love."
+    },
+    {
+        "id": "dur_60_wpm_35_story_5",
+        "title": "Exploring the Ganges River — 1 minutes at 35 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 33,
+        "text": "The Ganges River flows gently through the Himalayas, past Varanasi's ancient temples, and into the fertile plains of northern India, supporting a rich ecosystem and millions of people along its banks every year."
+    },
+    {
+        "id": "dur_60_wpm_35_story_6",
+        "title": "Diwali Celebrations — 1 minutes at 35 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 33,
+        "text": "The festival of Diwali is a joyous time in India, with families gathering to light diyas and exchange gifts. Beautiful fireworks light up the night sky, a magical sight to behold every year."
+    },
+    {
+        "id": "dur_60_wpm_35_story_7",
+        "title": "Astronaut's Discovery — 1 minutes at 35 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 37,
+        "text": "The astronaut's eyes widened as she gazed out at the vast, starry expanse. She had traveled millions of miles to reach this moment, and now she was about to make a groundbreaking discovery on a distant planet."
+    },
+    {
+        "id": "dur_60_wpm_35_story_8",
+        "title": "Sunny Forest Morning — 1 minutes at 35 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 37,
+        "text": "The sun rises over a tranquil forest, casting a warm glow on the trees. Birds sing sweet melodies, while a gentle breeze rustles through the leaves. A doe and her fawn graze peacefully, enjoying the serene atmosphere."
+    },
+    {
+        "id": "dur_60_wpm_35_story_9",
+        "title": "Morning Routine in Mumbai — 1 minutes at 35 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 33,
+        "text": "Ramesh wakes up early to watch the sunrise over the Arabian Sea from his balcony in Mumbai. He showers and gets dressed, then heads downstairs for a quick breakfast before leaving for work."
+    },
+    {
+        "id": "dur_60_wpm_35_story_10",
+        "title": "The Monkey's Gift — 1 minutes at 35 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 33,
+        "text": "In ancient India, a kind monkey saved a poor farmer's daughter from a raging river. The grateful family gave the monkey a basket of fresh fruits every day. The monkey loved the treats."
+    },
+    {
+        "id": "dur_60_wpm_35_story_11",
+        "title": "The Lost Cat — 1 minutes at 35 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 33,
+        "text": "A little grey cat wandered into a quiet village, causing a stir among the residents. The cat's owner was frantic, but the villagers helped search for her. She was found safe and sound."
+    },
+    {
+        "id": "dur_60_wpm_35_story_12",
+        "title": "The Morning Walk — 1 minutes at 35 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 34,
+        "text": "The sun was shining, the birds were singing, and Sarah walked slowly through the quiet neighborhood, taking in the sweet scent of blooming flowers and the gentle rustle of leaves in the morning breeze."
+    },
+    {
+        "id": "dur_60_wpm_35_story_13",
+        "title": "Maharaja's Palace — 1 minutes at 35 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 37,
+        "text": "The Maharaja's Palace in Mysore was built in the 14th century by the Wodeyar dynasty, a royal family that ruled the Kingdom of Mysore for over 500 years, leaving a lasting legacy in Indian history and architecture."
+    },
+    {
+        "id": "dur_60_wpm_35_story_14",
+        "title": "Delhi's Famous Landmarks — 1 minutes at 35 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 34,
+        "text": "The Qutub Minar in Delhi is a famous monument and a UNESCO World Heritage Site, attracting tourists from all over the world to admire its intricate architecture and rich history every single day always."
+    },
+    {
+        "id": "dur_60_wpm_35_story_15",
+        "title": "Holi Celebrations — 1 minutes at 35 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 34,
+        "text": "The vibrant festival of Holi is celebrated with great enthusiasm in India. People gather to throw colourful powders and waters at each other, spreading joy and happiness. The festival marks the arrival of spring."
+    },
+    {
+        "id": "dur_60_wpm_35_story_16",
+        "title": "Astronaut's Journey Begins — 1 minutes at 35 WPM Practice 16",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 35,
+        "text": "The astronaut's spacecraft soared through the galaxy, carrying vital supplies to a distant research station. The crew had been stranded for months, awaiting rescue. The mission was crucial to the team's survival and scientific discoveries."
+    },
+    {
+        "id": "dur_60_wpm_35_story_17",
+        "title": "A Sunny Meadow — 1 minutes at 35 WPM Practice 17",
+        "category": "Nature and Wildlife",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 35,
+        "text": "In a warm meadow, a rabbit hops quickly across the soft green grass. A bright blue jay perches on a nearby tree branch, singing a sweet melody. Butterflies flutter around a patch of colorful flowers."
+    },
+    {
+        "id": "dur_60_wpm_35_story_18",
+        "title": "Morning Routine — 1 minutes at 35 WPM Practice 18",
+        "category": "Daily Life in India",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 34,
+        "text": "Ramesh wakes up early, brushes his teeth, and washes his face. He puts on fresh clothes and heads to the kitchen for a cup of hot tea. His mother is already there, making breakfast."
+    },
+    {
+        "id": "dur_60_wpm_35_story_19",
+        "title": "The Magic Paintbrush — 1 minutes at 35 WPM Practice 19",
+        "category": "Indian Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 36,
+        "text": "Raghav, a young artist, stumbled upon a magical paintbrush in a dusty corner of the Jaipur Museum. It brought his paintings to life, but with a twist: every creation was a reflection of his own desires."
+    },
+    {
+        "id": "dur_60_wpm_35_story_20",
+        "title": "A Quiet Village — 1 minutes at 35 WPM Practice 20",
+        "category": "English Classic Tales",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 37,
+        "text": "The sun shone brightly over the quiet village, casting a warm glow over the thatched roofs and the bustling town square, where children played happily among the tall trees and colorful flowers bloomed in the gentle breeze."
+    },
+    {
+        "id": "dur_60_wpm_35_story_21",
+        "title": "A Morning Walk — 1 minutes at 35 WPM Practice 21",
+        "category": "English Literature",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 34,
+        "text": "The warm sunlight lit the dew-kissed grass as Emma walked through the quiet neighborhood, the sound of birds filling the air with joy and freedom. Children played in the distance, their laughter echoing happily."
+    },
+    {
+        "id": "dur_60_wpm_35_story_22",
+        "title": "The Mughal Empire's Golden Age — 1 minutes at 35 WPM Practice 22",
+        "category": "Indian History",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 34,
+        "text": "The Mughal Empire's golden age under Akbar's rule brought peace and prosperity to India. He built cities, roads, and monuments, and encouraged trade and cultural exchange with neighboring countries. His legacy continued for centuries."
+    },
+    {
+        "id": "dur_60_wpm_35_story_23",
+        "title": "Exploring the Himalayas — 1 minutes at 35 WPM Practice 23",
+        "category": "Indian Geography",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 35,
+        "text": "The majestic Himalayas stretch across northern India, with the mighty Nanda Devi peak in Uttarakhand standing tall at 7,816 meters, a popular destination for trekkers and adventure seekers worldwide to experience the region's natural beauty."
+    },
+    {
+        "id": "dur_60_wpm_35_story_24",
+        "title": "Diwali Celebrations — 1 minutes at 35 WPM Practice 24",
+        "category": "Indian Culture",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 34,
+        "text": "The people of India celebrate Diwali with great enthusiasm and light up their homes with diyas and candles. They wear new clothes and exchange gifts with their loved ones on this festival of lights."
+    },
+    {
+        "id": "dur_60_wpm_35_story_25",
+        "title": "Astronaut's Discovery — 1 minutes at 35 WPM Practice 25",
+        "category": "Science and Discovery",
+        "difficulty": "Easy",
+        "targetWpm": 35,
+        "durationSeconds": 60,
+        "wordCount": 36,
+        "text": "The astronaut's spaceship landed safely on Mars, and she radioed back to Earth that the planet's atmosphere was surprisingly breathable. The team was thrilled with this groundbreaking discovery, and they began to explore the Martian surface."
+    },
+    {
+        "id": "dur_60_wpm_40_story_1",
+        "title": "The Monkey's Gift — 1 minutes at 40 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 38,
+        "text": "In ancient India, a clever monkey named Ganesha found a small, shiny gemstone. He took it to the wise sage, who was delighted by the gift. The sage praised Ganesha's kindness and gave him a sweet, juicy mango."
+    },
+    {
+        "id": "dur_60_wpm_40_story_2",
+        "title": "The Lost Necklace — 1 minutes at 40 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 40,
+        "text": "As she rummaged through her grandmother's old trunk, Emily stumbled upon a delicate silver necklace. Its intricate design and faded charm hinted at a long-forgotten story. Her curiosity piqued, she carefully lifted the necklace, and a small note slipped out."
+    },
+    {
+        "id": "dur_60_wpm_40_story_3",
+        "title": "The Old Bookshop — 1 minutes at 40 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 40,
+        "text": "The old bookshop stood quietly on the corner, its wooden sign creaking in the gentle breeze. Dusty shelves lined the walls, filled with volumes of forgotten classics and rare manuscripts. A faint scent of aged paper wafted through the air."
+    },
+    {
+        "id": "dur_60_wpm_40_story_4",
+        "title": "The Mughal Emperor's Visit — 1 minutes at 40 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 42,
+        "text": "The Mughal Emperor, Shah Jahan, visited the Red Fort in Agra, where he was greeted by his son, Aurangzeb. The emperor was impressed by the fort's beauty and architecture. He spent several days there, overseeing the construction of new buildings and gardens."
+    },
+    {
+        "id": "dur_60_wpm_40_story_5",
+        "title": "Indian River Journey — 1 minutes at 40 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 41,
+        "text": "The Ganges River flows gently through the Indian plains, passing Varanasi's ancient ghats, while the Yamuna River joins it near Mathura, a sacred city in Uttar Pradesh, before emptying into the Bay of Bengal in the eastern state of West Bengal."
+    },
+    {
+        "id": "dur_60_wpm_40_story_6",
+        "title": "Diwali Lights — 1 minutes at 40 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 42,
+        "text": "In the evening, families in India gather to light diyas, symbolizing the victory of light over darkness. The air is filled with the sweet scent of incense sticks and the sound of fireworks. Children play with sparklers, their faces aglow with excitement."
+    },
+    {
+        "id": "dur_60_wpm_40_story_7",
+        "title": "Galactic Expedition — 1 minutes at 40 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 39,
+        "text": "Scientists aboard the spaceship Horizon venture into the unknown, navigating through asteroid fields and dense nebulae. The crew discovers a distant planet with conditions suitable for life, a groundbreaking find that redefines our understanding of the universe's vast expanse."
+    },
+    {
+        "id": "dur_60_wpm_40_story_8",
+        "title": "Wildlife Sanctuary — 1 minutes at 40 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 39,
+        "text": "A family of deer grazed peacefully in the early morning sunlight, their large brown eyes watching the world awaken. Birds sang sweet melodies from the trees above, while a gentle stream babbled in the distance, creating a soothing atmosphere."
+    },
+    {
+        "id": "dur_60_wpm_40_story_9",
+        "title": "Morning Routine — 1 minutes at 40 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 41,
+        "text": "Rajesh wakes up early, walks to the kitchen, and starts brewing coffee. He then heads to the backyard to do some yoga and meditate. After a refreshing shower, he gets ready for work, feeling energized and focused for the day ahead."
+    },
+    {
+        "id": "dur_60_wpm_40_story_10",
+        "title": "The Elephant's Gift — 1 minutes at 40 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 38,
+        "text": "In the heart of the forest, a wise elephant named Raja carried a precious gemstone to the village elder. The elder, grateful for Raja's kindness, gifted him a basket of fresh fruits. Raja smiled, pleased with the exchange."
+    },
+    {
+        "id": "dur_60_wpm_40_story_11",
+        "title": "The Lost Treasure — 1 minutes at 40 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 40,
+        "text": "In a dense, misty forest, a young adventurer named Jack stumbled upon an ancient map, leading him to a hidden cave. He cautiously entered, his heart pounding with excitement, and discovered a chest filled with glittering jewels and gold coins."
+    },
+    {
+        "id": "dur_60_wpm_40_story_12",
+        "title": "A Quiet Morning — 1 minutes at 40 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 39,
+        "text": "The sun rose slowly over the sleeping village, casting a warm glow over the rooftops. Birds sang softly in the trees, and a gentle breeze rustled the leaves. The air was filled with the sweet scent of blooming flowers."
+    },
+    {
+        "id": "dur_60_wpm_40_story_13",
+        "title": "Ancient India's Forgotten City — 1 minutes at 40 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 39,
+        "text": "The sun beat down on the dusty excavation site as Dr. Patel carefully uncovered the ruins of a long-lost city. She had spent years searching for this moment, and finally, the secrets of the ancient civilization were within reach."
+    },
+    {
+        "id": "dur_60_wpm_40_story_14",
+        "title": "Exploring the Himalayas — 1 minutes at 40 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 41,
+        "text": "As I ventured into the Himalayas, I marveled at the majestic peaks of K2 and Nanga Parbat. The snow-capped mountains stretched towards the sky, their rugged beauty leaving me awestruck. I trekked through the valleys, discovering hidden waterfalls and ancient monasteries."
+    },
+    {
+        "id": "dur_60_wpm_40_story_15",
+        "title": "Festival of Colors — 1 minutes at 40 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 40,
+        "text": "As the sun set over the vibrant streets of India, children laughed and danced, sprinkling colorful powders on each other during the festival of Holi. Traditional sweets and drinks were shared with joy and abandon, spreading happiness throughout the community."
+    },
+    {
+        "id": "dur_60_wpm_40_story_16",
+        "title": "Discovery in the Deep — 1 minutes at 40 WPM Practice 16",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 38,
+        "text": "Scientists on the research vessel Aurora made a groundbreaking discovery in the Mariana Trench, the deepest point in the ocean, where they found a unique species of bioluminescent fish that can produce light to communicate with other fish."
+    },
+    {
+        "id": "dur_60_wpm_40_story_17",
+        "title": "Wildlife Sanctuary — 1 minutes at 40 WPM Practice 17",
+        "category": "Nature and Wildlife",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 41,
+        "text": "A young fawn took its first wobbly steps in the forest, guided by its mother's watchful eyes. The trees swayed gently in the breeze, their leaves rustling softly. A nearby stream babbled and splashed, its crystal waters reflecting the dappled sunlight."
+    },
+    {
+        "id": "dur_60_wpm_40_story_18",
+        "title": "Daily Chai — 1 minutes at 40 WPM Practice 18",
+        "category": "Daily Life in India",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 41,
+        "text": "Raj took a sip of his steaming chai, feeling the warmth spread through his hands as he sat on the crowded street in Mumbai. People bustled past, each with their own story to tell, but in this moment, everything felt calm."
+    },
+    {
+        "id": "dur_60_wpm_40_story_19",
+        "title": "The Monkey King's Pledge — 1 minutes at 40 WPM Practice 19",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 41,
+        "text": "In a lush forest, a mischievous monkey king vowed to protect his home from harm. With a flick of his tail, he summoned a storm to drive away the invaders. His bravery inspired the other creatures to stand strong against adversity."
+    },
+    {
+        "id": "dur_60_wpm_40_story_20",
+        "title": "The Lonely Traveler — 1 minutes at 40 WPM Practice 20",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 40,
+        "text": "A weary traveler trudged through the forest, his worn boots heavy with the weight of his journey. He stumbled upon a clearing, where a small cottage stood, smoke drifting lazily from its chimney. The traveler's eyes lit up with hope.}"
+    },
+    {
+        "id": "dur_60_wpm_40_story_21",
+        "title": "Lost Memories — 1 minutes at 40 WPM Practice 21",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 41,
+        "text": "As she wandered through the old mansion, Emily stumbled upon a dusty room filled with forgotten heirlooms. A faded photograph caught her eye, revealing a family she had never known. Secrets and stories lingered in the air, waiting to be uncovered."
+    },
+    {
+        "id": "dur_60_wpm_40_story_22",
+        "title": "The Mughal Emperor's Dilemma — 1 minutes at 40 WPM Practice 22",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 41,
+        "text": "The Mughal Emperor, Akbar, sat in contemplation, weighing the merits of his advisors' proposals. Should he expand his empire or maintain its borders? The fate of his legacy hung in the balance, as he pondered the future of his vast dominion."
+    },
+    {
+        "id": "dur_60_wpm_40_story_23",
+        "title": "Exploring the Himalayas' Hidden Gems — 1 minutes at 40 WPM Practice 23",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 38,
+        "text": "The Himalayas stretch across India's northern border, hiding ancient temples and pristine lakes. In the state of Uttarakhand, the sacred Ganges River flows through the scenic valley of Nainital. Local villages thrive amidst towering peaks and lush forests."
+    },
+    {
+        "id": "dur_60_wpm_40_story_24",
+        "title": "Dusk in the Gardens of Mysore — 1 minutes at 40 WPM Practice 24",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 39,
+        "text": "As the sun set over Mysore's gardens, the scent of frangipani and jasmine filled the air. The sound of sitar music drifted through the evening, drawing visitors to the tranquil oasis. Lanterns twinkled like stars, casting a warm glow."
+    },
+    {
+        "id": "dur_60_wpm_40_story_25",
+        "title": "The Mysterious Planet — 1 minutes at 40 WPM Practice 25",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 40,
+        "durationSeconds": 60,
+        "wordCount": 42,
+        "text": "As scientists ventured deeper into space, they discovered a mysterious planet with swirling purple clouds and towering crystal spires. The team's lead researcher, Dr. Maria, was thrilled to uncover the planet's hidden secrets, which promised to revolutionize human understanding of the cosmos."
+    },
+    {
+        "id": "dur_60_wpm_45_story_1",
+        "title": "Mango's Gift of Wisdom — 1 minutes at 45 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 49,
+        "text": "In ancient India, a mischievous monkey named Mango stole a valuable necklace from a temple. The next day, he found the temple's priest, who was crying, and returned the necklace. The priest thanked Mango and shared his wisdom with the monkey. Mango learned honesty and became a village favorite."
+    },
+    {
+        "id": "dur_60_wpm_45_story_2",
+        "title": "The Mysterious Island — 1 minutes at 45 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 48,
+        "text": "As I stood on the deserted beach, the sound of the waves crashing against the shore lulled me into a sense of calm. A faint outline of an island rose from the sea, its secrets waiting to be uncovered. With a sense of trepidation, I began my journey."
+    },
+    {
+        "id": "dur_60_wpm_45_story_3",
+        "title": "Forgotten Tomes — 1 minutes at 45 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 45,
+        "text": "The old library stood abandoned, its shelves dusty and bare. Forgotten tomes lay scattered, their pages yellowed with age. A lone figure searched the aisles, seeking something lost. The silence was oppressive, heavy with forgotten knowledge. A single candle cast eerie shadows on the walls."
+    },
+    {
+        "id": "dur_60_wpm_45_story_4",
+        "title": "Rajput Valor — 1 minutes at 45 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 43,
+        "text": "In ancient India, the Rajputs fought bravely against invaders. Their legendary bravery and honor inspired the Mughal Empire to grant them autonomy. The Rajput kingdoms of Mewar and Marwar resisted Mughal rule fiercely. Their resistance was immortalized in the epic poem, the Mahabharata."
+    },
+    {
+        "id": "dur_60_wpm_45_story_5",
+        "title": "Exploring the Himalayas — 1 minutes at 45 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 49,
+        "text": "As I trekked through the Himalayas, I marveled at the snow-capped peaks of Kanchenjunga and Everest. The rugged terrain of Ladakh and the serene beauty of Lake Manasarovar left me in awe. I explored the ancient monasteries of Leh and Laddakh, learning about the region's rich history and culture."
+    },
+    {
+        "id": "dur_60_wpm_45_story_6",
+        "title": "Celebrating Diwali — 1 minutes at 45 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 46,
+        "text": "In the streets of old India, colorful lanterns illuminated the night sky. The smell of savory street food wafted through the air as people gathered to celebrate Diwali, the festival of lights. Traditional folk dances and music filled the atmosphere. Fireworks lit up the evening sky."
+    },
+    {
+        "id": "dur_60_wpm_45_story_7",
+        "title": "Cosmic Quest — 1 minutes at 45 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 47,
+        "text": "As the spaceship soared through the galaxy, the crew of six scientists made a groundbreaking discovery. Their findings revealed a new planet with conditions similar to those of Earth. Excitement filled the air as they prepared to land. The fate of humanity's future hung in the balance."
+    },
+    {
+        "id": "dur_60_wpm_45_story_8",
+        "title": "A Quiet Morning in the Forest — 1 minutes at 45 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 48,
+        "text": "A gentle breeze rustled the leaves of the tall trees, causing the forest creatures to stir. A doe and her fawn cautiously emerged from their hiding place, searching for food. The sun shone down on the forest floor, casting dappled shadows. Birds sang their morning songs in harmony."
+    },
+    {
+        "id": "dur_60_wpm_45_story_9",
+        "title": "Daily Routine in Mumbai — 1 minutes at 45 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 43,
+        "text": "As I walked through the bustling streets of Mumbai, the smell of spicy street food wafted through the air, enticing me to try a vada pav. I stopped at a local café, ordered a strong coffee, and sat down to check my emails."
+    },
+    {
+        "id": "dur_60_wpm_45_story_10",
+        "title": "The Quest for the Golden Chariot — 1 minutes at 45 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 41,
+        "text": "In ancient India, a young prince embarked on a journey to find the legendary Golden Chariot. He encountered a wise sage who taught him the value of patience and perseverance. The prince overcame numerous obstacles, including treacherous mountains and raging rivers."
+    },
+    {
+        "id": "dur_60_wpm_45_story_11",
+        "title": "A Lonely Journey — 1 minutes at 45 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 42,
+        "text": "As she walked along the deserted road, Emily felt a sense of longing in her heart. The trees stood tall and silent, their branches swaying gently in the breeze. She had been traveling for hours, with no sign of life in sight."
+    },
+    {
+        "id": "dur_60_wpm_45_story_12",
+        "title": "Lost in the Fog — 1 minutes at 45 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 42,
+        "text": "As I walked through the dense fog, I couldn't see my hand in front of my face. The trees seemed to close in around me, their branches creaking ominously in the wind. I quickened my pace, my heart racing with every step."
+    },
+    {
+        "id": "dur_60_wpm_45_story_13",
+        "title": "The Quest for a Lost Empire — 1 minutes at 45 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 48,
+        "text": "As the sun set over the vast Indian plains, a young adventurer named Rohan set out to uncover the secrets of a lost empire. He had heard tales of a magnificent city hidden deep within the mountains, where the ancient Indians had built towering temples and grand palaces."
+    },
+    {
+        "id": "dur_60_wpm_45_story_14",
+        "title": "Typing Practice: Indian Geography — 1 minutes at 45 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 46,
+        "text": "As I journeyed through the Western Ghats, I marveled at the lush green forests of Kerala. The Western Ghats stretch along the western coast of India, creating a unique ecosystem. The mountain range meets the Arabian Sea, resulting in a diverse range of flora and fauna."
+    },
+    {
+        "id": "dur_60_wpm_45_story_15",
+        "title": "A Traditional Festival — 1 minutes at 45 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 47,
+        "text": "The villagers gathered around the bonfire to celebrate Diwali, the festival of lights. They exchanged gifts and shared sweet treats, like barfi and laddu. The air was filled with the sound of laughter and the scent of incense. It was a night of pure joy and celebration."
+    },
+    {
+        "id": "dur_60_wpm_45_story_16",
+        "title": "Uncovering a Hidden Reef — 1 minutes at 45 WPM Practice 16",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 44,
+        "text": "Dr. Maria Hernandez spent years studying the effects of climate change on coral reefs. She found a hidden reef, untouched by human activity. The team was amazed by the vibrant colors and diverse marine life. The discovery was a major breakthrough in conservation efforts."
+    },
+    {
+        "id": "dur_60_wpm_45_story_17",
+        "title": "Wolves of the Forest — 1 minutes at 45 WPM Practice 17",
+        "category": "Nature and Wildlife",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 48,
+        "text": "The forest was alive with the howls of wolves in the distance. A family of deer grazed peacefully, unaware of the predators lurking nearby. The trees swayed gently in the breeze, their leaves rustling softly. A fox watched from behind a bush, its eyes fixed on its prey."
+    },
+    {
+        "id": "dur_60_wpm_45_story_18",
+        "title": "Daily Commute in Mumbai — 1 minutes at 45 WPM Practice 18",
+        "category": "Daily Life in India",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 44,
+        "text": "Rashmi sips her chai as she rushes to catch the train. The crowded platform is a blur of faces and suitcases. She navigates through the throngs, her eyes fixed on the departure board. Finally, the train pulls in, and she boards the crowded carriage."
+    },
+    {
+        "id": "dur_60_wpm_45_story_19",
+        "title": "The Snake in the Well — 1 minutes at 45 WPM Practice 19",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 47,
+        "text": "In a small Indian village, a young girl named Leela fell into a well while chasing a snake. Her family and friends searched for her everywhere, but she was nowhere to be found. Just when all hope seemed lost, Leela's small voice called out from the well."
+    },
+    {
+        "id": "dur_60_wpm_45_story_20",
+        "title": "The Mysterious Island — 1 minutes at 45 WPM Practice 20",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 47,
+        "text": "As I sailed across the stormy sea, I spotted a mysterious island on the horizon. The sandy beach was littered with ancient ruins, remnants of a long-forgotten civilization. I anchored my ship and ventured forth to explore. The air was thick with the scent of exotic spices."
+    },
+    {
+        "id": "dur_60_wpm_45_story_21",
+        "title": "Lost in the Fading Light — 1 minutes at 45 WPM Practice 21",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 43,
+        "text": "As the sun set over the rolling hills, Emma wandered aimlessly through the deserted village. The once vibrant buildings now stood as empty shells, a testament to the town's forgotten past. The wind carried the whispers of forgotten memories, echoing through the streets."
+    },
+    {
+        "id": "dur_60_wpm_45_story_22",
+        "title": "Ancient India's Forgotten City — 1 minutes at 45 WPM Practice 22",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 45,
+        "text": "In the heart of the Indian subcontinent, a hidden city lay shrouded in mystery. The once-majestic metropolis was a testament to the ingenuity of ancient Indians, who harnessed the power of the Ganges River. Intricate carvings adorned the temple walls, depicting scenes of everyday life."
+    },
+    {
+        "id": "dur_60_wpm_45_story_23",
+        "title": "India's Western Ghats — 1 minutes at 45 WPM Practice 23",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 44,
+        "text": "The Western Ghats mountain range stretches along India's western coast, from Gujarat to Kerala. The range is home to diverse wildlife and forests. The city of Goa is nestled within the Western Ghats, showcasing its natural beauty. The region is a popular tourist destination."
+    },
+    {
+        "id": "dur_60_wpm_45_story_24",
+        "title": "Holi Celebrations — 1 minutes at 45 WPM Practice 24",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 49,
+        "text": "In India, the Holi festival was vibrant, filled with colorful celebrations. People danced and sang, throwing colored powders into the air. The air was filled with the sweet scent of marigold and laughter. As the sun set, colors faded, but memories of the joyful festival remained, cherished by all."
+    },
+    {
+        "id": "dur_60_wpm_45_story_25",
+        "title": "The Mysterious Planet — 1 minutes at 45 WPM Practice 25",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 45,
+        "durationSeconds": 60,
+        "wordCount": 45,
+        "text": "As astronaut Sarah ventured into the unknown, she stumbled upon a peculiar planet. The landscape was covered in a thick, iridescent mist that seemed to shift and change color before her very eyes. With every step, she felt an eerie energy emanating from the ground."
+    },
+    {
+        "id": "dur_60_wpm_50_story_1",
+        "title": "The Quest for the Golden Peacock — 1 minutes at 50 WPM Practice 1",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 55,
+        "text": "In a lush forest, a young hunter named Rohan embarked on a quest to find the elusive golden peacock. His journey took him across sparkling streams and over rolling hills. With each step, Rohan's determination grew, and the peacock's beauty became an obsession. Finally, Rohan spotted the peacock's radiant feathers, shining like the sun itself."
+    },
+    {
+        "id": "dur_60_wpm_50_story_2",
+        "title": "The Stranger in the Village — 1 minutes at 50 WPM Practice 2",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 53,
+        "text": "As the sun set over the rolling hills, a young traveler named Sophia stumbled upon a quaint village. She met an old man who offered her a warm meal and a place to rest. Over dinner, they shared stories of adventure. The old man's eyes twinkled with kindness, making Sophia feel at home."
+    },
+    {
+        "id": "dur_60_wpm_50_story_3",
+        "title": "The Lost Journal — 1 minutes at 50 WPM Practice 3",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 49,
+        "text": "As she rummaged through the attic, Emily stumbled upon an old leather-bound journal. The worn cover creaked as she opened it, revealing pages filled with her grandmother's faded handwriting. The entries spoke of love, loss, and the passing of time. A forgotten treasure lay hidden within its yellowed pages."
+    },
+    {
+        "id": "dur_60_wpm_50_story_4",
+        "title": "Ancient India's Golden Age — 1 minutes at 50 WPM Practice 4",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 51,
+        "text": "In ancient India, the Mauryan Empire flourished under Emperor Ashoka's wise leadership. He built roads, schools, and hospitals, spreading Buddhism throughout the land. The empire's military conquests expanded its borders, while Ashoka's reforms brought peace and prosperity to its citizens. This golden age saw significant advancements in art, science, and philosophy."
+    },
+    {
+        "id": "dur_60_wpm_50_story_5",
+        "title": "Typing Practice: Exploring India — 1 minutes at 50 WPM Practice 5",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 54,
+        "text": "As the sun rose over the Himalayas, Rohan set out to explore the ancient city of Varanasi. He walked along the Ganges River, taking in the sights and sounds of the bustling streets. The city's rich history and cultural heritage fascinated him. Rohan's journey was just beginning, and he was eager to discover more."
+    },
+    {
+        "id": "dur_60_wpm_50_story_6",
+        "title": "Diwali Night — 1 minutes at 50 WPM Practice 6",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 53,
+        "text": "The air was filled with the sweet scent of diyas and the sound of fireworks exploding in the night sky. Children laughed and played, their eyes shining bright with excitement. The goddess Lakshmi was worshipped with flowers and sweets, her presence a blessing for the household. The stars twinkled above, a celestial display."
+    },
+    {
+        "id": "dur_60_wpm_50_story_7",
+        "title": "The Curious Expedition — 1 minutes at 50 WPM Practice 7",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 49,
+        "text": "Dr. Maria Rodriguez led her team through the dense jungle, their mission to discover a new species of orchid. As they walked, the air thickened with humidity, and the scent of blooming flowers filled their lungs. The team's excitement grew with each step, fueled by the promise of discovery."
+    },
+    {
+        "id": "dur_60_wpm_50_story_8",
+        "title": "Wildlife Refuge — 1 minutes at 50 WPM Practice 8",
+        "category": "Nature and Wildlife",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 54,
+        "text": "The forest was home to a diverse array of wildlife, from majestic eagles to playful otters. A gentle stream ran through the heart of the forest, providing a source of fresh water for all its inhabitants. The trees stood tall, their leaves rustling softly in the breeze. Birds sang sweet melodies from their branches."
+    },
+    {
+        "id": "dur_60_wpm_50_story_9",
+        "title": "A Busy Morning in Mumbai — 1 minutes at 50 WPM Practice 9",
+        "category": "Daily Life in India",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 48,
+        "text": "As the sun rose over Mumbai, Rohan stepped out of his apartment to start his day. He walked through the crowded streets, weaving past vendors selling everything from fresh fruits to intricate handicrafts. The smell of spices and coffee filled the air, drawing Rohan to his favorite café."
+    },
+    {
+        "id": "dur_60_wpm_50_story_10",
+        "title": "The Monkey's Gift — 1 minutes at 50 WPM Practice 10",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 47,
+        "text": "In ancient India, a clever monkey named Raja stole a golden idol from a temple. The thief was caught and brought before the king, who was impressed by Raja's cunning. The king offered Raja a deal: in exchange for his freedom, Raja must retrieve a rare flower."
+    },
+    {
+        "id": "dur_60_wpm_50_story_11",
+        "title": "The Lonely Traveler — 1 minutes at 50 WPM Practice 11",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 54,
+        "text": "As the last rays of sunlight faded, a weary traveler stumbled upon a quaint village nestled in the rolling hills. The villagers, with faces etched by time, welcomed the stranger with warm smiles and inviting homes. Together, they shared tales of love, loss, and laughter, creating a sense of belonging in the traveler's heart."
+    },
+    {
+        "id": "dur_60_wpm_50_story_12",
+        "title": "The Lost City — 1 minutes at 50 WPM Practice 12",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 54,
+        "text": "As the sun set over the vast desert, Dr. Maria Rodriguez stumbled upon an ancient map that led her to a hidden city. The crumbling streets and mysterious artifacts revealed a rich history, shrouded in secrecy and mystery. With every step, the air grew thick with anticipation. The city's whispers echoed through her mind."
+    },
+    {
+        "id": "dur_60_wpm_50_story_13",
+        "title": "Hampi's Ancient Glory — 1 minutes at 50 WPM Practice 13",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 55,
+        "text": "The sun beat down on the ancient city of Hampi, its ruins a testament to the ingenuity of the Vijayanagara Empire's architects. Intricate carvings and statues adorned the temples, telling stories of the gods and goddesses worshipped by the rulers. The Virupaksha Temple's imposing structure seemed to defy gravity. Its precision-cut stones fitted together perfectly."
+    },
+    {
+        "id": "dur_60_wpm_50_story_14",
+        "title": "India's Himalayan Highways — 1 minutes at 50 WPM Practice 14",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 49,
+        "text": "The Indus River carves its way through the Himalayas, creating a breathtaking landscape. The majestic mountains of Ladakh and Sikkim stretch as far as the eye can see. As the sun rises, the tea plantations of Darjeeling come alive, and the scent of freshly brewed tea fills the air."
+    },
+    {
+        "id": "dur_60_wpm_50_story_15",
+        "title": "Diwali Night — 1 minutes at 50 WPM Practice 15",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 49,
+        "text": "As the sun set over the bustling streets of Mumbai, the air was filled with the sweet scent of diyas and the sound of firecrackers. Ria eagerly awaited the start of Diwali, the festival of lights, with her family. She helped her mother prepare the traditional sweets and decorations."
+    },
+    {
+        "id": "dur_60_wpm_50_story_16",
+        "title": "The Mysterious Planet — 1 minutes at 50 WPM Practice 16",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 51,
+        "text": "As I stepped off the spacecraft, the planet's crimson landscape stretched before me. The air was thick with an otherworldly scent, and I could feel the weight of its unknown history. I began to explore, uncovering ancient ruins that hinted at a long-lost civilization. Secrets lay hidden beneath the dusty surface."
+    },
+    {
+        "id": "dur_60_wpm_50_story_17",
+        "title": "Wildlife Sanctuary — 1 minutes at 50 WPM Practice 17",
+        "category": "Nature and Wildlife",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 45,
+        "text": "A young biologist spent her days tending to the sanctuary's lush gardens, nurturing a diverse array of plant and animal species. The rare, endangered quetzal was her favorite inhabitant. With careful attention, she coaxed the bird back to health. Its vibrant plumage now shone brightly."
+    },
+    {
+        "id": "dur_60_wpm_50_story_18",
+        "title": "Morning Chai — 1 minutes at 50 WPM Practice 18",
+        "category": "Daily Life in India",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 52,
+        "text": "As I stepped out into the bustling streets of Mumbai, the aroma of steaming chai filled the air. I joined the queue at the local café, exchanging warm smiles with the owner, Mrs. Patel. She handed me a steaming cup, and I took a sip, feeling the warmth spread through my hands."
+    },
+    {
+        "id": "dur_60_wpm_50_story_19",
+        "title": "The Quest for the Golden Peacock — 1 minutes at 50 WPM Practice 19",
+        "category": "Indian Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 45,
+        "text": "In a small village, a young girl named Leela was known for her exceptional archery skills. She set out to find the legendary Golden Peacock, said to possess magical powers. Leela traveled through dense forests and crossed scorching deserts, facing numerous challenges along the way."
+    },
+    {
+        "id": "dur_60_wpm_50_story_20",
+        "title": "A Midnight Encounter — 1 minutes at 50 WPM Practice 20",
+        "category": "English Classic Tales",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 50,
+        "text": "As I walked alone through the dark forest, the trees creaked ominously around me. A faint glow caught my eye, and I stumbled upon a wise old owl perched upon a moss-covered stone. The owl's piercing gaze seemed to see right through me, as if it knew my deepest secrets."
+    },
+    {
+        "id": "dur_60_wpm_50_story_21",
+        "title": "The Mysterious Library — 1 minutes at 50 WPM Practice 21",
+        "category": "English Literature",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 55,
+        "text": "As I walked through the old town, I stumbled upon a mysterious library hidden behind a faded sign. The building's walls were adorned with dusty tomes and flickering candles cast eerie shadows. I pushed open the creaky door and stepped inside, where the air was thick with forgotten knowledge. Forgotten pages rustled in the silence."
+    },
+    {
+        "id": "dur_60_wpm_50_story_22",
+        "title": "The Quest for the Taj — 1 minutes at 50 WPM Practice 22",
+        "category": "Indian History",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 51,
+        "text": "In the heart of India, a young historian named Rohan embarked on a journey to uncover the secrets of the Taj Mahal. He spent countless hours pouring over ancient texts and speaking with local scholars. The more he learned, the more Rohan became determined to bring the monument's history to life."
+    },
+    {
+        "id": "dur_60_wpm_50_story_23",
+        "title": "Himalayan Trek — 1 minutes at 50 WPM Practice 23",
+        "category": "Indian Geography",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 49,
+        "text": "As I trekked through the Himalayas, I marveled at the snow-capped peaks of K2 and Nanga Parbat. The trail led me through the verdant valleys of Ladakh and Zanskar, where I spotted rare Himalayan brown bears. I felt invigorated by the crisp mountain air. The sun began to set."
+    },
+    {
+        "id": "dur_60_wpm_50_story_24",
+        "title": "Diwali Night — 1 minutes at 50 WPM Practice 24",
+        "category": "Indian Culture",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 47,
+        "text": "As the sun set over the bustling streets of Old Delhi, the air was filled with the sweet scent of incense and the sound of laughter. Children played with diyas, their faces aglow with excitement, as their parents lit the clay lamps to welcome the goddess Lakshmi."
+    },
+    {
+        "id": "dur_60_wpm_50_story_25",
+        "title": "Unveiling the Cosmos — 1 minutes at 50 WPM Practice 25",
+        "category": "Science and Discovery",
+        "difficulty": "Intermediate",
+        "targetWpm": 50,
+        "durationSeconds": 60,
+        "wordCount": 52,
+        "text": "Dr. Maria Hernandez stared at the data on her screen, her eyes widening as she uncovered a hidden pattern in the galaxy's rotation. The discovery of a stable wormhole led her team to the edge of the universe. Aboard the spaceship Aurora, they embarked on a perilous journey to explore the unknown."
+    }
+]

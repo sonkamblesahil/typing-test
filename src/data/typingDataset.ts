@@ -6,7 +6,7 @@ interface DatasetTest extends PredefinedTest {
 
 const DATASET_CACHE_NAME = "typing-test-dataset-v1";
 const DATASET_CACHE_STORE = "datasets";
-const DATASET_CACHE_KEY = "processed-v6";
+const DATASET_CACHE_KEY = "processed-v7";
 const DATASET_PATHS: Record<TestDuration, string> = {
   60: "/Typing_Stories_1_Minutes.json",
   180: "/Typing_Stories_3_Minutes.json",
@@ -41,6 +41,12 @@ const sentenceKey = (sentence: string): string =>
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
+
+const getDisplayTitle = (title: string): string =>
+  title.replace(
+    /\s+—\s+\d+\s+minutes?\s+at\s+\d+\s+WPM\s+Practice\s+\d+$/i,
+    "",
+  );
 
 const storyKey = (test: DatasetTest): string =>
   test.id.match(/story_\d+$/)?.[0] ?? test.title;
@@ -203,7 +209,11 @@ const diversifyStoryVariants = (tests: DatasetTest[]): DatasetTest[] => {
 export function processTypingDataset(tests: DatasetTest[]): DatasetTest[] {
   return diversifyStoryVariants(
     repairRepeatedPassages(
-      tests.map((test, index) => ({ ...test, testNumber: index + 1 })),
+      tests.map((test, index) => ({
+        ...test,
+        title: getDisplayTitle(test.title),
+        testNumber: index + 1,
+      })),
     ),
   );
 }

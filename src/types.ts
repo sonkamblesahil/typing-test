@@ -6,6 +6,7 @@ export type TestDuration = 60 | 180 | 300 | 420; // in seconds: 1m, 3m, 5m, 7m
 export type ActiveSection = 'standard' | 'custom' | 'progress' | 'guide' | 'about' | 'privacy' | 'terms';
 
 export type DifficultyLevel = 'Easy' | 'Medium' | 'Hard' | 'Expert';
+export type TypingFontStyle = 'mono' | 'sans' | 'serif' | 'rounded';
 
 export type CertificateTier = 'Novice' | 'Intermediate' | 'Proficient' | 'Advanced' | 'Pro' | 'Master' | 'Grandmaster';
 
@@ -80,4 +81,7 @@ export interface UserSettings {
   fontSize: 'small' | 'medium' | 'large';
   selectedDuration: TestDuration;
   bonusTimeEnabled: boolean;
+  backspaceEnabled: boolean;
+  backspaceLimit: number | null;
+  fontStyle: TypingFontStyle;
 }

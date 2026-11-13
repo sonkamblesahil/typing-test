@@ -242,9 +242,15 @@ export default function App() {
             testText={activeRunningTest.text}
             durationSeconds={activeRunningTest.durationSeconds}
             bonusTimeEnabled={settings.bonusTimeEnabled}
+            backspaceEnabled={settings.backspaceEnabled}
+            backspaceLimit={settings.backspaceLimit}
+            fontStyle={settings.fontStyle}
             targetWpm={activeRunningTest.targetWpm}
             isCustom={activeRunningTest.isCustom}
             soundEnabled={settings.soundEnabled}
+            onChangeFontStyle={(fontStyle) =>
+              handleUpdateSettings({ fontStyle })
+            }
             onToggleSound={() =>
               handleUpdateSettings({ soundEnabled: !settings.soundEnabled })
             }
@@ -267,6 +273,16 @@ export default function App() {
               handleUpdateSettings({
                 bonusTimeEnabled: !settings.bonusTimeEnabled,
               })
+            }
+            backspaceEnabled={settings.backspaceEnabled}
+            backspaceLimit={settings.backspaceLimit}
+            onToggleBackspace={() =>
+              handleUpdateSettings({
+                backspaceEnabled: !settings.backspaceEnabled,
+              })
+            }
+            onChangeBackspaceLimit={(backspaceLimit) =>
+              handleUpdateSettings({ backspaceLimit })
             }
             onSelectDuration={(dur) =>
               handleUpdateSettings({ selectedDuration: dur })

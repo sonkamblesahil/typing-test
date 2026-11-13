@@ -8,6 +8,7 @@ import React, {
 import {
   TestResult,
   DifficultyLevel,
+  TypingFontStyle,
 } from "../types";
 
 import {
@@ -42,7 +43,6 @@ import {
   Play,
   AlertTriangle,
   Delete,
-  X,
 } from "lucide-react";
 
 interface TypingTestSplitViewProps {
@@ -53,6 +53,10 @@ interface TypingTestSplitViewProps {
   testText: string;
   durationSeconds: number;
   bonusTimeEnabled?: boolean;
+  backspaceEnabled: boolean;
+  backspaceLimit: number | null;
+  fontStyle: TypingFontStyle;
+  onChangeFontStyle: (fontStyle: TypingFontStyle) => void;
   targetWpm?: number;
   isCustom?: boolean;
   soundEnabled?: boolean;
@@ -85,9 +89,6 @@ const FONT_SIZES = [
     px: "24px",
   },
 ];
-
-const BACKSPACE_NOTICE_DISMISSED_KEY =
-  "typing_backspace_notice_dismissed";
 
 const countTypedCharacters = (input: string): number => {
   // WPM measures typing throughput, not positional matches against the
@@ -301,6 +302,10 @@ export const TypingTestSplitView: React.FC<
   testText,
   durationSeconds,
   bonusTimeEnabled = true,
+  backspaceEnabled,
+  backspaceLimit,
+  fontStyle,
+  onChangeFontStyle,
   targetWpm,
   isCustom,
   soundEnabled = true,
@@ -333,21 +338,10 @@ export const TypingTestSplitView: React.FC<
   const [elapsedSeconds, setElapsedSeconds] =
     useState<number>(0);
 
-  const [backspaceEnabled, setBackspaceEnabled] =
-    useState<boolean>(true);
-
-  const [showBackspaceNotice, setShowBackspaceNotice] =
-    useState<boolean>(() => {
-      try {
-        return (
-          !isCustom &&
-          localStorage.getItem(BACKSPACE_NOTICE_DISMISSED_KEY) !==
-            "true"
-        );
-      } catch {
-        return !isCustom;
-      }
-    });
+  const [backspacesRemaining, setBackspacesRemaining] =
+    useState<number | null>(
+      () => backspaceLimit,
+    );
 
   const [fontSizeIndex, setFontSizeIndex] =
     useState<number>(1);
@@ -394,6 +388,10 @@ export const TypingTestSplitView: React.FC<
 
   const [isDragging, setIsDragging] =
     useState<boolean>(false);
+
+  useEffect(() => {
+    setBackspacesRemaining(backspaceLimit);
+  }, [backspaceLimit]);
 
   const splitWorkspaceRef =
     useRef<HTMLDivElement>(null);
@@ -868,9 +866,27 @@ export const TypingTestSplitView: React.FC<
 
     const value = e.target.value;
 
-    if (!backspaceEnabled && value.length < inputBuffer.length) {
+    const isDeletion = value.length < inputBuffer.length;
+
+    if (
+      isDeletion &&
+      (!backspaceEnabled ||
+        (backspacesRemaining !== null &&
+          backspacesRemaining <= 0))
+    ) {
       e.target.value = inputBuffer;
       return;
+    }
+
+    if (
+      isDeletion &&
+      backspacesRemaining !== null
+    ) {
+      setBackspacesRemaining((remaining) =>
+        remaining === null
+          ? null
+          : Math.max(0, remaining - 1),
+      );
     }
 
     if (
@@ -904,7 +920,13 @@ export const TypingTestSplitView: React.FC<
   const handleInputKeyDown = (
     e: React.KeyboardEvent<HTMLTextAreaElement>,
   ) => {
-    if (!backspaceEnabled && (e.key === "Backspace" || e.key === "Delete")) {
+    if (
+      (!backspaceEnabled &&
+        (e.key === "Backspace" || e.key === "Delete")) ||
+      (e.key === "Backspace" &&
+        backspacesRemaining !== null &&
+        backspacesRemaining <= 0)
+    ) {
       e.preventDefault();
     }
   };
@@ -1016,6 +1038,13 @@ export const TypingTestSplitView: React.FC<
   const currentFontSize =
     FONT_SIZES[fontSizeIndex];
 
+  const typingFontFamily = {
+    mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    sans: "Inter, ui-sans-serif, system-ui, sans-serif",
+    serif: "Georgia, Cambria, Times New Roman, serif",
+    rounded: "Nunito, Arial Rounded MT Bold, ui-sans-serif, sans-serif",
+  }[fontStyle];
+
   /*
    * ============================================================
    * VISUAL HIGHLIGHT TOKENS
@@ -1117,6 +1146,34 @@ export const TypingTestSplitView: React.FC<
                 </div>
               )}
 
+            <label className="relative hidden items-center gap-1 rounded-lg border border-zinc-800 bg-[#1e1e1e] px-2 py-1.5 text-[10px] font-semibold text-zinc-400 md:flex">
+              <span>Font</span>
+              <select
+                value={fontStyle}
+                onChange={(event) =>
+                  onChangeFontStyle(
+                    event.target.value as TypingFontStyle,
+                  )
+                }
+                aria-label="Typing font style"
+                className="w-[4.75rem] cursor-pointer appearance-none rounded-md border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 pr-5 text-[10px] font-semibold text-zinc-100 outline-none transition-colors hover:border-zinc-600 focus:border-emerald-500/60"
+              >
+                <option value="mono" className="bg-zinc-800 text-zinc-100">
+                  Mono
+                </option>
+                <option value="sans" className="bg-zinc-800 text-zinc-100">
+                  Sans
+                </option>
+                <option value="serif" className="bg-zinc-800 text-zinc-100">
+                  Serif
+                </option>
+                <option value="rounded" className="bg-zinc-800 text-zinc-100">
+                  Rounded
+                </option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-zinc-400" />
+            </label>
+
             {/* Split Reset */}
             <button
               onClick={() => {
@@ -1202,55 +1259,30 @@ export const TypingTestSplitView: React.FC<
             </div>
 
             {/* Backspace control */}
-            <div className="relative">
-              {showBackspaceNotice && !isCustom && (
-                <div className="absolute left-1/2 top-full z-20 mt-2 flex w-[min(14rem,calc(100vw-1rem))] -translate-x-1/2 items-start gap-2 rounded-lg border border-emerald-500/30 bg-[#18231f] p-2.5 text-[10px] leading-4 text-zinc-200 shadow-lg shadow-black/20">
-                  <span className="flex-1">
-                    Backspace is now available. Toggle it here to allow or
-                    prevent corrections while you practice.
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      try {
-                        localStorage.setItem(
-                          BACKSPACE_NOTICE_DISMISSED_KEY,
-                          "true",
-                        );
-                      } catch {
-                        // The notice still dismisses for this session if storage is unavailable.
-                      }
-                      setShowBackspaceNotice(false);
-                    }}
-                    aria-label="Dismiss backspace notification"
-                    className="shrink-0 rounded p-0.5 text-zinc-400 transition-colors hover:bg-emerald-500/15 hover:text-zinc-100"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                  <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-emerald-500/30 bg-[#18231f]" />
-                </div>
-              )}
-              <button
-                type="button"
-                onClick={() => setBackspaceEnabled((enabled) => !enabled)}
-                disabled={isFinished}
+            <div className="relative flex items-center gap-1">
+              <span
+                className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 font-mono text-[9px] ${
+                  backspaceEnabled
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                    : "border-rose-500/30 bg-rose-500/10 text-rose-400"
+                }`}
                 title={
                   backspaceEnabled
-                    ? "Backspace enabled. Click to disable corrections."
-                    : "Backspace disabled. Click to enable corrections."
+                    ? backspaceLimit === null
+                      ? "Backspace enabled with unlimited uses"
+                      : `${backspacesRemaining ?? 0} backspace uses remaining`
+                    : "Backspace disabled"
                 }
-                aria-pressed={backspaceEnabled}
-                className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg border text-[9px] sm:text-[10px] font-semibold uppercase transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
-                  backspaceEnabled
-                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-                    : "bg-rose-500/10 border-rose-500/30 text-rose-400"
-                }`}
               >
-                <Delete className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                <span className="hidden sm:inline">
-                  Backspace {backspaceEnabled ? "On" : "Off"}
+                <Delete className="h-3 w-3" />
+                <span className="font-sans font-semibold">
+                  {backspaceEnabled
+                    ? backspaceLimit === null
+                      ? "Backspaces left: Unlimited"
+                      : `Backspaces left: ${backspacesRemaining ?? 0}`
+                    : "Backspace: Off"}
                 </span>
-              </button>
+              </span>
             </div>
 
             {/* Goal */}
@@ -1324,6 +1356,7 @@ export const TypingTestSplitView: React.FC<
                 passageContainerRef
               }
               className={`flex-1 min-h-0 p-3 sm:p-4 md:p-5 overflow-y-auto overflow-x-hidden font-mono select-none leading-relaxed bg-[#181b21] ${currentFontSize.sizeClass}`}
+              style={{ fontFamily: typingFontFamily }}
             >
               {(() => {
                 /*
@@ -1579,6 +1612,7 @@ export const TypingTestSplitView: React.FC<
                   }
                   aria-hidden="true"
                   className={`absolute inset-0 pointer-events-none overflow-hidden whitespace-pre-wrap break-words font-mono leading-relaxed ${currentFontSize.sizeClass}`}
+                  style={{ fontFamily: typingFontFamily }}
                 >
                   <div
                     className="p-3 sm:p-4 md:p-5"
@@ -1681,6 +1715,7 @@ export const TypingTestSplitView: React.FC<
                     ? "text-transparent"
                     : "text-zinc-100"
                 } caret-zinc-100 placeholder:text-zinc-600 overflow-y-auto leading-relaxed ${currentFontSize.sizeClass}`}
+                style={{ fontFamily: typingFontFamily }}
                 autoFocus
                 spellCheck={false}
                 autoCapitalize="none"

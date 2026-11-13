@@ -24,6 +24,9 @@ const DEFAULT_SETTINGS: UserSettings = {
   fontSize: 'medium',
   selectedDuration: 300, // 5 min default
   bonusTimeEnabled: true,
+  backspaceEnabled: true,
+  backspaceLimit: null,
+  fontStyle: 'mono',
 };
 
 // Initial sample custom tests if none exist
@@ -51,7 +54,26 @@ export function getStoredSettings(): UserSettings {
       parsed.selectedDuration <= MAX_TEST_DURATION_SECONDS
         ? parsed.selectedDuration
         : DEFAULT_SETTINGS.selectedDuration;
-    return { ...DEFAULT_SETTINGS, ...parsed, selectedDuration };
+    const backspaceLimit =
+      parsed.backspaceLimit === null
+        ? null
+        : Number(parsed.backspaceLimit);
+
+    return {
+      ...DEFAULT_SETTINGS,
+      ...parsed,
+      selectedDuration,
+      backspaceEnabled: parsed.backspaceEnabled !== false,
+      backspaceLimit:
+        Number.isInteger(backspaceLimit) &&
+        backspaceLimit >= 0 &&
+        backspaceLimit <= 9999
+          ? backspaceLimit
+          : null,
+      fontStyle: ['mono', 'sans', 'serif', 'rounded'].includes(parsed.fontStyle)
+        ? parsed.fontStyle
+        : DEFAULT_SETTINGS.fontStyle,
+    };
   } catch (e) {
     console.warn('Failed to load settings from localStorage:', e);
     return DEFAULT_SETTINGS;

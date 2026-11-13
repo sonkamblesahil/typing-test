@@ -1,5 +1,9 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import { MAX_TARGET_WPM, PredefinedTest, TestDuration } from "../types";
+import {
+  MAX_TARGET_WPM,
+  PredefinedTest,
+  TestDuration,
+} from "../types";
 import { DURATION_OPTIONS, isTestDuration } from "../utils/calculations";
 import {
   loadTypingDataset,
@@ -20,12 +24,17 @@ import {
   UserRound,
   SlidersHorizontal,
   Loader2,
+  Delete,
 } from "lucide-react";
 
 interface TestSelectionListProps {
   selectedDuration: TestDuration;
   bonusTimeEnabled: boolean;
   onToggleBonusTime: () => void;
+  backspaceEnabled: boolean;
+  backspaceLimit: number | null;
+  onToggleBackspace: () => void;
+  onChangeBackspaceLimit: (limit: number | null) => void;
   onSelectDuration: (duration: TestDuration | null) => void;
   onStartPredefinedTest: (test: PredefinedTest) => void;
 }
@@ -177,6 +186,10 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
   selectedDuration,
   bonusTimeEnabled,
   onToggleBonusTime,
+  backspaceEnabled,
+  backspaceLimit,
+  onToggleBackspace,
+  onChangeBackspaceLimit,
   onSelectDuration,
   onStartPredefinedTest,
 }) => {
@@ -665,6 +678,7 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
             >
               <ChevronsRight className="w-3.5 h-3.5" />
             </button>
+
           </div>
         )}
       </div>
@@ -729,52 +743,131 @@ export const TestSelectionList: React.FC<TestSelectionListProps> = ({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onToggleBonusTime}
-              aria-pressed={bonusTimeEnabled}
-              title={
-                bonusTimeEnabled
-                  ? "Disable the extra one-third practice time"
-                  : "Enable the extra one-third practice time"
-              }
-              className={`flex w-full items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left transition-colors cursor-pointer lg:w-auto lg:min-w-[195px] ${
-                bonusTimeEnabled
-                  ? "border-emerald-500/30 bg-emerald-500/10"
-                  : "border-zinc-800 bg-[#12151a] hover:border-zinc-700"
-              }`}
-            >
-              <span className="flex items-center gap-2">
-                <span
-                  className={`flex h-6 w-6 items-center justify-center rounded-md ${
-                    bonusTimeEnabled
-                      ? "bg-emerald-500/15 text-emerald-400"
-                      : "bg-zinc-800 text-zinc-500"
-                  }`}
-                >
-                  <Clock className="h-3.5 w-3.5" />
-                </span>
-                <span>
-                  <span className="block text-[10px] font-bold text-zinc-200">
-                    Relaxed time
-                  </span>
-                  <span className="block text-[9px] text-zinc-500">
-                    Add one-third extra time
-                  </span>
-                </span>
-              </span>
-              <span
-                className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
-                  bonusTimeEnabled ? "bg-emerald-500" : "bg-zinc-700"
+            <div className="flex w-full flex-col gap-1.5 sm:flex-row lg:w-auto">
+              <button
+                type="button"
+                onClick={onToggleBonusTime}
+                aria-pressed={bonusTimeEnabled}
+                title={
+                  bonusTimeEnabled
+                    ? "Disable the extra one-third practice time"
+                    : "Enable the extra one-third practice time"
+                }
+                className={`flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left transition-colors cursor-pointer sm:min-w-[230px] ${
+                  bonusTimeEnabled
+                    ? "border-emerald-500/30 bg-emerald-500/10"
+                    : "border-zinc-800 bg-[#12151a] hover:border-zinc-700"
                 }`}
               >
+                <span className="flex items-center gap-2">
+                  <span
+                    className={`flex h-6 w-6 items-center justify-center rounded-md ${
+                      bonusTimeEnabled
+                        ? "bg-emerald-500/15 text-emerald-400"
+                        : "bg-zinc-800 text-zinc-500"
+                    }`}
+                  >
+                    <Clock className="h-3.5 w-3.5" />
+                  </span>
+                  <span>
+                    <span className="block text-[10px] font-bold text-zinc-200">
+                      Relaxed time
+                    </span>
+                    <span className="block text-[9px] text-zinc-500">
+                      Add one-third extra time
+                    </span>
+                  </span>
+                </span>
                 <span
-                  className={`absolute top-0.5 h-3 w-3 rounded-full bg-white shadow-sm transition-transform ${
-                    bonusTimeEnabled ? "translate-x-4" : "translate-x-0.5"
+                  className={`relative flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                    bonusTimeEnabled ? "bg-emerald-500" : "bg-zinc-700"
                   }`}
-                />
-              </span>
-            </button>
+                >
+                  <span
+                    className={`ml-0.5 h-3 w-3 rounded-full bg-white shadow-sm transition-transform ${
+                      bonusTimeEnabled ? "translate-x-4" : "translate-x-0.5"
+                    }`}
+                  />
+                </span>
+              </button>
+
+              <div
+                className={`flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 sm:min-w-[260px] ${
+                  backspaceEnabled
+                    ? "border-emerald-500/30 bg-emerald-500/10"
+                    : "border-zinc-800 bg-[#12151a]"
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <span
+                    className={`flex h-6 w-6 items-center justify-center rounded-md ${
+                      backspaceEnabled
+                        ? "bg-emerald-500/15 text-emerald-400"
+                        : "bg-zinc-800 text-zinc-500"
+                    }`}
+                  >
+                    <Delete className="h-3.5 w-3.5" />
+                  </span>
+                  <span>
+                    <span className="block text-[10px] font-bold text-zinc-200">
+                      Backspace
+                    </span>
+                    <span className="block text-[9px] text-zinc-500">
+                      Corrections per test
+                    </span>
+                  </span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <input
+                    type="number"
+                    min="0"
+                    max="9999"
+                    step="1"
+                    value={backspaceLimit ?? ""}
+                    onChange={(event) => {
+                      const value = event.target.value;
+                      if (value === "") {
+                        onChangeBackspaceLimit(null);
+                        return;
+                      }
+                      const parsed = Number(value);
+                      if (
+                        Number.isInteger(parsed) &&
+                        parsed >= 0 &&
+                        parsed <= 9999
+                      ) {
+                        onChangeBackspaceLimit(parsed);
+                      }
+                    }}
+                    aria-label="Maximum backspace uses per test. Leave blank for unlimited."
+                    placeholder="∞"
+                    className="w-10 appearance-none rounded-md bg-zinc-700/60 px-1 text-center font-mono text-xs text-zinc-200 outline-none placeholder:text-zinc-400 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={onToggleBackspace}
+                    aria-pressed={backspaceEnabled}
+                    title={
+                      backspaceEnabled
+                        ? "Disable backspace corrections"
+                        : "Enable backspace corrections"
+                    }
+                    className={`relative flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                      backspaceEnabled ? "bg-emerald-500" : "bg-zinc-700"
+                    }`}
+                  >
+                    <span
+                      className={`ml-0.5 h-3 w-3 rounded-full bg-white shadow-sm transition-transform ${
+                        backspaceEnabled
+                          ? "translate-x-4"
+                          : "translate-x-0.5"
+                      }`}
+                    />
+                  </button>
+                </span>
+            </div>
+
+            </div>
           </div>
 
           {/* Profile-based recommendations */}
